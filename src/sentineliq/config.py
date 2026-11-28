@@ -137,6 +137,10 @@ class Settings(BaseSettings):
         le=1.0,
         validation_alias="SENTINELIQ_JEV_MIN_ROUTE_CONFIDENCE",
     )
+    allow_internal_external_processing: bool = Field(
+        default=False,
+        validation_alias=("SENTINELIQ_ALLOW_INTERNAL_EXTERNAL_PROCESSING"),
+    )
 
     embedding_model: str = Field(
         default="text-embedding-3-small",

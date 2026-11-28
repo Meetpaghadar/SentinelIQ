@@ -1,8 +1,12 @@
+from collections.abc import Sequence
 from dataclasses import dataclass
+from uuid import UUID
 
-from sentineliq.retrieval.models import (
-    RetrievalResult,
-)
+from sentineliq.contracts.evidence import Evidence
+from sentineliq.evidence.adapter import EvidenceAdapter
+from sentineliq.evidence.engine import EvidenceEngine
+from sentineliq.retrieval.access import RetrievalAccessScope
+from sentineliq.retrieval.models import RetrievalResult
 
 
 @dataclass(frozen=True, slots=True)
@@ -16,6 +20,23 @@ class ContextItem:
 class AssembledContext:
     text: str
     items: tuple[ContextItem, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class CanonicalContextItem:
+    number: int
+    evidence: Evidence
+    rendered: str
+
+
+@dataclass(frozen=True, slots=True)
+class CanonicalContext:
+    text: str
+    items: tuple[CanonicalContextItem, ...]
+
+    @property
+    def evidence(self) -> tuple[Evidence, ...]:
+        return tuple(item.evidence for item in self.items)
 
 
 class ContextAssembler:
@@ -36,7 +57,7 @@ class ContextAssembler:
                     f"Document: {result.document_title}",
                     f"Version: {result.version_number}",
                     f"Page: {result.page_number}",
-                    (f"Retrieval: {result.retrieval_method}"),
+                    f"Retrieval: {result.retrieval_method}",
                     "Evidence:",
                     result.content,
                 ]
@@ -54,5 +75,80 @@ class ContextAssembler:
 
         return AssembledContext(
             text="\n\n".join(rendered_sections),
+            items=tuple(items),
+        )
+
+    def assemble_authorized(
+        self,
+        *,
+        results: Sequence[RetrievalResult],
+        tenant_id: UUID,
+        access_scope: RetrievalAccessScope,
+    ) -> CanonicalContext:
+        evidence = EvidenceAdapter().build(
+            results=results,
+            tenant_id=tenant_id,
+            access_scope=access_scope,
+        )
+
+        return self.assemble_evidence(
+            tenant_id=tenant_id,
+            evidence=evidence,
+        )
+
+    def assemble_evidence(
+        self,
+        *,
+        tenant_id: UUID,
+        evidence: Sequence[Evidence],
+    ) -> CanonicalContext:
+        assessment = EvidenceEngine().assess(
+            tenant_id=tenant_id,
+            evidence=evidence,
+        )
+
+        items: list[CanonicalContextItem] = []
+
+        for number, item in enumerate(
+            assessment.evidence,
+            start=1,
+        ):
+            title = item.provenance.get(
+                "document_title",
+                "Unknown document",
+            )
+
+            version = item.provenance.get(
+                "version_number",
+                "Unknown version",
+            )
+
+            retrieval_method = item.provenance.get(
+                "retrieval_method",
+                item.retrieval_method.value,
+            )
+
+            rendered = "\n".join(
+                [
+                    f"[{number}]",
+                    f"Document: {title}",
+                    f"Version: {version}",
+                    f"Page: {item.page_number}",
+                    f"Retrieval: {retrieval_method}",
+                    "Evidence:",
+                    item.excerpt,
+                ]
+            )
+
+            items.append(
+                CanonicalContextItem(
+                    number=number,
+                    evidence=item,
+                    rendered=rendered,
+                )
+            )
+
+        return CanonicalContext(
+            text="\n\n".join(item.rendered for item in items),
             items=tuple(items),
         )
