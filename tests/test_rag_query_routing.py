@@ -9,19 +9,13 @@ from sentineliq.contracts import (
     AuthorizationContext,
     GenerationResult,
 )
-from sentineliq.contracts.query import (
-    QueryPath,
-)
+from sentineliq.contracts.query import QueryPath
 from sentineliq.querying import (
     QueryAnalyzer,
     QueryPlanner,
 )
-from sentineliq.rag.service import (
-    RAGService,
-)
-from sentineliq.retrieval.models import (
-    RetrievalResult,
-)
+from sentineliq.rag.service import RAGService
+from sentineliq.retrieval.models import RetrievalResult
 
 
 class RecordingRetrievalService:
@@ -61,7 +55,8 @@ class RecordingRetrievalService:
         rerank=True,
         parent_expansion=True,
     ):
-        del session, tenant_id, query, candidate_k, rerank, parent_expansion
+        del session, tenant_id, query, candidate_k
+        del rerank, parent_expansion
 
         self.full_calls += 1
         self.last_access_scope = access_scope
@@ -83,8 +78,13 @@ class RecordingRetrievalService:
 
 
 class FakeGenerator:
+    def __init__(self) -> None:
+        self.calls = 0
+
     def generate(self, request) -> GenerationResult:
         del request
+
+        self.calls += 1
 
         return GenerationResult(
             text="Employees must use MFA. [1]",
@@ -107,10 +107,11 @@ def _authorization(tenant_id):
 
 def test_rag_factual_simple_question_uses_full_retrieval_path() -> None:
     retrieval = RecordingRetrievalService()
+    generator = FakeGenerator()
 
     service = RAGService(
         retrieval,
-        generation_provider=FakeGenerator(),
+        generation_provider=generator,
         query_planner=QueryPlanner(enable_rewrite=False),
     )
 
@@ -122,6 +123,7 @@ def test_rag_factual_simple_question_uses_full_retrieval_path() -> None:
     assert plan.parent_expansion is True
 
     tenant_id = uuid4()
+
     result = service.answer(
         session=_session(),
         tenant_id=tenant_id,
@@ -131,43 +133,85 @@ def test_rag_factual_simple_question_uses_full_retrieval_path() -> None:
 
     assert retrieval.hybrid_calls == 0
     assert retrieval.full_calls == 1
+    assert generator.calls == 1
     assert result.citations
 
 
-def test_rag_conversational_question_uses_fast_hybrid_path() -> None:
+def test_rag_conversational_question_bypasses_retrieval() -> None:
     retrieval = RecordingRetrievalService()
+    generator = FakeGenerator()
+    decision_provider = MagicMock()
+
+    planner = QueryPlanner(
+        enable_rewrite=False,
+        decision_provider=decision_provider,
+    )
 
     service = RAGService(
         retrieval,
-        generation_provider=FakeGenerator(),
-        query_planner=QueryPlanner(enable_rewrite=False),
+        generation_provider=generator,
+        query_planner=planner,
     )
 
     analysis = QueryAnalyzer().analyze("Thanks for the help")
-    plan = QueryPlanner().plan(analysis)
+    plan = planner.plan(analysis)
 
     assert plan.path is QueryPath.FAST
     assert plan.rerank is False
     assert plan.parent_expansion is False
 
     tenant_id = uuid4()
-    service.answer(
+
+    result = service.answer(
         session=_session(),
         tenant_id=tenant_id,
         question="Thanks for the help",
         authorization=_authorization(tenant_id),
     )
 
-    assert retrieval.hybrid_calls == 1
+    # No retrieval, generation, or external decision calls.
+    assert retrieval.hybrid_calls == 0
     assert retrieval.full_calls == 0
+    assert generator.calls == 0
+    decision_provider.choose.assert_not_called()
+
+    # Correct execution and routing metadata.
+    assert result.selected_path == "fast"
+    assert result.executed_path == "fast"
+    assert result.routing_source == "deterministic"
+    assert result.routing_api_calls == 0
+
+    assert result.routing_choice is None
+    assert result.routing_confidence is None
+    assert result.routing_fallback_reason is None
+    assert result.routing_model is None
+    assert result.routing_input_tokens is None
+    assert result.routing_output_tokens is None
+    assert result.routing_latency_ms is None
+
+    # No evidence or generation was required.
+    assert result.final_result_count == 0
+    assert result.citations == []
+    assert result.techniques == ()
+    assert result.degraded is False
+    assert result.generation_provider is None
+    assert result.generation_model is None
+    assert result.input_tokens is None
+    assert result.output_tokens is None
+
+    assert result.answer == ("You're welcome! Let me know if you need anything else.")
+
+    assert result.total_rag_latency_ms is not None
+    assert result.total_rag_latency_ms >= 0
 
 
 def test_rag_normal_question_uses_full_retrieval_path() -> None:
     retrieval = RecordingRetrievalService()
+    generator = FakeGenerator()
 
     service = RAGService(
         retrieval,
-        generation_provider=FakeGenerator(),
+        generation_provider=generator,
         query_planner=QueryPlanner(enable_rewrite=False),
     )
 
@@ -184,6 +228,7 @@ def test_rag_normal_question_uses_full_retrieval_path() -> None:
     assert plan.parent_expansion is True
 
     tenant_id = uuid4()
+
     result = service.answer(
         session=_session(),
         tenant_id=tenant_id,
@@ -193,6 +238,7 @@ def test_rag_normal_question_uses_full_retrieval_path() -> None:
 
     assert retrieval.hybrid_calls == 0
     assert retrieval.full_calls == 1
+    assert generator.calls == 1
     assert result.citations
 
 
@@ -224,20 +270,38 @@ def test_rag_passes_authorization_scope_to_retrieval() -> None:
     assert retrieval.last_access_scope.tenant_id == tenant_id
 
 
-def test_rag_requires_query_permission() -> None:
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What is MFA?",
+        "Good evening!",
+    ],
+)
+def test_rag_requires_query_permission(
+    question: str,
+) -> None:
     retrieval = RecordingRetrievalService()
+    generator = FakeGenerator()
+    decision_provider = MagicMock()
+
     service = RAGService(
         retrieval,
-        generation_provider=FakeGenerator(),
-        query_planner=QueryPlanner(),
+        generation_provider=generator,
+        query_planner=QueryPlanner(
+            decision_provider=decision_provider,
+        ),
     )
+
     tenant_id = uuid4()
 
-    with pytest.raises(PermissionError, match="knowledge:query"):
+    with pytest.raises(
+        PermissionError,
+        match="knowledge:query",
+    ):
         service.answer(
             session=_session(),
             tenant_id=tenant_id,
-            question="What is MFA?",
+            question=question,
             authorization=AuthorizationContext(
                 tenant_id=tenant_id,
                 user_id=uuid4(),
@@ -246,15 +310,19 @@ def test_rag_requires_query_permission() -> None:
 
     assert retrieval.full_calls == 0
     assert retrieval.hybrid_calls == 0
+    assert generator.calls == 0
+    decision_provider.choose.assert_not_called()
 
 
 def test_rag_propagates_requested_limit() -> None:
     retrieval = RecordingRetrievalService()
+
     service = RAGService(
         retrieval,
         generation_provider=FakeGenerator(),
         query_planner=QueryPlanner(),
     )
+
     tenant_id = uuid4()
 
     service.answer(

@@ -1,0 +1,175 @@
+[
+    {
+        "id":  "V01",
+        "question":  "Good evening!",
+        "expected_route":  "fast",
+        "selected_path":  "fast",
+        "executed_path":  "fast",
+        "routing_source":  "jev",
+        "routing_choice":  "fast",
+        "confidence":  1.0,
+        "fallback_reason":  null,
+        "degraded":  false,
+        "degradation_reason":  null,
+        "citation_count":  0,
+        "latency_ms":  11116,
+        "answer":  "The available sources do not provide enough information to answer this question.",
+        "citations":  [
+
+                      ]
+    },
+    {
+        "id":  "V03",
+        "question":  "Compare the techniques for improving written communication and developing new skills.",
+        "expected_route":  "normal",
+        "selected_path":  "normal",
+        "executed_path":  "normal",
+        "routing_source":  "jev",
+        "routing_choice":  "normal",
+        "confidence":  1.0,
+        "fallback_reason":  null,
+        "degraded":  false,
+        "degradation_reason":  null,
+        "citation_count":  4,
+        "latency_ms":  11170,
+        "answer":  "**Improving written communication (essay writing)**\n- **Rewrite to shorten and simplify:** Aim to cut the length of each sentence by **15‚??25%**, eliminating unnecessary words; ‚??there is almost nothing a novice writer can do‚?ù that improves writing more rapidly than writing shorter sentences. [1]\n- **Use precise word choice at your level:** Ensure ‚??each word is precisely and exactly the right word,‚?ù avoid words you wouldn‚??t use comfortably in spoken conversation, and write clearly using a vocabulary you‚??ve mastered (with a bit of stretching). [1]\n- **Read aloud and revise based on how it sounds:** Read each sentence aloud, rewrite if awkward, then compare old vs. new versions and replace the old if the new is better. [1]\n- **Reorder and remove unnecessary content:** Break paragraphs into sentences, check the best order, and eliminate sentences that are no longer necessary‚??keeping paragraphs ‚??necessary, short and punchy, and in the correct order.‚?ù [2]\n\n**Developing new skills (upskilling)**\n- **Start consistently (especially at the beginning):** The hardest part is ‚??just getting started.‚?ù If you ‚??suck at writing,‚?ù sit down and write for **15 minutes each day**; over time it becomes easier. [3]\n- **Focus on practice gains through doing, not consuming information:** Learning happens when you actively practice and attempt things you couldn‚??t do before, get feedback/correction, and try again with better results. [4]\n- **Increase effort as the habit forms:** Don‚??t worry about total volume at the beginning; build consistency, and as you adapt it becomes easier to increase your work volume toward long-term goals. [3]\n\n**Key comparison**\n- **Writing improvement** emphasizes **editing skills** (shorten/simplify, precise word choice, read-aloud revision, reorder sentences, remove unnecessary sentences). [1][2]\n- **Skill development** emphasizes **training through active practice** (get started, do daily practice, actively attempt and improve via feedback). [3][4]",
+        "citations":  [
+                          {
+                              "number":  1,
+                              "document_id":  "339e8036-0a26-4cbc-8ed7-b92632c34d4c",
+                              "document_title":  "JP Essay Writing",
+                              "document_version_id":  "bda1159c-aeff-4fa3-804c-d9293b440280",
+                              "version_number":  1,
+                              "page_number":  18,
+                              "chunk_id":  "d702ecf5-a444-442f-b6b6-4c4619019741",
+                              "excerpt":  "Liberal and conservative thinkers stress efficiency of production, as well as quality, and consider profit the motive for efficiency. Liberal and conservative thinkers alike stress the importance of quality and efficiency, and see them as properly rewarded by profit. In this example, the meaning of..."
+                          },
+                          {
+                              "number":  2,
+                              "document_id":  "339e8036-0a26-4cbc-8ed7-b92632c34d4c",
+                              "document_title":  "JP Essay Writing",
+                              "document_version_id":  "bda1159c-aeff-4fa3-804c-d9293b440280",
+                              "version_number":  1,
+                              "page_number":  19,
+                              "chunk_id":  "ff7f1869-3d11-412b-b9e9-b42be23a0a1f",
+                              "excerpt":  "Now you are going to try to improve each of those paragraphs. Copy them again here, unchanged (you are doing this so that you can easily compare the improved paragraphs to the originals, so that you can be sure they are truly improved, before you keep them): New paragraph 1 (copy): New paragraph 2 (..."
+                          },
+                          {
+                              "number":  3,
+                              "document_id":  "1f0a1146-d372-4ea6-be13-326e25c7de0b",
+                              "document_title":  "Advice on Upskilling",
+                              "document_version_id":  "62b3da88-eb84-4954-9579-8b65cce70574",
+                              "version_number":  1,
+                              "page_number":  14,
+                              "chunk_id":  "5bc4051c-f38c-4a42-8c6f-eddb3080f5b0",
+                              "excerpt":  "adapt to whatever it is you‚??re doing, it will feel easier to ramp up the volume of work until you‚??re moving at a pace that puts you on track to accomplish your long-term goals. So don‚??t worry about total volume of work at the beginning. Just focus on consistency. As the habit sets in and you adapt,..."
+                          },
+                          {
+                              "number":  4,
+                              "document_id":  "1f0a1146-d372-4ea6-be13-326e25c7de0b",
+                              "document_title":  "Advice on Upskilling",
+                              "document_version_id":  "62b3da88-eb84-4954-9579-8b65cce70574",
+                              "version_number":  1,
+                              "page_number":  77,
+                              "chunk_id":  "71c0b048-e7f5-49a7-a237-cf096e8e3ff3",
+                              "excerpt":  "Advice on Upskilling ‚?? Working Draft | 77 When Does the Learning Happen? Learning is the incremental gain in your ability to perform a tangible, reproducible skill. If you‚??re not getting those gains, you‚??re not learning. Imagine signing up for tennis lessons with a personal coach. When does the lear..."
+                          }
+                      ]
+    },
+    {
+        "id":  "V04",
+        "question":  "Investigate how language models learn linguistic patterns and synthesize evidence from the available material.",
+        "expected_route":  "deep",
+        "selected_path":  "deep",
+        "executed_path":  "deep",
+        "routing_source":  "jev",
+        "routing_choice":  "deep",
+        "confidence":  0.96,
+        "fallback_reason":  null,
+        "degraded":  false,
+        "degradation_reason":  null,
+        "citation_count":  4,
+        "latency_ms":  15908,
+        "answer":  "Language models learn linguistic patterns by being trained to do next-token prediction: they assign probabilities to possible upcoming words (or tokens), and therefore learn ‚??an enormous amount about language solely from being trained to predict upcoming words from neighboring words.‚?ù [1]. More formally, an LM gives a probability distribution over possible next words, and can also assign probabilities to entire sentences. [1]\n\nA key mechanism described in the available material is how these learned probabilities enable pattern generalization and evaluation. Instead of only matching exact word sequences (as with n-grams), neural language models project words into a continuous representation space ‚??in which words with similar contexts have similar representations.‚?ù [3] This is presented as enabling solutions to two major limitations of n-grams: (1) parameter growth with n-gram order, and (2) lack of generalization beyond identical words. [3]\n\nThe material also explains how language models synthesize evidence about linguistic patterns into judgments: the model‚??s learned knowledge is operationalized as probability scores for candidate continuations. For example, given a partial context, the LM predicts likely next words with particular probabilities; the ‚??better‚?ù model of text is the one that assigns higher probabilities to the correct words in that text. [4] Instead of raw probability, evaluation often uses perplexity as a normalized function of probability. [4]\n\nFinally, the provided evidence notes that researchers use LLMs (including in synthetic settings) to study how patterns are learned‚??e.g., using artificial languages with particular syntactic structures to test what kinds of structures are easier or harder for LLMs to learn‚??suggesting how linguistic evidence is reflected in learning difficulty. [2]",
+        "citations":  [
+                          {
+                              "number":  1,
+                              "document_id":  "e84b7e96-62b2-4fbc-9e3a-3dfb9c3ea445",
+                              "document_title":  "NLP standford",
+                              "document_version_id":  "ffedd9d9-1ca8-426d-9754-0a3730942cc1",
+                              "version_number":  1,
+                              "page_number":  76,
+                              "chunk_id":  "88d44e12-421d-45bc-9169-486f67fb2f38",
+                              "excerpt":  "model that predicts upcoming words. More formally, a language model assigns a probability to each possible next word, or equivalently gives a probability distribu- tion over possible next words. Language models can also assign a probability to an entire sentence. Thus an LM could tell us that the fo..."
+                          },
+                          {
+                              "number":  2,
+                              "document_id":  "e84b7e96-62b2-4fbc-9e3a-3dfb9c3ea445",
+                              "document_title":  "NLP standford",
+                              "document_version_id":  "ffedd9d9-1ca8-426d-9754-0a3730942cc1",
+                              "version_number":  1,
+                              "page_number":  23,
+                              "chunk_id":  "13709f6e-6dba-49be-8a29-59546117f743",
+                              "excerpt":  "utational tools for labeling linguistic structure can help in annotating large corpora of parents talking to children, for seeing the role of different kinds of conversational or grammatical structures in language learning. Many researchers have also used LLMs as tools for generating theoretical in-..."
+                          },
+                          {
+                              "number":  3,
+                              "document_id":  "e84b7e96-62b2-4fbc-9e3a-3dfb9c3ea445",
+                              "document_title":  "NLP standford",
+                              "document_version_id":  "ffedd9d9-1ca8-426d-9754-0a3730942cc1",
+                              "version_number":  1,
+                              "page_number":  97,
+                              "chunk_id":  "471a28d7-36a1-40b1-bf74-14ea129833bd",
+                              "excerpt":  "baseline for n-gram language modeling around the turn of the century, especially because they showed that caches and class-based models pro- vided only minor additional improvement. SRILM (Stolcke, 2002) and KenLM (Heafield 2011, Heafield et al. 2013) are publicly available toolkits for building n-..."
+                          },
+                          {
+                              "number":  4,
+                              "document_id":  "e84b7e96-62b2-4fbc-9e3a-3dfb9c3ea445",
+                              "document_title":  "NLP standford",
+                              "document_version_id":  "ffedd9d9-1ca8-426d-9754-0a3730942cc1",
+                              "version_number":  1,
+                              "page_number":  35,
+                              "chunk_id":  "e73bdee6-7737-4665-9d3d-7b07386a00cb",
+                              "excerpt":  "27 the performance of the language model. One way to mitigate data contamination is to make available the exact training data used to train a model (or at least to report training overlap with specific test sets (Zhang et al., 2025)). This is one benefit of fully open LLM models that report their ex..."
+                          }
+                      ]
+    },
+    {
+        "id":  "V05",
+        "question":  "Which version of our writing guidelines was effective in January 2024?",
+        "expected_route":  "temporal",
+        "selected_path":  "deep",
+        "executed_path":  "normal",
+        "routing_source":  "jev",
+        "routing_choice":  "temporal",
+        "confidence":  0.98,
+        "fallback_reason":  null,
+        "degraded":  true,
+        "degradation_reason":  "Retrieval strategies unavailable: temporal; used the stable document hybrid retrieval path.",
+        "citation_count":  0,
+        "latency_ms":  8596,
+        "answer":  "The available sources do not provide enough information to answer this question.",
+        "citations":  [
+
+                      ]
+    },
+    {
+        "id":  "V06",
+        "question":  "What is our organization\u0027s employee travel reimbursement policy?",
+        "expected_route":  "normal",
+        "selected_path":  "normal",
+        "executed_path":  "normal",
+        "routing_source":  "jev",
+        "routing_choice":  "normal",
+        "confidence":  1.0,
+        "fallback_reason":  null,
+        "degraded":  false,
+        "degradation_reason":  null,
+        "citation_count":  0,
+        "latency_ms":  7351,
+        "answer":  "The available sources do not provide enough information to answer this question.",
+        "citations":  [
+
+                      ]
+    }
+]

@@ -95,6 +95,15 @@ class QueryPlan:
     corrective_retrieval: bool = False
 
     metadata_filters: dict[str, object] = field(default_factory=dict)
+    routing_source: str = "deterministic"
+    routing_choice: str | None = None
+    routing_confidence: float | None = None
+    routing_fallback_reason: str | None = None
+    routing_model: str | None = None
+    routing_input_tokens: int | None = None
+    routing_output_tokens: int | None = None
+    routing_latency_ms: float | None = None
+    routing_api_calls: int = 0
 
     def __post_init__(self) -> None:
         if self.top_k <= 0:

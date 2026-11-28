@@ -1,17 +1,18 @@
-import json
+from math import isfinite
+from time import perf_counter
 from typing import Any
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+
+import httpx
 
 from sentineliq.decision.contracts import (
     ChoiceDecision,
     DecisionProvider,
+    DecisionUsage,
     ProbabilityDecision,
     ScoreDecision,
 )
 
 DEFAULT_JEV_BASE_URL = "https://api.typesafe.ai"
-
 DEFAULT_JEV_MODEL = "jev-latest"
 
 
@@ -34,7 +35,7 @@ class JevDecisionProvider(DecisionProvider):
         if timeout_seconds <= 0:
             raise ValueError("timeout_seconds must be positive")
 
-        self._api_key = api_key
+        self._api_key = api_key.strip()
         self._model = model
         self._base_url = base_url.rstrip("/")
         self._timeout_seconds = timeout_seconds
@@ -49,12 +50,14 @@ class JevDecisionProvider(DecisionProvider):
         if not choices:
             raise ValueError("choices cannot be empty")
 
+        started = perf_counter()
+
         payload = self._request(
             state=state,
             questions={
                 "decision": {
                     "type": "choice",
-                    "instructions": (instructions),
+                    "instructions": instructions,
                     "criteria": choices,
                 }
             },
@@ -68,41 +71,23 @@ class JevDecisionProvider(DecisionProvider):
 
         choice = answer.get("choice")
 
-        confidence = answer.get("confidence")
-
-        probabilities = answer.get("probabilities")
-
-        if not isinstance(
-            choice,
-            str,
-        ):
+        if not isinstance(choice, str):
             raise JevDecisionError("Jev returned invalid choice")
 
-        if not isinstance(
-            confidence,
-            (int, float),
-        ):
-            raise JevDecisionError("Jev returned invalid confidence")
+        confidence = self._number(
+            answer.get("confidence"),
+            "confidence",
+        )
 
-        if not isinstance(
-            probabilities,
-            dict,
-        ):
-            raise JevDecisionError("Jev returned invalid probabilities")
-
-        parsed_probabilities = {
-            str(key): float(value)
-            for key, value in (probabilities.items())
-            if isinstance(
-                value,
-                (int, float),
-            )
-        }
+        probabilities = self._probabilities(
+            answer.get("probabilities"),
+        )
 
         return ChoiceDecision(
             choice=choice,
-            confidence=float(confidence),
-            probabilities=(parsed_probabilities),
+            confidence=confidence,
+            probabilities=probabilities,
+            usage=self._usage(payload, started),
         )
 
     def score(
@@ -115,12 +100,14 @@ class JevDecisionProvider(DecisionProvider):
         if not levels:
             raise ValueError("levels cannot be empty")
 
+        started = perf_counter()
+
         payload = self._request(
             state=state,
             questions={
                 "decision": {
                     "type": "score",
-                    "instructions": (instructions),
+                    "instructions": instructions,
                     "criteria": levels,
                 }
             },
@@ -132,43 +119,16 @@ class JevDecisionProvider(DecisionProvider):
             expected_type="score",
         )
 
-        score = answer.get("score")
-
-        confidence = answer.get("confidence")
-
-        probabilities = answer.get("probabilities")
-
-        if not isinstance(
-            score,
-            (int, float),
-        ):
-            raise JevDecisionError("Jev returned invalid score")
-
-        if not isinstance(
-            confidence,
-            (int, float),
-        ):
-            raise JevDecisionError("Jev returned invalid confidence")
-
-        if not isinstance(
-            probabilities,
-            dict,
-        ):
-            raise JevDecisionError("Jev returned invalid probabilities")
-
-        parsed_probabilities = {
-            str(key): float(value)
-            for key, value in (probabilities.items())
-            if isinstance(
-                value,
-                (int, float),
-            )
-        }
-
         return ScoreDecision(
-            score=float(score),
-            confidence=float(confidence),
-            probabilities=(parsed_probabilities),
+            score=self._number(answer.get("score"), "score"),
+            confidence=self._number(
+                answer.get("confidence"),
+                "confidence",
+            ),
+            probabilities=self._probabilities(
+                answer.get("probabilities"),
+            ),
+            usage=self._usage(payload, started),
         )
 
     def probability(
@@ -179,10 +139,7 @@ class JevDecisionProvider(DecisionProvider):
         true_description: str | None = None,
         false_description: str | None = None,
     ) -> ProbabilityDecision:
-        criteria: dict[
-            str,
-            str,
-        ] = {}
+        criteria: dict[str, str] = {}
 
         if true_description is not None:
             criteria["true"] = true_description
@@ -190,16 +147,15 @@ class JevDecisionProvider(DecisionProvider):
         if false_description is not None:
             criteria["false"] = false_description
 
-        question: dict[
-            str,
-            object,
-        ] = {
+        question: dict[str, object] = {
             "type": "noul",
             "instructions": instructions,
         }
 
         if criteria:
             question["criteria"] = criteria
+
+        started = perf_counter()
 
         payload = self._request(
             state=state,
@@ -212,68 +168,60 @@ class JevDecisionProvider(DecisionProvider):
             expected_type="noul",
         )
 
-        probability = answer.get("noul")
+        probability = self._number(
+            answer.get("noul"),
+            "probability",
+        )
 
-        if not isinstance(
-            probability,
-            (int, float),
-        ):
-            raise JevDecisionError("Jev returned invalid probability")
+        if not 0.0 <= probability <= 1.0:
+            raise JevDecisionError("Jev probability is outside the valid range")
 
-        return ProbabilityDecision(probability=float(probability))
+        return ProbabilityDecision(
+            probability=probability,
+            usage=self._usage(payload, started),
+        )
 
     def _request(
         self,
         *,
         state: object,
-        questions: dict[
-            str,
-            object,
-        ],
+        questions: dict[str, object],
     ) -> dict[str, Any]:
-        body = json.dumps(
-            {
-                "state": state,
-                "model": self._model,
-                "questions": questions,
-            }
-        ).encode("utf-8")
-
-        request = Request(
-            (f"{self._base_url}/v1/systemone"),
-            data=body,
-            headers={
-                "Authorization": (f"Bearer {self._api_key}"),
-                "Content-Type": ("application/json"),
-            },
-            method="POST",
-        )
-
         try:
-            with urlopen(
-                request,
-                timeout=(self._timeout_seconds),
-            ) as response:
-                raw = response.read()
+            response = httpx.post(
+                f"{self._base_url}/v1/systemone",
+                headers={
+                    "Authorization": f"Bearer {self._api_key}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "state": state,
+                    "model": self._model,
+                    "questions": questions,
+                },
+                timeout=self._timeout_seconds,
+            )
 
-        except HTTPError as exc:
-            raise JevDecisionError(f"Jev request failed with HTTP {exc.code}") from exc
+            response.raise_for_status()
 
-        except URLError as exc:
+        except httpx.HTTPStatusError as exc:
+            raise JevDecisionError(
+                f"Jev request failed with HTTP {exc.response.status_code}"
+            ) from exc
+
+        except httpx.TimeoutException as exc:
+            raise JevDecisionError("Jev request timed out") from exc
+
+        except httpx.RequestError as exc:
             raise JevDecisionError("Jev request failed") from exc
 
         try:
-            payload = json.loads(raw.decode("utf-8"))
-        except (
-            UnicodeDecodeError,
-            json.JSONDecodeError,
-        ) as exc:
+            payload = response.json()
+
+        except ValueError as exc:
             raise JevDecisionError("Jev returned invalid JSON") from exc
 
-        if not isinstance(
-            payload,
-            dict,
-        ):
+        if not isinstance(payload, dict):
             raise JevDecisionError("Jev returned invalid response")
 
         return payload
@@ -287,21 +235,98 @@ class JevDecisionProvider(DecisionProvider):
     ) -> dict[str, Any]:
         answers = payload.get("answers")
 
-        if not isinstance(
-            answers,
-            dict,
-        ):
+        if not isinstance(answers, dict):
             raise JevDecisionError("Jev response has no answers")
 
         answer = answers.get(name)
 
-        if not isinstance(
-            answer,
-            dict,
-        ):
+        if not isinstance(answer, dict):
             raise JevDecisionError("Jev response is missing decision")
 
         if answer.get("type") != expected_type:
             raise JevDecisionError("Jev returned unexpected decision type")
 
         return answer
+
+    @staticmethod
+    def _number(
+        value: Any,
+        field: str,
+    ) -> float:
+        if isinstance(value, bool):
+            raise JevDecisionError(f"Jev returned invalid {field}")
+
+        if not isinstance(value, (int, float)):
+            raise JevDecisionError(f"Jev returned invalid {field}")
+
+        try:
+            parsed = float(value)
+
+        except (OverflowError, ValueError) as exc:
+            raise JevDecisionError(f"Jev returned invalid {field}") from exc
+
+        if not isfinite(parsed):
+            raise JevDecisionError(f"Jev returned non-finite {field}")
+
+        return parsed
+
+    @classmethod
+    def _probabilities(
+        cls,
+        values: Any,
+    ) -> dict[str, float]:
+        if not isinstance(values, dict):
+            raise JevDecisionError("Jev returned invalid probabilities")
+
+        parsed: dict[str, float] = {}
+
+        for key, value in values.items():
+            probability = cls._number(
+                value,
+                "distribution probability",
+            )
+
+            if not 0.0 <= probability <= 1.0:
+                raise JevDecisionError("Jev returned out-of-range probability")
+
+            parsed[str(key)] = probability
+
+        return parsed
+
+    @staticmethod
+    def _token_count(
+        value: Any,
+    ) -> int | None:
+        if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+            return value
+
+        return None
+
+    def _usage(
+        self,
+        payload: dict[str, Any],
+        started: float,
+    ) -> DecisionUsage:
+        usage = payload.get("usage")
+
+        if not isinstance(usage, dict):
+            usage = {}
+
+        model = payload.get("model")
+
+        return DecisionUsage(
+            model=model if isinstance(model, str) else None,
+            input_tokens=self._token_count(
+                usage.get(
+                    "input_tokens",
+                    usage.get("prompt_tokens"),
+                )
+            ),
+            output_tokens=self._token_count(
+                usage.get(
+                    "output_tokens",
+                    usage.get("completion_tokens"),
+                )
+            ),
+            latency_ms=(perf_counter() - started) * 1000.0,
+        )

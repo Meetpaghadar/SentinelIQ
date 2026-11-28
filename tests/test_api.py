@@ -66,7 +66,7 @@ def test_query_api_forwards_authorization_and_limit(
     captured: dict[str, object] = {}
 
     class FakeRAGService:
-        def __init__(self, _retrieval_service: object) -> None:
+        def __init__(self, retrieval_service, query_planner=None):
             pass
 
         def answer(self, **kwargs: object) -> SimpleNamespace:
@@ -76,6 +76,17 @@ def test_query_api_forwards_authorization_and_limit(
                 citations=[],
                 degraded=False,
                 degradation_reason=None,
+                selected_path="normal",
+                executed_path="normal",
+                routing_source="jev",
+                routing_choice="normal",
+                routing_confidence=0.95,
+                routing_fallback_reason=None,
+                routing_model="jev-test",
+                routing_input_tokens=340,
+                routing_output_tokens=38,
+                routing_latency_ms=1141.0,
+                routing_api_calls=1,
             )
 
     monkeypatch.setattr(query_module, "EmbeddingService", lambda: object())
@@ -89,13 +100,14 @@ def test_query_api_forwards_authorization_and_limit(
         permissions=frozenset({"knowledge:query", "knowledge:classification:internal"}),
         attributes={"department": "security"},
     )
-    query_module.query_knowledge(
+    response = query_module.query_knowledge(
         request=QueryRequest(question="What is the policy?", limit=12),
         current_user=current_user,
         session=MagicMock(),
     )
 
     authorization = captured["authorization"]
+
     assert isinstance(authorization, AuthorizationContext)
     assert authorization.tenant_id == tenant_id
     assert authorization.user_id == user_id
@@ -103,6 +115,21 @@ def test_query_api_forwards_authorization_and_limit(
     assert authorization.permissions == current_user.permissions
     assert authorization.attributes == current_user.attributes
     assert captured["limit"] == 12
+
+    payload = response.model_dump()
+
+    assert payload["selected_path"] == "normal"
+    assert payload["executed_path"] == "normal"
+    assert payload["routing_source"] == "jev"
+    assert payload["routing_choice"] == "normal"
+    assert payload["routing_confidence"] == 0.95
+    assert payload["routing_fallback_reason"] is None
+
+    assert payload["routing_model"] == "jev-test"
+    assert payload["routing_input_tokens"] == 340
+    assert payload["routing_output_tokens"] == 38
+    assert payload["routing_latency_ms"] == 1141.0
+    assert payload["routing_api_calls"] == 1
 
 
 def test_unhandled_error_hides_internals() -> None:

@@ -1,5 +1,7 @@
 import re
 from dataclasses import dataclass, replace
+from time import perf_counter
+from typing import Any
 from uuid import UUID
 
 from sqlalchemy.orm import Session
@@ -10,6 +12,7 @@ from sentineliq.contracts import (
     LLMProvider,
     QueryVariantOrigin,
 )
+from sentineliq.contracts.query import QueryIntent, QueryPath, QueryPlan
 from sentineliq.providers import (
     OpenAIGenerationProvider,
 )
@@ -77,11 +80,50 @@ class RAGAnswer:
     answer: str
     citations: list[Citation]
     retrieval_query: str
+
     rewrite_used: bool = False
     retrieved_titles: tuple[str, ...] = ()
     techniques: tuple[str, ...] = ()
+
     degraded: bool = False
     degradation_reason: str | None = None
+
+    selected_path: str | None = None
+    executed_path: str | None = None
+
+    routing_source: str = "deterministic"
+    routing_choice: str | None = None
+    routing_confidence: float | None = None
+    routing_fallback_reason: str | None = None
+
+    routing_model: str | None = None
+    routing_input_tokens: int | None = None
+    routing_output_tokens: int | None = None
+    routing_latency_ms: float | None = None
+    routing_api_calls: int = 0
+
+    dense_latency_ms: float | None = None
+    sparse_latency_ms: float | None = None
+    fusion_latency_ms: float | None = None
+    rerank_latency_ms: float | None = None
+    parent_expansion_latency_ms: float | None = None
+
+    dense_candidate_count: int | None = None
+    sparse_candidate_count: int | None = None
+    fused_candidate_count: int | None = None
+    rerank_candidate_count: int | None = None
+    final_result_count: int | None = None
+
+    rerank_fallback_used: bool = False
+
+    generation_provider: str | None = None
+    generation_model: str | None = None
+
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+
+    generation_latency_ms: float | None = None
+    total_rag_latency_ms: float | None = None
 
 
 class RAGService:
@@ -119,6 +161,8 @@ class RAGService:
         authorization: AuthorizationContext,
         limit: int = 5,
     ) -> RAGAnswer:
+        rag_started = perf_counter()
+
         question = question.strip()
 
         if not question:
@@ -126,18 +170,46 @@ class RAGService:
 
         if authorization.tenant_id != tenant_id:
             raise ValueError("Authorization tenant does not match requested tenant")
+
         if not authorization.has_permission("knowledge:query"):
             raise PermissionError("knowledge:query permission is required")
+
         if limit <= 0 or limit > 20:
             raise ValueError("limit must be between 1 and 20")
 
         analysis = self._query_analyzer.analyze(question)
 
         plan = self._query_planner.plan(analysis)
+
+        # Pure conversational queries bypass retrieval and generation.
+        # Authorization checks must remain before this branch.
+        if analysis.intent is QueryIntent.CONVERSATIONAL and plan.path is QueryPath.FAST:
+            return RAGAnswer(
+                answer=self._conversational_response(question),
+                citations=[],
+                retrieval_query=question,
+                selected_path=plan.path.value,
+                executed_path=QueryPath.FAST.value,
+                routing_source=plan.routing_source,
+                routing_choice=plan.routing_choice,
+                routing_confidence=plan.routing_confidence,
+                routing_fallback_reason=plan.routing_fallback_reason,
+                routing_model=plan.routing_model,
+                routing_input_tokens=plan.routing_input_tokens,
+                routing_output_tokens=plan.routing_output_tokens,
+                routing_latency_ms=plan.routing_latency_ms,
+                routing_api_calls=plan.routing_api_calls,
+                final_result_count=0,
+                total_rag_latency_ms=self._elapsed_ms(rag_started),
+            )
+
         plan = replace(
             plan,
             top_k=limit,
-            candidate_k=max(plan.candidate_k, limit * 2),
+            candidate_k=max(
+                plan.candidate_k,
+                limit * 2,
+            ),
         )
 
         access_scope = self._access_scope(
@@ -152,34 +224,45 @@ class RAGService:
         variant_queries: tuple[str, ...] = ()
         executor_query = question
 
+        # Query rewriting.
         if plan.rewrite:
             variant = self._query_rewriter.rewrite(question)
+
             retrieval_query = variant.text
             executor_query = variant.text
+
             rewrite_used = variant.origin is QueryVariantOrigin.REWRITE
 
             if rewrite_used:
                 techniques.append("rewrite")
 
+        # Hypothetical document embeddings.
         if plan.hyde:
             hypothetical = self._hyde_generator.generate(question)
 
             if hypothetical is not None:
                 retrieval_query = hypothetical.text
+
                 variant_queries = (hypothetical.text,)
+
                 executor_query = question
+
                 techniques.append("hyde")
 
+        # Multi-query retrieval and optional RAG-Fusion.
         elif plan.multi_query:
             alternates = self._query_expander.expand(question)
 
             if alternates:
                 retrieval_query = question
+
                 variant_queries = (
                     question,
                     *[item.text for item in alternates],
                 )
+
                 executor_query = question
+
                 techniques.append("multi_query")
 
                 if plan.rag_fusion:
@@ -191,6 +274,7 @@ class RAGService:
         if plan.parent_expansion:
             techniques.append("parent_expansion")
 
+        # Execute the selected retrieval plan.
         execution = self._query_executor.execute(
             session=session,
             tenant_id=tenant_id,
@@ -200,36 +284,43 @@ class RAGService:
             variant_queries=variant_queries,
         )
 
+        retrieval_metrics = self._retrieval_metrics()
+
         results = execution.results
 
         retrieved_titles = tuple(result.document_title for result in results)
 
+        # No retrieved evidence.
         if not results:
-            return RAGAnswer(
-                answer=(INSUFFICIENT_EVIDENCE_ANSWER),
-                citations=[],
+            return self._build_non_generated_answer(
+                answer=INSUFFICIENT_EVIDENCE_ANSWER,
                 retrieval_query=retrieval_query,
                 rewrite_used=rewrite_used,
                 retrieved_titles=retrieved_titles,
-                techniques=tuple(techniques),
-                degraded=execution.degraded,
-                degradation_reason=execution.degradation_reason,
+                techniques=techniques,
+                plan=plan,
+                execution=execution,
+                retrieval_metrics=retrieval_metrics,
+                rag_started=rag_started,
             )
 
+        # Assemble authorized evidence.
         assembled = self._context_assembler.assemble(results)
 
         if not assembled.items:
-            return RAGAnswer(
-                answer=(INSUFFICIENT_EVIDENCE_ANSWER),
-                citations=[],
+            return self._build_non_generated_answer(
+                answer=INSUFFICIENT_EVIDENCE_ANSWER,
                 retrieval_query=retrieval_query,
                 rewrite_used=rewrite_used,
                 retrieved_titles=retrieved_titles,
-                techniques=tuple(techniques),
-                degraded=execution.degraded,
-                degradation_reason=execution.degradation_reason,
+                techniques=techniques,
+                plan=plan,
+                execution=execution,
+                retrieval_metrics=retrieval_metrics,
+                rag_started=rag_started,
             )
 
+        # Grounded answer generation.
         generation = self._generation_provider.generate(
             GenerationRequest(
                 instructions=(
@@ -258,18 +349,38 @@ class RAGService:
 
         answer = generation.text.strip()
 
+        # Generated insufficient-evidence response.
         if is_insufficient_evidence_answer(answer):
             return RAGAnswer(
-                answer=(INSUFFICIENT_EVIDENCE_ANSWER),
+                answer=INSUFFICIENT_EVIDENCE_ANSWER,
                 citations=[],
                 retrieval_query=retrieval_query,
                 rewrite_used=rewrite_used,
                 retrieved_titles=retrieved_titles,
                 techniques=tuple(techniques),
                 degraded=execution.degraded,
-                degradation_reason=execution.degradation_reason,
+                degradation_reason=(execution.degradation_reason),
+                selected_path=plan.path.value,
+                executed_path=execution.executed_path.value,
+                routing_source=plan.routing_source,
+                routing_choice=plan.routing_choice,
+                routing_confidence=plan.routing_confidence,
+                routing_fallback_reason=plan.routing_fallback_reason,
+                routing_model=plan.routing_model,
+                routing_input_tokens=plan.routing_input_tokens,
+                routing_output_tokens=plan.routing_output_tokens,
+                routing_latency_ms=plan.routing_latency_ms,
+                routing_api_calls=plan.routing_api_calls,
+                **self._retrieval_metric_fields(retrieval_metrics),
+                generation_provider=generation.provider,
+                generation_model=generation.model,
+                input_tokens=generation.input_tokens,
+                output_tokens=generation.output_tokens,
+                generation_latency_ms=generation.latency_ms,
+                total_rag_latency_ms=self._elapsed_ms(rag_started),
             )
 
+        # Identify citation references used in the answer.
         used_numbers = self._used_citation_numbers(
             answer,
             len(assembled.items),
@@ -285,17 +396,18 @@ class RAGService:
 
             citations.append(
                 Citation(
-                    number=(item.number),
-                    document_id=(result.document_id),
-                    document_title=(result.document_title),
+                    number=item.number,
+                    document_id=result.document_id,
+                    document_title=result.document_title,
                     document_version_id=(result.document_version_id),
-                    version_number=(result.version_number),
-                    page_number=(result.page_number),
-                    chunk_id=(result.chunk_id),
-                    excerpt=(self._build_excerpt(result.content)),
+                    version_number=result.version_number,
+                    page_number=result.page_number,
+                    chunk_id=result.chunk_id,
+                    excerpt=self._build_excerpt(result.content),
                 )
             )
 
+        # Successful grounded response.
         return RAGAnswer(
             answer=answer,
             citations=citations,
@@ -305,7 +417,192 @@ class RAGService:
             techniques=tuple(techniques),
             degraded=execution.degraded,
             degradation_reason=execution.degradation_reason,
+            selected_path=plan.path.value,
+            executed_path=execution.executed_path.value,
+            routing_source=plan.routing_source,
+            routing_choice=plan.routing_choice,
+            routing_confidence=plan.routing_confidence,
+            routing_fallback_reason=plan.routing_fallback_reason,
+            routing_model=plan.routing_model,
+            routing_input_tokens=plan.routing_input_tokens,
+            routing_output_tokens=plan.routing_output_tokens,
+            routing_latency_ms=plan.routing_latency_ms,
+            routing_api_calls=plan.routing_api_calls,
+            **self._retrieval_metric_fields(retrieval_metrics),
+            generation_provider=generation.provider,
+            generation_model=generation.model,
+            input_tokens=generation.input_tokens,
+            output_tokens=generation.output_tokens,
+            generation_latency_ms=generation.latency_ms,
+            total_rag_latency_ms=self._elapsed_ms(rag_started),
         )
+
+    @staticmethod
+    def _conversational_response(
+        question: str,
+    ) -> str:
+        normalized = " ".join(question.casefold().split()).strip(" !?.,")
+
+        if normalized.startswith(("thanks", "thank you")):
+            return "You're welcome! Let me know if you need anything else."
+
+        if normalized in {
+            "bye",
+            "goodbye",
+            "good night",
+        }:
+            return "Goodbye! Feel free to return whenever you need assistance."
+
+        if normalized == "how are you":
+            return "I'm ready to help you explore your organization's knowledge and documents."
+
+        return (
+            "Hello! I'm SentinelIQ, your enterprise knowledge assistant. How can I help you today?"
+        )
+
+    def _retrieval_metrics(
+        self,
+    ) -> Any | None:
+        retrieval_service = getattr(
+            self._query_executor,
+            "_retrieval_service",
+            None,
+        )
+
+        if retrieval_service is None:
+            return None
+
+        metrics_method = getattr(
+            retrieval_service,
+            "metrics",
+            None,
+        )
+
+        if not callable(metrics_method):
+            return None
+
+        return metrics_method()
+
+    @staticmethod
+    def _retrieval_metric_fields(
+        retrieval_metrics: Any | None,
+    ) -> dict[str, Any]:
+        if retrieval_metrics is None:
+            return {
+                "dense_latency_ms": None,
+                "sparse_latency_ms": None,
+                "fusion_latency_ms": None,
+                "rerank_latency_ms": None,
+                "parent_expansion_latency_ms": None,
+                "dense_candidate_count": None,
+                "sparse_candidate_count": None,
+                "fused_candidate_count": None,
+                "rerank_candidate_count": None,
+                "final_result_count": None,
+                "rerank_fallback_used": False,
+            }
+
+        return {
+            "dense_latency_ms": getattr(
+                retrieval_metrics,
+                "dense_latency_ms",
+                None,
+            ),
+            "sparse_latency_ms": getattr(
+                retrieval_metrics,
+                "sparse_latency_ms",
+                None,
+            ),
+            "fusion_latency_ms": getattr(
+                retrieval_metrics,
+                "fusion_latency_ms",
+                None,
+            ),
+            "rerank_latency_ms": getattr(
+                retrieval_metrics,
+                "rerank_latency_ms",
+                None,
+            ),
+            "parent_expansion_latency_ms": getattr(
+                retrieval_metrics,
+                "parent_expansion_latency_ms",
+                None,
+            ),
+            "dense_candidate_count": getattr(
+                retrieval_metrics,
+                "dense_candidate_count",
+                None,
+            ),
+            "sparse_candidate_count": getattr(
+                retrieval_metrics,
+                "sparse_candidate_count",
+                None,
+            ),
+            "fused_candidate_count": getattr(
+                retrieval_metrics,
+                "fused_candidate_count",
+                None,
+            ),
+            "rerank_candidate_count": getattr(
+                retrieval_metrics,
+                "rerank_candidate_count",
+                None,
+            ),
+            "final_result_count": getattr(
+                retrieval_metrics,
+                "final_result_count",
+                None,
+            ),
+            "rerank_fallback_used": getattr(
+                retrieval_metrics,
+                "rerank_fallback_used",
+                False,
+            ),
+        }
+
+    @classmethod
+    def _build_non_generated_answer(
+        cls,
+        *,
+        answer: str,
+        retrieval_query: str,
+        rewrite_used: bool,
+        retrieved_titles: tuple[str, ...],
+        techniques: list[str],
+        plan: QueryPlan,
+        execution: Any,
+        retrieval_metrics: Any | None,
+        rag_started: float,
+    ) -> RAGAnswer:
+        return RAGAnswer(
+            answer=answer,
+            citations=[],
+            retrieval_query=retrieval_query,
+            rewrite_used=rewrite_used,
+            retrieved_titles=retrieved_titles,
+            techniques=tuple(techniques),
+            degraded=execution.degraded,
+            degradation_reason=execution.degradation_reason,
+            selected_path=plan.path.value,
+            executed_path=execution.executed_path.value,
+            routing_source=plan.routing_source,
+            routing_choice=plan.routing_choice,
+            routing_confidence=plan.routing_confidence,
+            routing_fallback_reason=plan.routing_fallback_reason,
+            routing_model=plan.routing_model,
+            routing_input_tokens=plan.routing_input_tokens,
+            routing_output_tokens=plan.routing_output_tokens,
+            routing_latency_ms=plan.routing_latency_ms,
+            routing_api_calls=plan.routing_api_calls,
+            **cls._retrieval_metric_fields(retrieval_metrics),
+            total_rag_latency_ms=cls._elapsed_ms(rag_started),
+        )
+
+    @staticmethod
+    def _elapsed_ms(
+        started: float,
+    ) -> float:
+        return (perf_counter() - started) * 1000.0
 
     @staticmethod
     def _access_scope(
@@ -317,7 +614,10 @@ class RAGService:
         if authorization.tenant_id != tenant_id:
             raise ValueError("Authorization tenant does not match requested tenant")
 
-        return resolve_access_scope(session, authorization)
+        return resolve_access_scope(
+            session,
+            authorization,
+        )
 
     @staticmethod
     def _used_citation_numbers(

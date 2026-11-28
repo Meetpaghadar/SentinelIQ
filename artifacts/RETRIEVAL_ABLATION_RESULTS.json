@@ -1,0 +1,433 @@
+{
+  "benchmark_cases": 44,
+  "configurations_evaluated": 5,
+  "total_evaluations": 220,
+  "results": {
+    "baseline": {
+      "quality": {
+        "passed": 37,
+        "total": 44,
+        "rag_accuracy_percent": 84.0909090909091,
+        "routing_correct": 44,
+        "routing_accuracy_percent": 100.0,
+        "recall_at_5": 0.9487179487179487,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.9603227890015855
+      },
+      "categories": {
+        "paraphrase": {
+          "passed": 10,
+          "total": 10
+        },
+        "acronym": {
+          "passed": 1,
+          "total": 1
+        },
+        "multi_document": {
+          "passed": 2,
+          "total": 4
+        },
+        "noisy": {
+          "passed": 1,
+          "total": 3
+        },
+        "comparison": {
+          "passed": 4,
+          "total": 6
+        },
+        "lexical": {
+          "passed": 4,
+          "total": 5
+        },
+        "insufficient": {
+          "passed": 5,
+          "total": 5
+        },
+        "factual": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "latency_ms": {
+        "average_total_rag": 5192.815113634093,
+        "average_dense": 415.3014863629571,
+        "average_sparse": 555.1832863592691,
+        "average_fusion": 0.4013613612518053,
+        "average_rerank": 2467.2603272735037,
+        "average_parent_expansion": 6.548761359722861,
+        "average_generation": 1743.9712772770276,
+        "embedding_total": 13845.583599992096,
+        "generation_provider_total": 76734.73620018922
+      },
+      "usage": {
+        "embedding_api_calls": 44,
+        "texts_embedded": 44,
+        "generation_calls": 44,
+        "reranker_calls": 44,
+        "input_tokens": 62498,
+        "output_tokens": 6508
+      },
+      "fallbacks": {
+        "reranker": 0
+      },
+      "failed_cases": [
+        "H06",
+        "H09",
+        "H11",
+        "H13",
+        "H37",
+        "H39",
+        "H40"
+      ],
+      "accuracy_delta_pp": 0.0,
+      "latency_delta_percent": 0.0
+    },
+    "rewrite": {
+      "quality": {
+        "passed": 35,
+        "total": 44,
+        "rag_accuracy_percent": 79.54545454545455,
+        "routing_correct": 44,
+        "routing_accuracy_percent": 100.0,
+        "recall_at_5": 0.9230769230769231,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.9404841835023782
+      },
+      "categories": {
+        "paraphrase": {
+          "passed": 9,
+          "total": 10
+        },
+        "acronym": {
+          "passed": 1,
+          "total": 1
+        },
+        "multi_document": {
+          "passed": 1,
+          "total": 4
+        },
+        "noisy": {
+          "passed": 1,
+          "total": 3
+        },
+        "comparison": {
+          "passed": 3,
+          "total": 6
+        },
+        "lexical": {
+          "passed": 5,
+          "total": 5
+        },
+        "insufficient": {
+          "passed": 5,
+          "total": 5
+        },
+        "factual": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "latency_ms": {
+        "average_total_rag": 5933.114275000248,
+        "average_dense": 344.6916818171634,
+        "average_sparse": 534.1035999974173,
+        "average_fusion": 0.42129318171646446,
+        "average_rerank": 2305.7699068264233,
+        "average_parent_expansion": 6.42679090378806,
+        "average_generation": 1722.1024000014454,
+        "embedding_total": 11280.338800221216,
+        "generation_provider_total": 120469.87549995538
+      },
+      "usage": {
+        "embedding_api_calls": 44,
+        "texts_embedded": 44,
+        "generation_calls": 88,
+        "reranker_calls": 44,
+        "input_tokens": 67029,
+        "output_tokens": 7386
+      },
+      "fallbacks": {
+        "reranker": 0
+      },
+      "failed_cases": [
+        "H04",
+        "H05",
+        "H06",
+        "H08",
+        "H09",
+        "H13",
+        "H37",
+        "H39",
+        "H40"
+      ],
+      "accuracy_delta_pp": -4.545454545454547,
+      "latency_delta_percent": 14.256220280642173
+    },
+    "multi": {
+      "quality": {
+        "passed": 36,
+        "total": 44,
+        "rag_accuracy_percent": 81.81818181818183,
+        "routing_correct": 44,
+        "routing_accuracy_percent": 100.0,
+        "recall_at_5": 0.9487179487179487,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.9603227890015855
+      },
+      "categories": {
+        "paraphrase": {
+          "passed": 10,
+          "total": 10
+        },
+        "acronym": {
+          "passed": 1,
+          "total": 1
+        },
+        "multi_document": {
+          "passed": 2,
+          "total": 4
+        },
+        "noisy": {
+          "passed": 1,
+          "total": 3
+        },
+        "comparison": {
+          "passed": 2,
+          "total": 6
+        },
+        "lexical": {
+          "passed": 5,
+          "total": 5
+        },
+        "insufficient": {
+          "passed": 5,
+          "total": 5
+        },
+        "factual": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "latency_ms": {
+        "average_total_rag": 8427.841302272018,
+        "average_dense": 973.3528431930939,
+        "average_sparse": 2109.10627045748,
+        "average_fusion": 1.6393749961439013,
+        "average_rerank": 2441.729054548143,
+        "average_parent_expansion": 6.52162499318365,
+        "average_generation": 1780.1597999959167,
+        "embedding_total": 30815.9673998598,
+        "generation_provider_total": 127186.2686004024
+      },
+      "usage": {
+        "embedding_api_calls": 125,
+        "texts_embedded": 125,
+        "generation_calls": 88,
+        "reranker_calls": 44,
+        "input_tokens": 68019,
+        "output_tokens": 7685
+      },
+      "fallbacks": {
+        "reranker": 0
+      },
+      "failed_cases": [
+        "H06",
+        "H08",
+        "H09",
+        "H13",
+        "H14",
+        "H37",
+        "H39",
+        "H40"
+      ],
+      "accuracy_delta_pp": -2.2727272727272663,
+      "latency_delta_percent": 62.29811995701795
+    },
+    "hyde": {
+      "quality": {
+        "passed": 35,
+        "total": 44,
+        "rag_accuracy_percent": 79.54545454545455,
+        "routing_correct": 44,
+        "routing_accuracy_percent": 100.0,
+        "recall_at_5": 0.9230769230769231,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.9404841835023782
+      },
+      "categories": {
+        "paraphrase": {
+          "passed": 9,
+          "total": 10
+        },
+        "acronym": {
+          "passed": 1,
+          "total": 1
+        },
+        "multi_document": {
+          "passed": 1,
+          "total": 4
+        },
+        "noisy": {
+          "passed": 1,
+          "total": 3
+        },
+        "comparison": {
+          "passed": 3,
+          "total": 6
+        },
+        "lexical": {
+          "passed": 5,
+          "total": 5
+        },
+        "insufficient": {
+          "passed": 5,
+          "total": 5
+        },
+        "factual": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "latency_ms": {
+        "average_total_rag": 8202.572888641787,
+        "average_dense": 488.26047272516666,
+        "average_sparse": 1009.7793681726961,
+        "average_fusion": 0.6089681992307305,
+        "average_rerank": 2583.6066704439213,
+        "average_parent_expansion": 8.563075000314381,
+        "average_generation": 1935.9559409045191,
+        "embedding_total": 15243.127899826504,
+        "generation_provider_total": 180697.95139948837
+      },
+      "usage": {
+        "embedding_api_calls": 44,
+        "texts_embedded": 44,
+        "generation_calls": 88,
+        "reranker_calls": 44,
+        "input_tokens": 75579,
+        "output_tokens": 13727
+      },
+      "fallbacks": {
+        "reranker": 0
+      },
+      "failed_cases": [
+        "H04",
+        "H06",
+        "H08",
+        "H09",
+        "H12",
+        "H13",
+        "H37",
+        "H38",
+        "H40"
+      ],
+      "accuracy_delta_pp": -4.545454545454547,
+      "latency_delta_percent": 57.96004111730011
+    },
+    "fusion": {
+      "quality": {
+        "passed": 35,
+        "total": 44,
+        "rag_accuracy_percent": 79.54545454545455,
+        "routing_correct": 44,
+        "routing_accuracy_percent": 100.0,
+        "recall_at_5": 0.9230769230769231,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.9404841835023782
+      },
+      "categories": {
+        "paraphrase": {
+          "passed": 10,
+          "total": 10
+        },
+        "acronym": {
+          "passed": 1,
+          "total": 1
+        },
+        "multi_document": {
+          "passed": 1,
+          "total": 4
+        },
+        "noisy": {
+          "passed": 1,
+          "total": 3
+        },
+        "comparison": {
+          "passed": 2,
+          "total": 6
+        },
+        "lexical": {
+          "passed": 5,
+          "total": 5
+        },
+        "insufficient": {
+          "passed": 5,
+          "total": 5
+        },
+        "factual": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "latency_ms": {
+        "average_total_rag": 9328.495170455426,
+        "average_dense": 1022.4592408974951,
+        "average_sparse": 2230.773740926948,
+        "average_fusion": 2.115979541982101,
+        "average_rerank": 2563.2841091031546,
+        "average_parent_expansion": 8.082949998259375,
+        "average_generation": 1831.0129500089467,
+        "embedding_total": 33286.23110067565,
+        "generation_provider_total": 136314.40730043687
+      },
+      "usage": {
+        "embedding_api_calls": 126,
+        "texts_embedded": 126,
+        "generation_calls": 88,
+        "reranker_calls": 44,
+        "input_tokens": 65784,
+        "output_tokens": 7250
+      },
+      "fallbacks": {
+        "reranker": 0
+      },
+      "failed_cases": [
+        "H06",
+        "H08",
+        "H09",
+        "H12",
+        "H13",
+        "H14",
+        "H37",
+        "H38",
+        "H40"
+      ],
+      "accuracy_delta_pp": -4.545454545454547,
+      "latency_delta_percent": 79.64235133199371
+    }
+  },
+  "decision": {
+    "default": "baseline",
+    "enabled": [
+      "dense",
+      "bm25",
+      "rrf",
+      "rerank",
+      "parent_expansion"
+    ],
+    "disabled_by_default": [
+      "rewrite",
+      "multi_query",
+      "hyde",
+      "rag_fusion"
+    ],
+    "reason": "Baseline achieved the highest benchmark pass rate and lowest average latency."
+  },
+  "limitations": [
+    "Document-level retrieval metrics",
+    "Citation coverage is not claim-level correctness",
+    "Single run per configuration",
+    "Small benchmark and limited corpus",
+    "Routing accuracy requires independent validation"
+  ]
+}

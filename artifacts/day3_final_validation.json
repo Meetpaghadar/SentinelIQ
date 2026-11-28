@@ -1,0 +1,75 @@
+﻿[
+    {
+        "id":  "FINAL_FAST",
+        "question":  "Good evening!",
+        "selected_path":  "fast",
+        "executed_path":  "fast",
+        "routing_source":  "deterministic",
+        "routing_choice":  null,
+        "routing_confidence":  null,
+        "routing_model":  null,
+        "routing_input_tokens":  null,
+        "routing_output_tokens":  null,
+        "routing_latency_ms":  null,
+        "routing_api_calls":  0,
+        "routing_fallback_reason":  null,
+        "total_latency_ms":  4686,
+        "degraded":  false,
+        "citation_count":  0,
+        "answer":  "Hello! I\u0027m SentinelIQ, your enterprise knowledge assistant. How can I help you today?",
+        "citations":  [
+
+                      ]
+    },
+    {
+        "id":  "FINAL_NORMAL",
+        "question":  "What is perplexity in language modeling?",
+        "selected_path":  "normal",
+        "executed_path":  "normal",
+        "routing_source":  "jev",
+        "routing_choice":  "normal",
+        "routing_confidence":  1.0,
+        "routing_model":  "jev-1.14.0",
+        "routing_input_tokens":  574,
+        "routing_output_tokens":  60,
+        "routing_latency_ms":  1027.501199976541,
+        "routing_api_calls":  1,
+        "routing_fallback_reason":  null,
+        "total_latency_ms":  13895,
+        "degraded":  false,
+        "citation_count":  3,
+        "answer":  "In language modeling, **perplexity** is an evaluation metric derived from the **inverse probability** that a language model assigns to a **test word sequence**, **normalized by the number of words (or tokens)**. Specifically, for a test set \\(W = w_1 w_2 \\dots w_N\\), perplexity is defined as the inverse probability of the sequence, normalized per word/token (using the \\(N\\)th root). [1]\n\nBecause of the inverse relationship, **higher probability of the test set â lower perplexity**, and **lower perplexity indicates a better predictor** of the test data. [2][5]",
+        "citations":  [
+                          {
+                              "number":  1,
+                              "document_id":  "e84b7e96-62b2-4fbc-9e3a-3dfb9c3ea445",
+                              "document_title":  "NLP standford",
+                              "document_version_id":  "ffedd9d9-1ca8-426d-9754-0a3730942cc1",
+                              "version_number":  1,
+                              "page_number":  84,
+                              "chunk_id":  "c1fd4a40-73d9-443c-a70a-29bbbdbea580",
+                              "excerpt":  "We said above that we evaluate language models based on which one assigns a higher probability to the test set. A better model is better at predicting upcoming words, and so it will be less surprised by (i.e., assign a higher probability to) each word when it occurs in the test set. Indeed, a perfec..."
+                          },
+                          {
+                              "number":  2,
+                              "document_id":  "e84b7e96-62b2-4fbc-9e3a-3dfb9c3ea445",
+                              "document_title":  "NLP standford",
+                              "document_version_id":  "ffedd9d9-1ca8-426d-9754-0a3730942cc1",
+                              "version_number":  1,
+                              "page_number":  84,
+                              "chunk_id":  "47544c9a-7359-4269-a7f5-ec4c4eb38bba",
+                              "excerpt":  "i=1 1 P(wi|w1 ...wiâ1) (3.15) Note that because of the inverse in Eq. 3.15, the higher the probability of the word sequence, the lower the perplexity. Thus the lower the perplexity of a model on the data, the better the model. Minimizing perplexity is equivalent to maximizing the test set probabilit..."
+                          },
+                          {
+                              "number":  5,
+                              "document_id":  "e84b7e96-62b2-4fbc-9e3a-3dfb9c3ea445",
+                              "document_title":  "NLP standford",
+                              "document_version_id":  "ffedd9d9-1ca8-426d-9754-0a3730942cc1",
+                              "version_number":  1,
+                              "page_number":  85,
+                              "chunk_id":  "9f9cdc9e-dc60-45ad-9728-0361c1c1aa73",
+                              "excerpt":  "170 109 As we see above, the more information the n-gram gives us about the word sequence, the higher the probability the n-gram will assign to the string. A trigram model is less surprised than a unigram model because it has a better idea of what words might come next, and so it assigns them a high..."
+                          }
+                      ]
+    }
+]

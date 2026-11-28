@@ -22,8 +22,23 @@ class CitationResponse(BaseModel):
 class QueryResponse(BaseModel):
     answer: str
     citations: list[CitationResponse]
+
     degraded: bool = False
     degradation_reason: str | None = None
+
+    selected_path: str | None = None
+    executed_path: str | None = None
+
+    routing_source: str = "deterministic"
+    routing_choice: str | None = None
+    routing_confidence: float | None = None
+    routing_fallback_reason: str | None = None
+
+    routing_model: str | None = None
+    routing_input_tokens: int | None = None
+    routing_output_tokens: int | None = None
+    routing_latency_ms: float | None = None
+    routing_api_calls: int = 0
 
 
 class LoginRequest(BaseModel):

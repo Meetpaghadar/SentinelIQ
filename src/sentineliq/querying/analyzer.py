@@ -5,9 +5,7 @@ from sentineliq.contracts.query import (
     QueryComplexity,
     QueryIntent,
 )
-from sentineliq.decision import (
-    DecisionProvider,
-)
+from sentineliq.decision import DecisionProvider
 
 YEAR_PATTERN = re.compile(r"\b(?:19|20)\d{2}\b")
 
@@ -46,7 +44,7 @@ class QueryAnalyzer:
 
             complexity = self._refine_complexity(
                 query=normalized,
-                fallback=(deterministic_complexity),
+                fallback=deterministic_complexity,
             )
 
         temporal_intent = intent is QueryIntent.TEMPORAL or self._has_temporal_signal(normalized)
@@ -67,8 +65,8 @@ class QueryAnalyzer:
             intent=intent,
             complexity=complexity,
             temporal_intent=temporal_intent,
-            relationship_intent=(relationship_intent),
-            structured_data_intent=(structured_data_intent),
+            relationship_intent=relationship_intent,
+            structured_data_intent=structured_data_intent,
             security_signals=security_signals,
         )
 
@@ -112,22 +110,34 @@ class QueryAnalyzer:
             "find evidence",
             "what evidence",
             "why did",
-            "why does",
             "root cause",
         )
 
         if any(term in lowered for term in investigation_terms):
             return QueryIntent.INVESTIGATION
 
-        conversational_terms = (
+        conversational_terms = {
             "hello",
-            "hi ",
-            "hey ",
+            "hi",
+            "hey",
             "thanks",
             "thank you",
-        )
+            "thanks for the help",
+            "thanks for your help",
+            "thank you for the help",
+            "thank you for your help",
+            "thanks a lot",
+            "thank you very much",
+            "good morning",
+            "good afternoon",
+            "good evening",
+            "good night",
+            "how are you",
+            "bye",
+            "goodbye",
+        }
 
-        if any(lowered.startswith(term) for term in conversational_terms):
+        if lowered.strip(" !?.,") in conversational_terms:
             return QueryIntent.CONVERSATIONAL
 
         return QueryIntent.FACTUAL
@@ -300,7 +310,7 @@ class QueryAnalyzer:
                 },
                 instructions=("Classify the primary intent of this enterprise knowledge query."),
                 choices={
-                    intent.value: (self._intent_description(intent))
+                    intent.value: self._intent_description(intent)
                     for intent in QueryIntent
                     if intent is not QueryIntent.UNKNOWN
                 },
@@ -308,10 +318,7 @@ class QueryAnalyzer:
 
             return QueryIntent(decision.choice)
 
-        except (
-            ValueError,
-            RuntimeError,
-        ):
+        except (ValueError, RuntimeError):
             return fallback
 
     def _refine_complexity(
@@ -338,20 +345,15 @@ class QueryAnalyzer:
                         "Requires moderate retrieval, comparison, filtering, or reasoning."
                     ),
                     QueryComplexity.DEEP.value: (
-                        "Requires multi-source "
-                        "investigation, complex "
-                        "reasoning, or iterative "
-                        "retrieval."
+                        "Requires multi-source investigation, "
+                        "complex reasoning, or iterative retrieval."
                     ),
                 },
             )
 
             return QueryComplexity(decision.choice)
 
-        except (
-            ValueError,
-            RuntimeError,
-        ):
+        except (ValueError, RuntimeError):
             return fallback
 
     @staticmethod

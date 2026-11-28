@@ -1,4 +1,5 @@
 from sentineliq.contracts.query import (
+    QueryAnalysis,
     QueryComplexity,
     QueryIntent,
 )
@@ -87,3 +88,37 @@ def test_security_signals_do_not_change_intent_or_complexity() -> None:
     assert clean.complexity is hostile.complexity
     assert hostile.security_signals
     assert clean.security_signals == ()
+
+
+def test_pure_greeting_is_conversational() -> None:
+    analyzer = QueryAnalyzer()
+
+    analysis = analyzer.analyze("Good morning!")
+
+    assert analysis.intent is QueryIntent.CONVERSATIONAL
+
+
+def test_greeting_with_knowledge_request_is_factual() -> None:
+    analyzer = QueryAnalyzer()
+
+    analysis = analyzer.analyze("Hi, what is our password reset policy?")
+
+    assert analysis.intent is QueryIntent.FACTUAL
+
+
+def test_policy_rationale_is_factual() -> None:
+    analyzer = QueryAnalyzer()
+
+    analysis = analyzer.analyze("Why does the organization require MFA?")
+
+    assert analysis.intent is QueryIntent.FACTUAL
+
+
+def test_root_cause_remains_investigation() -> None:
+    analyzer = QueryAnalyzer()
+
+    analysis: QueryAnalysis = analyzer.analyze(
+        "Investigate the root cause of the access control failure."
+    )
+
+    assert analysis.intent is QueryIntent.INVESTIGATION

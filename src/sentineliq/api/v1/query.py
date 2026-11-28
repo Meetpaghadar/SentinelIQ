@@ -6,27 +6,41 @@ from sentineliq.api.v1.schemas import (
     QueryRequest,
     QueryResponse,
 )
-from sentineliq.auth.dependencies import (
-    AuthenticatedUser,
-)
-from sentineliq.auth.permissions import (
-    require_permission,
-)
+from sentineliq.auth.dependencies import AuthenticatedUser
+from sentineliq.auth.permissions import require_permission
+from sentineliq.config import get_settings
 from sentineliq.db.session import get_db
-from sentineliq.embeddings.service import (
-    EmbeddingService,
-)
-from sentineliq.rag.service import (
-    RAGService,
-)
-from sentineliq.retrieval.service import (
-    RetrievalService,
-)
+from sentineliq.decision import JevDecisionProvider
+from sentineliq.embeddings.service import EmbeddingService
+from sentineliq.querying import QueryPlanner
+from sentineliq.rag.service import RAGService
+from sentineliq.retrieval.service import RetrievalService
 
 router = APIRouter(
     prefix="/api/v1",
     tags=["query"],
 )
+
+
+def _build_query_planner() -> QueryPlanner:
+    settings = get_settings()
+
+    if not settings.jev_enabled:
+        return QueryPlanner()
+
+    api_key = (settings.jev_api_key or "").strip()
+
+    if not api_key:
+        raise RuntimeError("Jev routing is enabled but the API key is missing")
+
+    return QueryPlanner(
+        decision_provider=JevDecisionProvider(
+            api_key=api_key,
+            model=settings.jev_model,
+            timeout_seconds=settings.jev_timeout_seconds,
+        ),
+        min_route_confidence=settings.jev_min_route_confidence,
+    )
 
 
 @router.post(
@@ -44,7 +58,10 @@ def query_knowledge(
 
     retrieval_service = RetrievalService(embedding_service)
 
-    rag_service = RAGService(retrieval_service)
+    rag_service = RAGService(
+        retrieval_service,
+        query_planner=_build_query_planner(),
+    )
 
     result = rag_service.answer(
         session=session,
@@ -59,16 +76,27 @@ def query_knowledge(
         citations=[
             CitationResponse(
                 number=citation.number,
-                document_id=(citation.document_id),
-                document_title=(citation.document_title),
-                document_version_id=(citation.document_version_id),
-                version_number=(citation.version_number),
-                page_number=(citation.page_number),
-                chunk_id=(citation.chunk_id),
-                excerpt=(citation.excerpt),
+                document_id=citation.document_id,
+                document_title=citation.document_title,
+                document_version_id=citation.document_version_id,
+                version_number=citation.version_number,
+                page_number=citation.page_number,
+                chunk_id=citation.chunk_id,
+                excerpt=citation.excerpt,
             )
             for citation in result.citations
         ],
         degraded=result.degraded,
         degradation_reason=result.degradation_reason,
+        selected_path=result.selected_path,
+        executed_path=result.executed_path,
+        routing_source=result.routing_source,
+        routing_choice=result.routing_choice,
+        routing_confidence=result.routing_confidence,
+        routing_fallback_reason=result.routing_fallback_reason,
+        routing_model=result.routing_model,
+        routing_input_tokens=result.routing_input_tokens,
+        routing_output_tokens=result.routing_output_tokens,
+        routing_latency_ms=result.routing_latency_ms,
+        routing_api_calls=result.routing_api_calls,
     )

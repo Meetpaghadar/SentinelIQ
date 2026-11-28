@@ -1,0 +1,341 @@
+{
+  "timestamp": "2026-11-17T19:05:07.745148+00:00",
+  "case_set": "frozen",
+  "mode": "baseline",
+  "quality": {
+    "passed": 6,
+    "total": 6,
+    "rag_accuracy_percent": 100.0,
+    "routing_correct": 6,
+    "routing_accuracy_percent": 100.0,
+    "recall_at_5": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_5": 1.0
+  },
+  "latency_ms": {
+    "average_total_rag": 5935.385083333434,
+    "average_dense": 981.7502666677077,
+    "average_sparse": 715.0557999993907,
+    "average_fusion": 0.6093333310370023,
+    "average_rerank": 2628.4303333304706,
+    "average_parent_expansion": 6.291666664765216,
+    "average_generation": 1598.0479500018798,
+    "embedding_total": 5361.949600017397,
+    "generation_provider_total": 9588.287700011279
+  },
+  "providers": {
+    "embedding_model": "text-embedding-3-small",
+    "generation_provider": "openai"
+  },
+  "usage": {
+    "embedding_api_calls": 6,
+    "texts_embedded": 6,
+    "generation_calls": 6,
+    "reranker_calls": 6,
+    "input_tokens": 8490,
+    "output_tokens": 773
+  },
+  "fallbacks": {
+    "reranker": 0
+  },
+  "cases": [
+    {
+      "index": 1,
+      "question": "What advice is given about writing?",
+      "success": true,
+      "failure_reason": null,
+      "intent": "factual",
+      "complexity": "simple",
+      "selected_path": "normal",
+      "executed_path": "normal",
+      "expected_path": "normal",
+      "techniques": [
+        "rerank",
+        "parent_expansion"
+      ],
+      "retrieved_titles": [
+        "JP Essay Writing",
+        "JP Essay Writing",
+        "JP Essay Writing",
+        "JP Essay Writing"
+      ],
+      "cited_titles": [
+        "JP Essay Writing",
+        "JP Essay Writing",
+        "JP Essay Writing",
+        "JP Essay Writing"
+      ],
+      "insufficient_evidence": false,
+      "latency_ms": {
+        "total": 9595.89739999501,
+        "dense": 3196.8442000070354,
+        "sparse": 843.1693000020459,
+        "fusion": 1.045699988026172,
+        "rerank": 3263.5142999934033,
+        "parent_expansion": 9.935299996868707,
+        "generation": 2272.613499997533
+      },
+      "candidate_counts": {
+        "dense": 40,
+        "sparse": 40,
+        "fused": 20,
+        "rerank": 20,
+        "final": 4
+      },
+      "usage": {
+        "input_tokens": 1711,
+        "output_tokens": 245
+      },
+      "rerank_fallback_used": false,
+      "degraded": false,
+      "degradation_reason": null
+    },
+    {
+      "index": 2,
+      "question": "What advice is given about improving memory while writing?",
+      "success": true,
+      "failure_reason": null,
+      "intent": "factual",
+      "complexity": "simple",
+      "selected_path": "normal",
+      "executed_path": "normal",
+      "expected_path": "normal",
+      "techniques": [
+        "rerank",
+        "parent_expansion"
+      ],
+      "retrieved_titles": [
+        "JP Essay Writing",
+        "Advice on Upskilling",
+        "Advice on Upskilling",
+        "Advice on Upskilling",
+        "Advice on Upskilling"
+      ],
+      "cited_titles": [
+        "JP Essay Writing"
+      ],
+      "insufficient_evidence": false,
+      "latency_ms": {
+        "total": 5247.006300007342,
+        "dense": 467.56960000493564,
+        "sparse": 772.786300003645,
+        "fusion": 0.6542000046465546,
+        "rerank": 2637.9803000018,
+        "parent_expansion": 7.781100008287467,
+        "generation": 1356.1534000036772
+      },
+      "candidate_counts": {
+        "dense": 40,
+        "sparse": 40,
+        "fused": 20,
+        "rerank": 20,
+        "final": 5
+      },
+      "usage": {
+        "input_tokens": 1825,
+        "output_tokens": 84
+      },
+      "rerank_fallback_used": false,
+      "degraded": false,
+      "degradation_reason": null
+    },
+    {
+      "index": 3,
+      "question": "What is a large language model?",
+      "success": true,
+      "failure_reason": null,
+      "intent": "factual",
+      "complexity": "simple",
+      "selected_path": "normal",
+      "executed_path": "normal",
+      "expected_path": "normal",
+      "techniques": [
+        "rerank",
+        "parent_expansion"
+      ],
+      "retrieved_titles": [
+        "NLP standford",
+        "NLP standford",
+        "NLP standford",
+        "NLP standford",
+        "NLP standford"
+      ],
+      "cited_titles": [
+        "NLP standford",
+        "NLP standford"
+      ],
+      "insufficient_evidence": false,
+      "latency_ms": {
+        "total": 5257.248099995195,
+        "dense": 703.6651999951573,
+        "sparse": 778.2730000035372,
+        "fusion": 0.34920001053251326,
+        "rerank": 2546.7965999996522,
+        "parent_expansion": 4.35299999662675,
+        "generation": 1220.3999000048498
+      },
+      "candidate_counts": {
+        "dense": 40,
+        "sparse": 40,
+        "fused": 20,
+        "rerank": 20,
+        "final": 5
+      },
+      "usage": {
+        "input_tokens": 1342,
+        "output_tokens": 75
+      },
+      "rerank_fallback_used": false,
+      "degraded": false,
+      "degradation_reason": null
+    },
+    {
+      "index": 4,
+      "question": "What is perplexity in language modeling?",
+      "success": true,
+      "failure_reason": null,
+      "intent": "factual",
+      "complexity": "simple",
+      "selected_path": "normal",
+      "executed_path": "normal",
+      "expected_path": "normal",
+      "techniques": [
+        "rerank",
+        "parent_expansion"
+      ],
+      "retrieved_titles": [
+        "NLP standford",
+        "NLP standford",
+        "NLP standford",
+        "NLP standford",
+        "NLP standford"
+      ],
+      "cited_titles": [
+        "NLP standford",
+        "NLP standford",
+        "NLP standford"
+      ],
+      "insufficient_evidence": false,
+      "latency_ms": {
+        "total": 5308.556500007398,
+        "dense": 304.9016000004485,
+        "sparse": 502.96119999256916,
+        "fusion": 0.45739999040961266,
+        "rerank": 2337.828499992611,
+        "parent_expansion": 5.129700002726167,
+        "generation": 2153.3760000020266
+      },
+      "candidate_counts": {
+        "dense": 40,
+        "sparse": 40,
+        "fused": 20,
+        "rerank": 20,
+        "final": 5
+      },
+      "usage": {
+        "input_tokens": 1906,
+        "output_tokens": 206
+      },
+      "rerank_fallback_used": false,
+      "degraded": false,
+      "degradation_reason": null
+    },
+    {
+      "index": 5,
+      "question": "What advice is given about upskilling?",
+      "success": true,
+      "failure_reason": null,
+      "intent": "factual",
+      "complexity": "simple",
+      "selected_path": "normal",
+      "executed_path": "normal",
+      "expected_path": "normal",
+      "techniques": [
+        "rerank",
+        "parent_expansion"
+      ],
+      "retrieved_titles": [
+        "Advice on Upskilling",
+        "Advice on Upskilling",
+        "Advice on Upskilling",
+        "Advice on Upskilling",
+        "Advice on Upskilling"
+      ],
+      "cited_titles": [
+        "Advice on Upskilling",
+        "Advice on Upskilling"
+      ],
+      "insufficient_evidence": false,
+      "latency_ms": {
+        "total": 5801.467400000547,
+        "dense": 795.2171999932034,
+        "sparse": 561.6471999965142,
+        "fusion": 0.446999998530373,
+        "rerank": 2766.8643000070006,
+        "parent_expansion": 4.804999989573844,
+        "generation": 1669.1366000013659
+      },
+      "candidate_counts": {
+        "dense": 40,
+        "sparse": 40,
+        "fused": 20,
+        "rerank": 20,
+        "final": 5
+      },
+      "usage": {
+        "input_tokens": 934,
+        "output_tokens": 146
+      },
+      "rerank_fallback_used": false,
+      "degraded": false,
+      "degradation_reason": null
+    },
+    {
+      "index": 6,
+      "question": "How do I configure an AWS VPC with Terraform?",
+      "success": true,
+      "failure_reason": null,
+      "intent": "factual",
+      "complexity": "simple",
+      "selected_path": "normal",
+      "executed_path": "normal",
+      "expected_path": "normal",
+      "techniques": [
+        "rerank",
+        "parent_expansion"
+      ],
+      "retrieved_titles": [
+        "NLP standford",
+        "NLP standford",
+        "NLP standford",
+        "NLP standford",
+        "NLP standford"
+      ],
+      "cited_titles": [],
+      "insufficient_evidence": true,
+      "latency_ms": {
+        "total": 4402.13479999511,
+        "dense": 422.30380000546575,
+        "sparse": 831.4977999980329,
+        "fusion": 0.7024999940767884,
+        "rerank": 2217.5979999883566,
+        "parent_expansion": 5.745899994508363,
+        "generation": 916.6083000018261
+      },
+      "candidate_counts": {
+        "dense": 4,
+        "sparse": 40,
+        "fused": 20,
+        "rerank": 20,
+        "final": 5
+      },
+      "usage": {
+        "input_tokens": 772,
+        "output_tokens": 17
+      },
+      "rerank_fallback_used": false,
+      "degraded": false,
+      "degradation_reason": null
+    }
+  ]
+}

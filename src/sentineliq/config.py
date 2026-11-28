@@ -109,6 +109,34 @@ class Settings(BaseSettings):
         default=None,
         validation_alias="SENTINELIQ_OPENAI_API_KEY",
     )
+    jev_enabled: bool = Field(
+        default=False,
+        validation_alias="SENTINELIQ_JEV_ENABLED",
+    )
+
+    jev_api_key: str | None = Field(
+        default=None,
+        validation_alias="SENTINELIQ_JEV_API_KEY",
+        repr=False,
+    )
+
+    jev_model: str = Field(
+        default="jev-latest",
+        validation_alias="SENTINELIQ_JEV_MODEL",
+    )
+
+    jev_timeout_seconds: float = Field(
+        default=10.0,
+        gt=0,
+        validation_alias="SENTINELIQ_JEV_TIMEOUT_SECONDS",
+    )
+
+    jev_min_route_confidence: float = Field(
+        default=0.6,
+        ge=0.0,
+        le=1.0,
+        validation_alias="SENTINELIQ_JEV_MIN_ROUTE_CONFIDENCE",
+    )
 
     embedding_model: str = Field(
         default="text-embedding-3-small",
