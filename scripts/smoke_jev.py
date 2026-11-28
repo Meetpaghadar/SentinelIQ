@@ -15,8 +15,7 @@ def main() -> None:
 
     state = {
         "query": (
-            "Investigate whether the production payment "
-            "system complies with the MFA policy."
+            "Investigate whether the production payment system complies with the MFA policy."
         ),
     }
 
@@ -110,4 +109,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-    

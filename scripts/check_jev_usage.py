@@ -15,9 +15,7 @@ provider = JevDecisionProvider(
 )
 
 decision = provider.choose(
-    state={
-        "query": "Explain the purpose of token prediction."
-    },
+    state={"query": "Explain the purpose of token prediction."},
     instructions="Select the appropriate retrieval route.",
     choices={
         "fast": "Greeting or acknowledgement",

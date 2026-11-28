@@ -31,43 +31,21 @@ def load_json(filename: str):
 
 
 def main() -> None:
-    deterministic_v1 = load_json(
-        "day3_routing_deterministic.json"
-    )
+    deterministic_v1 = load_json("day3_routing_deterministic.json")
 
-    deterministic_v2 = load_json(
-        "day3_routing_deterministic_v2.json"
-    )
+    deterministic_v2 = load_json("day3_routing_deterministic_v2.json")
 
-    jev_benchmark = load_json(
-        "day3_routing_jev.json"
-    )
+    jev_benchmark = load_json("day3_routing_jev.json")
 
-    live_validation = load_json(
-        "day3_live_validation.json"
-    )
+    live_validation = load_json("day3_live_validation.json")
 
-    final_validation = load_json(
-        "day3_final_validation.json"
-    )
+    final_validation = load_json("day3_final_validation.json")
 
-    original_fast = next(
-        case
-        for case in live_validation
-        if case["id"] == "V01"
-    )
+    original_fast = next(case for case in live_validation if case["id"] == "V01")
 
-    optimized_fast = next(
-        case
-        for case in final_validation
-        if case["id"] == "FINAL_FAST"
-    )
+    optimized_fast = next(case for case in final_validation if case["id"] == "FINAL_FAST")
 
-    final_normal = next(
-        case
-        for case in final_validation
-        if case["id"] == "FINAL_NORMAL"
-    )
+    final_normal = next(case for case in final_validation if case["id"] == "FINAL_NORMAL")
 
     before_ms = original_fast["latency_ms"]
     after_ms = optimized_fast["total_latency_ms"]
@@ -102,30 +80,16 @@ def main() -> None:
             ),
             "speedup": round(before_ms / after_ms, 2),
             "routing_calls_before": 1,
-            "routing_calls_after": (
-                optimized_fast["routing_api_calls"]
-            ),
-            "measurement_type": (
-                "Single-request before-and-after comparison"
-            ),
+            "routing_calls_after": (optimized_fast["routing_api_calls"]),
+            "measurement_type": ("Single-request before-and-after comparison"),
         },
         "final_normal_routing_metrics": {
             "model": final_normal["routing_model"],
-            "input_tokens": (
-                final_normal["routing_input_tokens"]
-            ),
-            "output_tokens": (
-                final_normal["routing_output_tokens"]
-            ),
-            "routing_latency_ms": (
-                final_normal["routing_latency_ms"]
-            ),
-            "routing_api_calls": (
-                final_normal["routing_api_calls"]
-            ),
-            "end_to_end_latency_ms": (
-                final_normal["total_latency_ms"]
-            ),
+            "input_tokens": (final_normal["routing_input_tokens"]),
+            "output_tokens": (final_normal["routing_output_tokens"]),
+            "routing_latency_ms": (final_normal["routing_latency_ms"]),
+            "routing_api_calls": (final_normal["routing_api_calls"]),
+            "end_to_end_latency_ms": (final_normal["total_latency_ms"]),
         },
         "frozen_policy": {
             "conversation_route": "deterministic",
@@ -154,8 +118,7 @@ def main() -> None:
         "limitations": [
             "Development benchmark contains only 30 cases.",
             "Historical Jev benchmark used the original analyzer.",
-            "Final optimized policy has not been benchmarked "
-            "again on all 30 development cases.",
+            "Final optimized policy has not been benchmarked again on all 30 development cases.",
             "Live validation is a small smoke-test evaluation.",
             "FAST latency comparison uses single measurements.",
             "FAST end-to-end latency requires further profiling.",
@@ -188,9 +151,7 @@ def main() -> None:
     print("Live routing smoke test: 6/6")
     print(
         "FAST latency reduction:",
-        report["fast_path_optimization"][
-            "latency_reduction_pct"
-        ],
+        report["fast_path_optimization"]["latency_reduction_pct"],
         "%",
     )
     print(

@@ -11,10 +11,11 @@ from sentineliq.models import (
     KnowledgeStatus,
     ParentChunk,
 )
-from sentineliq.retrieval.access import RetrievalAccessScope, build_access_predicates
-from sentineliq.retrieval.models import (
-    RetrievalResult,
+from sentineliq.retrieval.access import (
+    RetrievalAccessScope,
+    build_access_predicates,
 )
+from sentineliq.retrieval.models import RetrievalResult
 
 
 class ParentExpander:
@@ -101,20 +102,21 @@ class ParentExpander:
             expanded.append(
                 RetrievalResult(
                     chunk_id=parent_id,
-                    document_id=(row["document_id"]),
-                    document_title=(row["document_title"]),
+                    document_id=row["document_id"],
+                    document_title=row["document_title"],
                     document_version_id=(row["document_version_id"]),
-                    version_number=(row["version_number"]),
-                    page_number=(row["parent_page_number"]),
-                    content=(row["parent_content"]),
-                    similarity=(child.similarity),
-                    dense_score=(child.dense_score),
-                    sparse_score=(child.sparse_score),
-                    fusion_score=(child.fusion_score),
-                    dense_rank=(child.dense_rank),
-                    sparse_rank=(child.sparse_rank),
+                    version_number=row["version_number"],
+                    page_number=row["parent_page_number"],
+                    content=row["parent_content"],
+                    similarity=child.similarity,
+                    dense_score=child.dense_score,
+                    sparse_score=child.sparse_score,
+                    fusion_score=child.fusion_score,
+                    dense_rank=child.dense_rank,
+                    sparse_rank=child.sparse_rank,
                     retrieval_method=(f"{child.retrieval_method}+parent"),
                     child_chunk_id=child.chunk_id,
+                    rerank_score=child.rerank_score,
                 )
             )
 

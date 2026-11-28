@@ -23,6 +23,8 @@ class RetrievalResult:
     retrieval_method: str = "unknown"
     child_chunk_id: UUID | None = None
 
+    rerank_score: float | None = None
+
     def with_updates(
         self,
         **changes: object,

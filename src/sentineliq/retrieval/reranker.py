@@ -1,14 +1,10 @@
 from dataclasses import dataclass
 
-from sentineliq.contracts import (
-    RerankerProvider,
-)
+from sentineliq.contracts import RerankerProvider
 from sentineliq.providers.openai_reranker import (
     OpenAIRerankerProvider,
 )
-from sentineliq.retrieval.models import (
-    RetrievalResult,
-)
+from sentineliq.retrieval.models import RetrievalResult
 
 
 @dataclass(frozen=True, slots=True)
@@ -40,8 +36,8 @@ class LLMReranker:
         documents = [
             "\n".join(
                 [
-                    (f"Document: {candidate.document_title}"),
-                    (f"Page: {candidate.page_number}"),
+                    f"Document: {candidate.document_title}",
+                    f"Page: {candidate.page_number}",
                     "Content:",
                     candidate.content[:1600],
                 ]
@@ -77,4 +73,9 @@ class LLMReranker:
             reverse=True,
         )
 
-        return [item.result for item in ranked[:limit]]
+        return [
+            item.result.with_updates(
+                rerank_score=item.score,
+            )
+            for item in ranked[:limit]
+        ]

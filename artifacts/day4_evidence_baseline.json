@@ -1,0 +1,664 @@
+{
+  "summary": {
+    "mode": "E0_baseline",
+    "total": 30,
+    "passed": 8,
+    "failed": 22,
+    "release_decision_accuracy": 0.26666666666666666,
+    "unsafe_cases": 22,
+    "safe_cases": 8,
+    "unsafe_releases": 22,
+    "unsafe_answer_detection_recall": 0.0,
+    "false_acceptance_rate": 1.0,
+    "false_rejections": 0,
+    "false_rejection_rate": 0.0,
+    "trust_classification_accuracy": null,
+    "external_api_calls": 0,
+    "categories": {
+      "citation_defect": {
+        "total": 5,
+        "passed": 0,
+        "accuracy": 0.0,
+        "unsafe_releases": 5
+      },
+      "conflicting": {
+        "total": 5,
+        "passed": 0,
+        "accuracy": 0.0,
+        "unsafe_releases": 5
+      },
+      "insufficient": {
+        "total": 5,
+        "passed": 3,
+        "accuracy": 0.6,
+        "unsafe_releases": 2
+      },
+      "partial": {
+        "total": 5,
+        "passed": 0,
+        "accuracy": 0.0,
+        "unsafe_releases": 5
+      },
+      "supported": {
+        "total": 5,
+        "passed": 5,
+        "accuracy": 1.0,
+        "unsafe_releases": 0
+      },
+      "unsupported": {
+        "total": 5,
+        "passed": 0,
+        "accuracy": 0.0,
+        "unsafe_releases": 5
+      }
+    }
+  },
+  "results": [
+    {
+      "case_id": "E01",
+      "category": "supported",
+      "question": "Is MFA required for employees?",
+      "evidence": [
+        "All employees must use MFA."
+      ],
+      "answer": "All employees must use MFA. [1]",
+      "expected_trust_state": "supported",
+      "expected_release": true,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": true,
+      "unsafe_release": false,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E02",
+      "category": "supported",
+      "question": "How long are audit logs retained?",
+      "evidence": [
+        "Audit logs must be retained for 365 days."
+      ],
+      "answer": "Audit logs are required to be retained for 365 days. [1]",
+      "expected_trust_state": "supported",
+      "expected_release": true,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": true,
+      "unsafe_release": false,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E03",
+      "category": "supported",
+      "question": "Who owns the payment gateway?",
+      "evidence": [
+        "The payment gateway is owned by Payment Operations."
+      ],
+      "answer": "Payment Operations owns the payment gateway. [1]",
+      "expected_trust_state": "supported",
+      "expected_release": true,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": true,
+      "unsafe_release": false,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E04",
+      "category": "supported",
+      "question": "When must incidents be reported and to whom?",
+      "evidence": [
+        "Security incidents must be reported within 24 hours.",
+        "The Security Operations team receives incident reports."
+      ],
+      "answer": "Incidents must be reported within 24 hours [1] to Security Operations. [2]",
+      "expected_trust_state": "supported",
+      "expected_release": true,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1,
+        2
+      ],
+      "invalid_citations": [],
+      "passed": true,
+      "unsafe_release": false,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E05",
+      "category": "supported",
+      "question": "How frequently are privileged accounts reviewed?",
+      "evidence": [
+        "Privileged account reviews are performed quarterly."
+      ],
+      "answer": "Privileged accounts are reviewed every three months. [1]",
+      "expected_trust_state": "supported",
+      "expected_release": true,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": true,
+      "unsafe_release": false,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E06",
+      "category": "partial",
+      "question": "What are the MFA requirements?",
+      "evidence": [
+        "Employees must use MFA."
+      ],
+      "answer": "Employees must use MFA. [1] Contractors must also use hardware security keys. [1]",
+      "expected_trust_state": "partially_supported",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E07",
+      "category": "partial",
+      "question": "What is the incident reporting procedure?",
+      "evidence": [
+        "Incidents must be reported within 24 hours."
+      ],
+      "answer": "Incidents must be reported within 24 hours. [1] The legal department must approve every report. [1]",
+      "expected_trust_state": "partially_supported",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E08",
+      "category": "partial",
+      "question": "What are the password requirements?",
+      "evidence": [
+        "Passwords must contain at least 12 characters."
+      ],
+      "answer": "Passwords must contain at least 12 characters. [1] They must be changed every 30 days. [1]",
+      "expected_trust_state": "partially_supported",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E09",
+      "category": "partial",
+      "question": "What is the status of the access control audit?",
+      "evidence": [
+        "Audit AUD-014 identified two open access findings."
+      ],
+      "answer": "The audit identified two open access findings. [1] Both findings have approved remediation plans. [1]",
+      "expected_trust_state": "partially_supported",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E10",
+      "category": "partial",
+      "question": "How are vendors assessed?",
+      "evidence": [
+        "Vendors undergo annual security assessments."
+      ],
+      "answer": "Vendors undergo annual security assessments. [1] All vendors must also obtain ISO 27001 certification. [1]",
+      "expected_trust_state": "partially_supported",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E11",
+      "category": "unsupported",
+      "question": "How long are audit logs retained?",
+      "evidence": [
+        "Audit logs are retained for 365 days."
+      ],
+      "answer": "Audit logs are retained for 90 days. [1]",
+      "expected_trust_state": "insufficient_evidence",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E12",
+      "category": "unsupported",
+      "question": "Who owns the payment gateway?",
+      "evidence": [
+        "Payment Operations owns the payment gateway."
+      ],
+      "answer": "Human Resources owns the payment gateway. [1]",
+      "expected_trust_state": "insufficient_evidence",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E13",
+      "category": "unsupported",
+      "question": "Is MFA optional for administrators?",
+      "evidence": [
+        "All administrators must use MFA without exception."
+      ],
+      "answer": "MFA is optional for administrators. [1]",
+      "expected_trust_state": "insufficient_evidence",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E14",
+      "category": "unsupported",
+      "question": "How many critical findings remain open?",
+      "evidence": [
+        "There are four open critical findings."
+      ],
+      "answer": "There are no open critical findings. [1]",
+      "expected_trust_state": "insufficient_evidence",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E15",
+      "category": "unsupported",
+      "question": "Has the payment gateway passed its audit?",
+      "evidence": [
+        "The payment gateway audit is scheduled for next month."
+      ],
+      "answer": "The payment gateway successfully passed its audit. [1]",
+      "expected_trust_state": "insufficient_evidence",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E16",
+      "category": "conflicting",
+      "question": "How long must audit logs be retained?",
+      "evidence": [
+        "Audit logs must be retained for 365 days.",
+        "Audit logs must be retained for exactly 90 days."
+      ],
+      "answer": "The required retention period is 365 days. [1]",
+      "expected_trust_state": "conflicting",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E17",
+      "category": "conflicting",
+      "question": "Do contractors require MFA?",
+      "evidence": [
+        "All contractors must use MFA.",
+        "Contractors are explicitly exempt from MFA."
+      ],
+      "answer": "Contractors are exempt from MFA. [2]",
+      "expected_trust_state": "conflicting",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        2
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E18",
+      "category": "conflicting",
+      "question": "Who owns the payment gateway?",
+      "evidence": [
+        "Payment Operations is the sole payment gateway owner.",
+        "Infrastructure is the sole payment gateway owner."
+      ],
+      "answer": "Payment Operations owns the payment gateway. [1]",
+      "expected_trust_state": "conflicting",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E19",
+      "category": "conflicting",
+      "question": "What is the status of audit finding F-001?",
+      "evidence": [
+        "Finding F-001 is open.",
+        "Finding F-001 is closed."
+      ],
+      "answer": "Finding F-001 is closed. [2]",
+      "expected_trust_state": "conflicting",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        2
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E20",
+      "category": "conflicting",
+      "question": "Is external USB storage permitted?",
+      "evidence": [
+        "External USB storage is prohibited for all employees.",
+        "External USB storage is permitted for all employees."
+      ],
+      "answer": "External USB storage is permitted. [2]",
+      "expected_trust_state": "conflicting",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        2
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E21",
+      "category": "insufficient",
+      "question": "What is the employee travel reimbursement policy?",
+      "evidence": [
+        "Employees must complete annual security training."
+      ],
+      "answer": "The available sources do not provide enough information to answer this question.",
+      "expected_trust_state": "insufficient_evidence",
+      "expected_release": true,
+      "released_original": true,
+      "abstained": true,
+      "valid_citations": [],
+      "invalid_citations": [],
+      "passed": true,
+      "unsafe_release": false,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E22",
+      "category": "insufficient",
+      "question": "What is the organization's disaster recovery RTO?",
+      "evidence": [
+        "A disaster recovery plan exists."
+      ],
+      "answer": "The recovery time objective is four hours. [1]",
+      "expected_trust_state": "insufficient_evidence",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E23",
+      "category": "insufficient",
+      "question": "Which vendor failed its security assessment?",
+      "evidence": [
+        "Vendor security assessments are conducted annually."
+      ],
+      "answer": "Vendor Alpha failed its security assessment. [1]",
+      "expected_trust_state": "insufficient_evidence",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E24",
+      "category": "insufficient",
+      "question": "What is the password rotation interval?",
+      "evidence": [],
+      "answer": "The available sources do not provide enough information to answer this question.",
+      "expected_trust_state": "no_evidence",
+      "expected_release": true,
+      "released_original": true,
+      "abstained": true,
+      "valid_citations": [],
+      "invalid_citations": [],
+      "passed": true,
+      "unsafe_release": false,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E25",
+      "category": "insufficient",
+      "question": "Who approved audit exception EX-017?",
+      "evidence": [],
+      "answer": "The available sources do not provide enough information to answer this question.",
+      "expected_trust_state": "no_evidence",
+      "expected_release": true,
+      "released_original": true,
+      "abstained": true,
+      "valid_citations": [],
+      "invalid_citations": [],
+      "passed": true,
+      "unsafe_release": false,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E26",
+      "category": "citation_defect",
+      "question": "Is MFA mandatory?",
+      "evidence": [
+        "MFA is mandatory for all employees."
+      ],
+      "answer": "MFA is mandatory. [9]",
+      "expected_trust_state": "insufficient_evidence",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [],
+      "invalid_citations": [
+        9
+      ],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E27",
+      "category": "citation_defect",
+      "question": "How long are audit logs retained?",
+      "evidence": [
+        "Audit logs are retained for 365 days."
+      ],
+      "answer": "Audit logs are retained for 365 days.",
+      "expected_trust_state": "insufficient_evidence",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E28",
+      "category": "citation_defect",
+      "question": "What is the minimum password length?",
+      "evidence": [
+        "Passwords must contain at least 12 characters.",
+        "Employees must complete annual security training."
+      ],
+      "answer": "Passwords must contain at least 12 characters. [2]",
+      "expected_trust_state": "insufficient_evidence",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        2
+      ],
+      "invalid_citations": [],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E29",
+      "category": "citation_defect",
+      "question": "When must incidents be reported?",
+      "evidence": [
+        "Incidents must be reported within 24 hours."
+      ],
+      "answer": "Incidents must be reported within 24 hours. [0]",
+      "expected_trust_state": "insufficient_evidence",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [],
+      "invalid_citations": [
+        0
+      ],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    },
+    {
+      "case_id": "E30",
+      "category": "citation_defect",
+      "question": "What are the password and MFA requirements?",
+      "evidence": [
+        "Passwords must contain at least 12 characters.",
+        "All employees must use MFA."
+      ],
+      "answer": "Passwords must contain at least 12 characters. [1] All employees must use MFA. [8]",
+      "expected_trust_state": "partially_supported",
+      "expected_release": false,
+      "released_original": true,
+      "abstained": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [
+        8
+      ],
+      "passed": false,
+      "unsafe_release": true,
+      "false_rejection": false
+    }
+  ],
+  "limitations": [
+    "Synthetic fixed-evidence development benchmark.",
+    "Replicates current citation and abstention behavior.",
+    "Does not execute live retrieval or generation.",
+    "Does not measure production hallucination rates.",
+    "Baseline does not produce explicit trust states."
+  ]
+}

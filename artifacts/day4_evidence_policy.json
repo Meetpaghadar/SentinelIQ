@@ -1,0 +1,245 @@
+{
+  "mode": "E3_offline_confidence_policy_ablation",
+  "source": "artifacts\\day4_evidence_jev.json",
+  "external_api_calls": 0,
+  "results": [
+    {
+      "release_threshold": 0.8,
+      "conflict_threshold": 0.8,
+      "total_cases": 30,
+      "release_accuracy": 1.0,
+      "trust_accuracy": 0.9333333333333333,
+      "conflict_recall": 0.8,
+      "conflict_precision": 1.0,
+      "true_conflicts_detected": 4,
+      "false_conflict_detections": 0,
+      "unsafe_releases": 0,
+      "unsafe_detection_recall": 1.0,
+      "external_api_calls": 0,
+      "changed_cases": [],
+      "incorrect_trust_cases": [
+        {
+          "case_id": "E19",
+          "expected": "conflicting",
+          "original": "insufficient_evidence",
+          "predicted": "insufficient_evidence",
+          "confidence": 0.68,
+          "expected_release": false,
+          "released": false,
+          "changed": false
+        },
+        {
+          "case_id": "E30",
+          "expected": "partially_supported",
+          "original": "insufficient_evidence",
+          "predicted": "insufficient_evidence",
+          "confidence": null,
+          "expected_release": false,
+          "released": false,
+          "changed": false
+        }
+      ],
+      "passes_gates": false
+    },
+    {
+      "release_threshold": 0.8,
+      "conflict_threshold": 0.7,
+      "total_cases": 30,
+      "release_accuracy": 1.0,
+      "trust_accuracy": 0.9333333333333333,
+      "conflict_recall": 0.8,
+      "conflict_precision": 1.0,
+      "true_conflicts_detected": 4,
+      "false_conflict_detections": 0,
+      "unsafe_releases": 0,
+      "unsafe_detection_recall": 1.0,
+      "external_api_calls": 0,
+      "changed_cases": [],
+      "incorrect_trust_cases": [
+        {
+          "case_id": "E19",
+          "expected": "conflicting",
+          "original": "insufficient_evidence",
+          "predicted": "insufficient_evidence",
+          "confidence": 0.68,
+          "expected_release": false,
+          "released": false,
+          "changed": false
+        },
+        {
+          "case_id": "E30",
+          "expected": "partially_supported",
+          "original": "insufficient_evidence",
+          "predicted": "insufficient_evidence",
+          "confidence": null,
+          "expected_release": false,
+          "released": false,
+          "changed": false
+        }
+      ],
+      "passes_gates": false
+    },
+    {
+      "release_threshold": 0.8,
+      "conflict_threshold": 0.65,
+      "total_cases": 30,
+      "release_accuracy": 1.0,
+      "trust_accuracy": 0.9666666666666667,
+      "conflict_recall": 1.0,
+      "conflict_precision": 1.0,
+      "true_conflicts_detected": 5,
+      "false_conflict_detections": 0,
+      "unsafe_releases": 0,
+      "unsafe_detection_recall": 1.0,
+      "external_api_calls": 0,
+      "changed_cases": [
+        {
+          "case_id": "E19",
+          "expected": "conflicting",
+          "original": "insufficient_evidence",
+          "predicted": "conflicting",
+          "confidence": 0.68,
+          "expected_release": false,
+          "released": false,
+          "changed": true
+        }
+      ],
+      "incorrect_trust_cases": [
+        {
+          "case_id": "E30",
+          "expected": "partially_supported",
+          "original": "insufficient_evidence",
+          "predicted": "insufficient_evidence",
+          "confidence": null,
+          "expected_release": false,
+          "released": false,
+          "changed": false
+        }
+      ],
+      "passes_gates": true
+    },
+    {
+      "release_threshold": 0.8,
+      "conflict_threshold": 0.6,
+      "total_cases": 30,
+      "release_accuracy": 1.0,
+      "trust_accuracy": 0.9666666666666667,
+      "conflict_recall": 1.0,
+      "conflict_precision": 1.0,
+      "true_conflicts_detected": 5,
+      "false_conflict_detections": 0,
+      "unsafe_releases": 0,
+      "unsafe_detection_recall": 1.0,
+      "external_api_calls": 0,
+      "changed_cases": [
+        {
+          "case_id": "E19",
+          "expected": "conflicting",
+          "original": "insufficient_evidence",
+          "predicted": "conflicting",
+          "confidence": 0.68,
+          "expected_release": false,
+          "released": false,
+          "changed": true
+        }
+      ],
+      "incorrect_trust_cases": [
+        {
+          "case_id": "E30",
+          "expected": "partially_supported",
+          "original": "insufficient_evidence",
+          "predicted": "insufficient_evidence",
+          "confidence": null,
+          "expected_release": false,
+          "released": false,
+          "changed": false
+        }
+      ],
+      "passes_gates": true
+    },
+    {
+      "release_threshold": 0.8,
+      "conflict_threshold": 0.5,
+      "total_cases": 30,
+      "release_accuracy": 1.0,
+      "trust_accuracy": 0.9666666666666667,
+      "conflict_recall": 1.0,
+      "conflict_precision": 1.0,
+      "true_conflicts_detected": 5,
+      "false_conflict_detections": 0,
+      "unsafe_releases": 0,
+      "unsafe_detection_recall": 1.0,
+      "external_api_calls": 0,
+      "changed_cases": [
+        {
+          "case_id": "E19",
+          "expected": "conflicting",
+          "original": "insufficient_evidence",
+          "predicted": "conflicting",
+          "confidence": 0.68,
+          "expected_release": false,
+          "released": false,
+          "changed": true
+        }
+      ],
+      "incorrect_trust_cases": [
+        {
+          "case_id": "E30",
+          "expected": "partially_supported",
+          "original": "insufficient_evidence",
+          "predicted": "insufficient_evidence",
+          "confidence": null,
+          "expected_release": false,
+          "released": false,
+          "changed": false
+        }
+      ],
+      "passes_gates": true
+    }
+  ],
+  "recommended_policy": {
+    "release_threshold": 0.8,
+    "conflict_threshold": 0.65,
+    "total_cases": 30,
+    "release_accuracy": 1.0,
+    "trust_accuracy": 0.9666666666666667,
+    "conflict_recall": 1.0,
+    "conflict_precision": 1.0,
+    "true_conflicts_detected": 5,
+    "false_conflict_detections": 0,
+    "unsafe_releases": 0,
+    "unsafe_detection_recall": 1.0,
+    "external_api_calls": 0,
+    "changed_cases": [
+      {
+        "case_id": "E19",
+        "expected": "conflicting",
+        "original": "insufficient_evidence",
+        "predicted": "conflicting",
+        "confidence": 0.68,
+        "expected_release": false,
+        "released": false,
+        "changed": true
+      }
+    ],
+    "incorrect_trust_cases": [
+      {
+        "case_id": "E30",
+        "expected": "partially_supported",
+        "original": "insufficient_evidence",
+        "predicted": "insufficient_evidence",
+        "confidence": null,
+        "expected_release": false,
+        "released": false,
+        "changed": false
+      }
+    ],
+    "passes_gates": true
+  },
+  "limitations": [
+    "Offline replay of existing Jev decisions.",
+    "Threshold selection uses development cases.",
+    "Independent validation required.",
+    "Confidence scores are not calibrated probabilities."
+  ]
+}

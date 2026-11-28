@@ -313,7 +313,7 @@ def main() -> None:
                 },
                 "usage": {
                     "input_tokens": getattr(result, "input_tokens", 0) or 0,
-                 "output_tokens": getattr(result, "output_tokens", 0) or 0,
+                    "output_tokens": getattr(result, "output_tokens", 0) or 0,
                 },
                 "rerank_fallback_used": result.rerank_fallback_used,
                 "degraded": degraded,

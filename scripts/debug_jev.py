@@ -11,8 +11,7 @@ payload = {
     "model": "jev-latest",
     "state": {
         "query": (
-            "Investigate whether the production payment "
-            "system complies with the MFA policy."
+            "Investigate whether the production payment system complies with the MFA policy."
         ),
     },
     "questions": {
