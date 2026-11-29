@@ -15,7 +15,6 @@ from sentineliq.evidence.response_policy import (
 )
 from sentineliq.evidence.verifier import VerificationResult
 
-
 CANDIDATE = "All employees must use MFA. [1]"
 
 

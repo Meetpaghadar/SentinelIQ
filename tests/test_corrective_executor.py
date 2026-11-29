@@ -13,7 +13,6 @@ from sentineliq.evidence.corrective_executor import CorrectiveExecutor
 from sentineliq.evidence.verifier import VerificationResult
 from sentineliq.retrieval.access import RetrievalAccessScope
 
-
 TENANT_ID = uuid4()
 DOCUMENT_ID = uuid4()
 

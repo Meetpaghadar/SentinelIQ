@@ -226,13 +226,13 @@ def test_factual_deep_complexity_still_uses_deep_path() -> None:
     assert plan.rerank is True
 
 
-def test_future_rag_features_are_not_enabled_yet() -> None:
+def test_default_retrieval_technique_policy() -> None:
     planner = QueryPlanner()
 
     plan = planner.plan(
         QueryAnalysis(
-            original_query=("Explain the password policy."),
-            normalized_query=("Explain the password policy."),
+            original_query="Explain the password policy.",
+            normalized_query="Explain the password policy.",
             intent=QueryIntent.FACTUAL,
             complexity=QueryComplexity.NORMAL,
         )
@@ -242,7 +242,7 @@ def test_future_rag_features_are_not_enabled_yet() -> None:
     assert plan.multi_query is False
     assert plan.hyde is False
     assert plan.rag_fusion is False
-    assert plan.corrective_retrieval is False
+    assert plan.corrective_retrieval is True
 
 
 def test_every_plan_has_valid_candidate_budget() -> None:

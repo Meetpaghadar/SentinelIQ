@@ -9,6 +9,8 @@ from sentineliq.contracts import (
     GenerationRequest,
     GenerationResult,
 )
+from sentineliq.decision.contracts import ChoiceDecision
+from sentineliq.evidence.verifier import EvidenceVerifier
 from sentineliq.querying import (
     QueryExpander,
     QueryPlanner,
@@ -27,7 +29,7 @@ from sentineliq.retrieval.models import (
 def _result(title: str, content: str) -> RetrievalResult:
     return RetrievalResult(
         chunk_id=uuid4(),
-        document_id=uuid4(),
+        document_id=TEST_DOCUMENT_ID,
         document_title=title,
         document_version_id=uuid4(),
         version_number=1,
@@ -105,8 +107,24 @@ class EmptyGenerator:
         )
 
 
+TEST_DOCUMENT_ID = uuid4()
+
+
+def _test_verifier() -> EvidenceVerifier:
+    provider = MagicMock()
+    provider.choose.return_value = ChoiceDecision(
+        choice="supported",
+        confidence=0.99,
+        probabilities={"supported": 1.0},
+    )
+    return EvidenceVerifier(decision_provider=provider)
+
+
 def _session() -> Session:
-    return cast(Session, MagicMock())
+    session = MagicMock()
+    session.execute.return_value = [(TEST_DOCUMENT_ID, None)]
+    session.scalars.return_value.all.return_value = [TEST_DOCUMENT_ID]
+    return cast(Session, session)
 
 
 def test_multi_query_forwards_authorization_scope() -> None:
@@ -115,6 +133,7 @@ def test_multi_query_forwards_authorization_scope() -> None:
 
     service = RAGService(
         retrieval,
+        evidence_verifier=_test_verifier(),
         generation_provider=RecordingGenerator(),
         query_planner=QueryPlanner(enable_multi_query=True),
         query_expander=QueryExpander(ExpandGenerator()),
@@ -145,6 +164,7 @@ def test_multi_query_fallback_uses_original_query() -> None:
 
     service = RAGService(
         retrieval,
+        evidence_verifier=_test_verifier(),
         generation_provider=RecordingGenerator(),
         query_planner=QueryPlanner(enable_multi_query=True),
         query_expander=QueryExpander(EmptyGenerator()),
@@ -172,6 +192,7 @@ def test_hyde_text_is_not_used_as_evidence_or_citation() -> None:
 
     service = RAGService(
         retrieval,
+        evidence_verifier=_test_verifier(),
         generation_provider=generator,
         query_planner=QueryPlanner(enable_hyde=True),
     )

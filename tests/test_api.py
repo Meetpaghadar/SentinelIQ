@@ -66,7 +66,12 @@ def test_query_api_forwards_authorization_and_limit(
     captured: dict[str, object] = {}
 
     class FakeRAGService:
-        def __init__(self, retrieval_service, query_planner=None):
+        def __init__(
+            self,
+            retrieval_service,
+            query_planner=None,
+            evidence_verifier=None,
+        ):
             pass
 
         def answer(self, **kwargs: object) -> SimpleNamespace:
@@ -87,11 +92,24 @@ def test_query_api_forwards_authorization_and_limit(
                 routing_output_tokens=38,
                 routing_latency_ms=1141.0,
                 routing_api_calls=1,
+                trust_state="no_evidence",
+                requires_review=False,
+                verification_confidence=None,
+                verification_api_calls=0,
+                verification_latency_ms=0.0,
+                correction_attempts=0,
+                correction_recovered=False,
+                correction_reason=None,
             )
 
     monkeypatch.setattr(query_module, "EmbeddingService", lambda: object())
     monkeypatch.setattr(query_module, "RetrievalService", lambda _embedding: object())
     monkeypatch.setattr(query_module, "RAGService", FakeRAGService)
+    monkeypatch.setattr(
+        query_module,
+        "_build_evidence_verifier",
+        lambda: None,
+    )
 
     current_user = AuthenticatedUser(
         user_id=user_id,

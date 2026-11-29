@@ -11,7 +11,6 @@ from sentineliq.evidence.corrective_executor import CorrectiveExecutor
 from sentineliq.evidence.verifier import EvidenceVerifier
 from sentineliq.retrieval.access import RetrievalAccessScope
 
-
 NAMESPACE = UUID("12345678-1234-5678-1234-567812345678")
 
 TENANT_ID = uuid5(NAMESPACE, "tenant")

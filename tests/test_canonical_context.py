@@ -9,7 +9,6 @@ from sentineliq.rag.context import ContextAssembler
 from sentineliq.retrieval.access import RetrievalAccessScope
 from sentineliq.retrieval.models import RetrievalResult
 
-
 TENANT_ID = uuid4()
 DOCUMENT_ID = uuid4()
 VERSION_ID = uuid4()

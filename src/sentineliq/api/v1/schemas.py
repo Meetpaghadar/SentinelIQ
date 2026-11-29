@@ -4,17 +4,29 @@ from pydantic import BaseModel, Field
 
 
 class QueryRequest(BaseModel):
-    question: str = Field(min_length=1, max_length=5000)
-    limit: int = Field(default=5, ge=1, le=20)
+    question: str = Field(
+        min_length=1,
+        max_length=5000,
+    )
+
+    limit: int = Field(
+        default=5,
+        ge=1,
+        le=20,
+    )
 
 
 class CitationResponse(BaseModel):
     number: int
+
     document_id: UUID
     document_title: str
+
     document_version_id: UUID
     version_number: int
+
     page_number: int | None
+
     chunk_id: UUID
     excerpt: str
 
@@ -23,28 +35,60 @@ class QueryResponse(BaseModel):
     answer: str
     citations: list[CitationResponse]
 
+    # Execution metadata.
     degraded: bool = False
     degradation_reason: str | None = None
 
     selected_path: str | None = None
     executed_path: str | None = None
 
+    # Adaptive routing telemetry.
     routing_source: str = "deterministic"
+
     routing_choice: str | None = None
     routing_confidence: float | None = None
     routing_fallback_reason: str | None = None
 
     routing_model: str | None = None
+
     routing_input_tokens: int | None = None
     routing_output_tokens: int | None = None
+
     routing_latency_ms: float | None = None
     routing_api_calls: int = 0
 
+    # Evidence verification and trust.
+    trust_state: str | None = None
+
+    requires_review: bool = False
+
+    verification_confidence: float | None = None
+
+    verification_api_calls: int = 0
+    verification_latency_ms: float = 0.0
+
+    # Corrective retrieval telemetry.
+    correction_attempts: int = 0
+
+    correction_recovered: bool = False
+    correction_reason: str | None = None
+
 
 class LoginRequest(BaseModel):
-    tenant: str = Field(min_length=1, max_length=100)
-    email: str = Field(min_length=3, max_length=320)
-    password: str = Field(min_length=8, max_length=128)
+    tenant: str = Field(
+        min_length=1,
+        max_length=100,
+    )
+
+    email: str = Field(
+        min_length=3,
+        max_length=320,
+    )
+
+    password: str = Field(
+        min_length=8,
+        max_length=128,
+    )
 
 
 class TokenResponse(BaseModel):

@@ -9,7 +9,6 @@ from sentineliq.evidence.model_authorization import (
 )
 from sentineliq.retrieval.access import RetrievalAccessScope
 
-
 TENANT_ID = uuid4()
 DOCUMENT_ID = uuid4()
 

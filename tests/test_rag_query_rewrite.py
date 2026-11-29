@@ -9,6 +9,8 @@ from sentineliq.contracts import (
     GenerationRequest,
     GenerationResult,
 )
+from sentineliq.decision.contracts import ChoiceDecision
+from sentineliq.evidence.verifier import EvidenceVerifier
 from sentineliq.querying import (
     QueryPlanner,
 )
@@ -65,7 +67,7 @@ class RecordingRetrievalService:
         return [
             RetrievalResult(
                 chunk_id=uuid4(),
-                document_id=uuid4(),
+                document_id=TEST_DOCUMENT_ID,
                 document_title="Policy",
                 document_version_id=uuid4(),
                 version_number=1,
@@ -98,8 +100,24 @@ class RecordingGenerator:
         )
 
 
+TEST_DOCUMENT_ID = uuid4()
+
+
+def _test_verifier() -> EvidenceVerifier:
+    provider = MagicMock()
+    provider.choose.return_value = ChoiceDecision(
+        choice="supported",
+        confidence=0.99,
+        probabilities={"supported": 1.0},
+    )
+    return EvidenceVerifier(decision_provider=provider)
+
+
 def _session() -> Session:
-    return cast(Session, MagicMock())
+    session = MagicMock()
+    session.execute.return_value = [(TEST_DOCUMENT_ID, None)]
+    session.scalars.return_value.all.return_value = [TEST_DOCUMENT_ID]
+    return cast(Session, session)
 
 
 def test_rewritten_retrieval_keeps_authorization_scope() -> None:
@@ -109,6 +127,7 @@ def test_rewritten_retrieval_keeps_authorization_scope() -> None:
 
     service = RAGService(
         retrieval,
+        evidence_verifier=_test_verifier(),
         generation_provider=generator,
         query_planner=QueryPlanner(enable_rewrite=True),
     )
@@ -137,6 +156,7 @@ def test_generation_receives_original_question() -> None:
 
     service = RAGService(
         retrieval,
+        evidence_verifier=_test_verifier(),
         generation_provider=generator,
         query_planner=QueryPlanner(enable_rewrite=True),
     )

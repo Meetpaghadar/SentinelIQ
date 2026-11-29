@@ -297,6 +297,7 @@ class QueryPlanner:
             candidate_k=40,
             rerank=True,
             parent_expansion=True,
+            corrective_retrieval=True,
         )
 
     @staticmethod
@@ -308,6 +309,7 @@ class QueryPlanner:
             candidate_k=60,
             rerank=True,
             parent_expansion=True,
+            corrective_retrieval=True,
         )
 
     @staticmethod

@@ -4,7 +4,6 @@ from sentineliq.contracts.evidence import TrustState
 from sentineliq.evidence.citations import ABSTENTION_ANSWER
 from sentineliq.evidence.verifier import VerificationResult
 
-
 CONFLICT_ANSWER = (
     "The available sources contain conflicting information. "
     "A reliable conclusion cannot be provided until "
