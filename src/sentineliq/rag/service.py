@@ -40,6 +40,10 @@ from sentineliq.querying import (
     RetrievalBackend,
 )
 from sentineliq.querying.executor import PlannedRetrievalExecution
+from sentineliq.querying.temporal_executor import (
+    TemporalExecutionUnavailable,
+    TemporalRetrievalExecutor,
+)
 from sentineliq.rag.context import ContextAssembler
 from sentineliq.retrieval.access import (
     RetrievalAccessScope,
@@ -177,6 +181,8 @@ class RAGService:
 
         self._query_executor = QueryPlanExecutor(retrieval_service)
 
+        self._temporal_executor = TemporalRetrievalExecutor(self._query_executor)
+
         self._evidence_verifier = evidence_verifier
 
         self._response_policy = TrustResponsePolicy()
@@ -240,29 +246,54 @@ class RAGService:
             ),
         )
 
-        # Block unavailable specialized capabilities.
+        # Graph and SQL remain unavailable until implemented.
         unavailable_strategies = {
-            RetrievalStrategy.TEMPORAL,
             RetrievalStrategy.GRAPH,
             RetrievalStrategy.SQL,
         }
 
         unavailable_intents = {
-            QueryIntent.TEMPORAL,
             QueryIntent.RELATIONSHIP,
             QueryIntent.STRUCTURED,
         }
 
+        temporal_requested = (
+            analysis.intent is QueryIntent.TEMPORAL
+            or analysis.temporal_intent
+            or RetrievalStrategy.TEMPORAL in plan.strategies
+        )
+
         if (
             unavailable_strategies.intersection(plan.strategies)
             or analysis.intent in unavailable_intents
+            or analysis.relationship_intent
+            or analysis.structured_data_intent
         ):
             return self._blocked_runtime_answer(
                 question=question,
                 plan=plan,
-                reason=("Requested retrieval capability is not available."),
+                reason="Requested retrieval capability is not available.",
                 rag_started=rag_started,
                 degraded=True,
+            )
+
+        # Deterministic temporal requirements cannot be
+        # downgraded to current-only retrieval by the planner.
+        if temporal_requested:
+            plan = replace(
+                plan,
+                path=QueryPath.DEEP,
+                strategies=(
+                    RetrievalStrategy.TEMPORAL,
+                    RetrievalStrategy.HYBRID,
+                ),
+                rewrite=False,
+                multi_query=False,
+                hyde=False,
+                rag_fusion=False,
+                rerank=True,
+                parent_expansion=True,
+                corrective_retrieval=False,
             )
 
         # Factual answers cannot bypass verification.
@@ -386,16 +417,52 @@ class RAGService:
             techniques.append("parent_expansion")
 
         # Initial authorized retrieval.
-        execution = self._query_executor.execute(
-            session=session,
-            tenant_id=tenant_id,
-            query=executor_query,
-            plan=plan,
-            access_scope=access_scope,
-            variant_queries=variant_queries,
-        )
+        if temporal_requested:
+            techniques.append("temporal")
 
-        retrieval_metrics = self._retrieval_metrics()
+            try:
+                execution = self._temporal_executor.execute(
+                    session=session,
+                    tenant_id=tenant_id,
+                    query=question,
+                    plan=plan,
+                    access_scope=access_scope,
+                )
+
+            except TemporalExecutionUnavailable:
+                return self._blocked_runtime_answer(
+                    question=question,
+                    plan=plan,
+                    reason="Requested temporal evidence is unavailable.",
+                    rag_started=rag_started,
+                    degraded=True,
+                )
+
+            if execution.degraded:
+                return self._blocked_runtime_answer(
+                    question=question,
+                    plan=plan,
+                    reason="Required temporal evidence is unavailable.",
+                    rag_started=rag_started,
+                    degraded=True,
+                )
+
+            # Existing backend metrics describe only the
+            # most recent retrieval target, not the whole
+            # temporal comparison. Avoid misleading metrics.
+            retrieval_metrics = {}
+
+        else:
+            execution = self._query_executor.execute(
+                session=session,
+                tenant_id=tenant_id,
+                query=executor_query,
+                plan=plan,
+                access_scope=access_scope,
+                variant_queries=variant_queries,
+            )
+
+            retrieval_metrics = self._retrieval_metrics()
 
         results = execution.results
 
@@ -430,7 +497,23 @@ class RAGService:
                         "enterprise knowledge assistant. "
                         "Use only the supplied authorized "
                         "evidence. "
-                        "Do not use outside knowledge. "
+                        + (
+                            "Respect each document version's effective "
+                            "dates and temporal targets. "
+                            "Distinguish historical changes from conflicts. "
+                            "Address every requested comparison target. "
+                            "Do not assume a version applies throughout "
+                            "a period merely because it overlaps that period. "
+                            "Do not infer unknown effective dates. "
+                            "A temporal target beginning with previous_of_current "
+                            "identifies the predecessor resolved by the Knowledge Registry. "
+                            "When asked about the previous version, explicitly state "
+                            "the version number and its relevant requirements. "
+                            "End that statement with its numbered evidence citation. "
+                            if temporal_requested
+                            else ""
+                        )
+                        + "Do not use outside knowledge. "
                         "Every material factual claim must end "
                         "with its supporting citation. "
                         "Use only the evidence numbers explicitly "

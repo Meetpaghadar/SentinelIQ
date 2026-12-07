@@ -1,4 +1,5 @@
 from dataclasses import replace
+from datetime import datetime, timezone
 from uuid import UUID
 
 from sqlalchemy.orm import Session
@@ -76,6 +77,19 @@ class TemporalRetrievalExecutor:
 
         request = self._interpreter.interpret(query)
 
+        previous_requested = request.mode is TemporalMode.PREVIOUS
+
+        if request.mode is TemporalMode.UNRESOLVED:
+            raise TemporalExecutionUnavailable(request.reason or "Unresolved temporal request")
+
+        now = datetime.now(timezone.utc)
+
+        if request.as_of is not None and request.as_of > now:
+            raise TemporalExecutionUnavailable("Future as-of retrieval is not supported")
+
+        if any(period.start > now for period in request.periods):
+            raise TemporalExecutionUnavailable("Future temporal periods are not supported")
+
         # Explicit and previous-version retrieval must
         # resolve document identity before searching.
         if (
@@ -150,6 +164,9 @@ class TemporalRetrievalExecutor:
 
         for index, snapshot in enumerate(snapshots):
             target = self._snapshot_label(snapshot)
+
+            if previous_requested:
+                target = f"previous_of_current:{target}"
             budget = base_budget + (1 if index < remainder else 0)
 
             candidates = candidate_budget + (1 if index < candidate_remainder else 0)
@@ -336,7 +353,7 @@ class TemporalRetrievalExecutor:
                 replace(
                     original,
                     period_start=period.start,
-                    period_end=period.end,
+                    period_end=min(period.end, datetime.now(timezone.utc)),
                     statuses=HISTORICAL_STATUSES,
                 )
                 for period in request.periods

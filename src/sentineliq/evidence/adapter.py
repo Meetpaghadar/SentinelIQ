@@ -90,6 +90,9 @@ class EvidenceAdapter:
     ) -> RetrievalStrategy:
         method = retrieval_method.casefold()
 
+        if method == "graph":
+            return RetrievalStrategy.GRAPH
+
         if "temporal" in method:
             return RetrievalStrategy.TEMPORAL
 

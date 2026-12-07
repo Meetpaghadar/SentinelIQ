@@ -8,7 +8,6 @@ from sentineliq.contracts.retrieval import RetrievalStrategy
 from sentineliq.decision import JevDecisionProvider
 from sentineliq.evidence.verifier import EvidenceVerifier
 
-
 NAMESPACE = UUID("12345678-1234-5678-1234-567812345678")
 
 TENANT_ID = uuid5(NAMESPACE, "claim-audit-tenant")

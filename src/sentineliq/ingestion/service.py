@@ -349,6 +349,7 @@ def ingest_file(
 
         if (
             latest_version is not None
+            and latest_version.status == KnowledgeStatus.ACTIVE.value
             and latest_version.content_hash == parsed.content_hash
             and latest_version.parser_version == parsed.parser_version
             and latest_version.sections
@@ -393,10 +394,11 @@ def ingest_file(
 
         version_number = (latest_number or 0) + 1
 
-        if latest_version is not None:
-            latest_version.status = KnowledgeStatus.SUPERSEDED.value
+        transition_time = _utc_now()
 
-            latest_version.effective_until = _utc_now()
+        if latest_version is not None and latest_version.status == KnowledgeStatus.ACTIVE.value:
+            latest_version.status = KnowledgeStatus.SUPERSEDED.value
+            latest_version.effective_until = transition_time
 
         version = DocumentVersion(
             document_id=(document.id),
@@ -406,7 +408,7 @@ def ingest_file(
             storage_path=(source_uri),
             mime_type=(parsed.mime_type),
             status=(KnowledgeStatus.ACTIVE.value),
-            effective_from=(_utc_now()),
+            effective_from=transition_time,
             parser_version=(parsed.parser_version),
             ingestion_timestamp=(_utc_now()),
         )

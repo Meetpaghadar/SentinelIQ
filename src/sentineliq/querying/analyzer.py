@@ -6,6 +6,7 @@ from sentineliq.contracts.query import (
     QueryIntent,
 )
 from sentineliq.decision import DecisionProvider
+from sentineliq.querying.temporal import VERSION_PATTERN
 
 YEAR_PATTERN = re.compile(r"\b(?:19|20)\d{2}\b")
 
@@ -195,7 +196,15 @@ class QueryAnalyzer:
 
         terms = (
             "previous version",
+            "previous policy",
+            "prior policy",
             "current version",
+            "latest version",
+            "current policy",
+            "last month",
+            "yesterday",
+            "next year",
+            "next month",
             "historical",
             "as of",
             "effective date",
@@ -208,7 +217,11 @@ class QueryAnalyzer:
             "last year",
         )
 
-        return any(term in lowered for term in terms) or YEAR_PATTERN.search(lowered) is not None
+        return (
+            any(term in lowered for term in terms)
+            or YEAR_PATTERN.search(lowered) is not None
+            or VERSION_PATTERN.search(lowered) is not None
+        )
 
     @staticmethod
     def _has_relationship_signal(

@@ -1,7 +1,6 @@
 import json
 from pathlib import Path
 
-
 ARTIFACTS = Path("artifacts")
 
 OUTPUT = ARTIFACTS / "EVIDENCE_ABLATION_RESULTS.json"

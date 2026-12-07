@@ -116,6 +116,7 @@ class EvidenceEngine:
             RetrievalStrategy.SPARSE,
             RetrievalStrategy.HYBRID,
             RetrievalStrategy.TEMPORAL,
+            RetrievalStrategy.GRAPH,
         }
 
         if evidence.retrieval_method in document_strategies:
