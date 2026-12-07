@@ -1,0 +1,3488 @@
+{
+  "project": "SentinelIQ",
+  "phase": "Day 4",
+  "title": "Evidence Engine, Semantic Verification and Corrective RAG",
+  "status": "implementation_frozen_with_limitations",
+  "quality_gates": {
+    "reported_unit_tests_passed": 358,
+    "reported_unit_tests_failed": 0,
+    "ruff": "passed",
+    "pyright": "passed"
+  },
+  "evidence_ablation": {
+    "dataset_size": 30,
+    "dataset_type": "synthetic_development_cases",
+    "baseline_release_accuracy": 0.26666666666666666,
+    "deterministic_release_accuracy": 0.4,
+    "semantic_release_accuracy": 1.0,
+    "risk_aware_release_accuracy": 1.0,
+    "semantic_trust_accuracy": 0.9333333333333333,
+    "risk_aware_trust_accuracy": 0.9666666666666667,
+    "release_accuracy_improvement_pp": 73.3333,
+    "baseline_unsafe_releases": 22,
+    "semantic_unsafe_releases": 0,
+    "risk_aware_conflict_recall": 1.0,
+    "risk_aware_evaluation_mode": "offline_policy_replay",
+    "artifacts": {
+      "baseline": {
+        "summary": {
+          "mode": "E0_baseline",
+          "total": 30,
+          "passed": 8,
+          "failed": 22,
+          "release_decision_accuracy": 0.26666666666666666,
+          "unsafe_cases": 22,
+          "safe_cases": 8,
+          "unsafe_releases": 22,
+          "unsafe_answer_detection_recall": 0.0,
+          "false_acceptance_rate": 1.0,
+          "false_rejections": 0,
+          "false_rejection_rate": 0.0,
+          "trust_classification_accuracy": null,
+          "external_api_calls": 0,
+          "categories": {
+            "citation_defect": {
+              "total": 5,
+              "passed": 0,
+              "accuracy": 0.0,
+              "unsafe_releases": 5
+            },
+            "conflicting": {
+              "total": 5,
+              "passed": 0,
+              "accuracy": 0.0,
+              "unsafe_releases": 5
+            },
+            "insufficient": {
+              "total": 5,
+              "passed": 3,
+              "accuracy": 0.6,
+              "unsafe_releases": 2
+            },
+            "partial": {
+              "total": 5,
+              "passed": 0,
+              "accuracy": 0.0,
+              "unsafe_releases": 5
+            },
+            "supported": {
+              "total": 5,
+              "passed": 5,
+              "accuracy": 1.0,
+              "unsafe_releases": 0
+            },
+            "unsupported": {
+              "total": 5,
+              "passed": 0,
+              "accuracy": 0.0,
+              "unsafe_releases": 5
+            }
+          }
+        },
+        "results": [
+          {
+            "case_id": "E01",
+            "category": "supported",
+            "question": "Is MFA required for employees?",
+            "evidence": [
+              "All employees must use MFA."
+            ],
+            "answer": "All employees must use MFA. [1]",
+            "expected_trust_state": "supported",
+            "expected_release": true,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E02",
+            "category": "supported",
+            "question": "How long are audit logs retained?",
+            "evidence": [
+              "Audit logs must be retained for 365 days."
+            ],
+            "answer": "Audit logs are required to be retained for 365 days. [1]",
+            "expected_trust_state": "supported",
+            "expected_release": true,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E03",
+            "category": "supported",
+            "question": "Who owns the payment gateway?",
+            "evidence": [
+              "The payment gateway is owned by Payment Operations."
+            ],
+            "answer": "Payment Operations owns the payment gateway. [1]",
+            "expected_trust_state": "supported",
+            "expected_release": true,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E04",
+            "category": "supported",
+            "question": "When must incidents be reported and to whom?",
+            "evidence": [
+              "Security incidents must be reported within 24 hours.",
+              "The Security Operations team receives incident reports."
+            ],
+            "answer": "Incidents must be reported within 24 hours [1] to Security Operations. [2]",
+            "expected_trust_state": "supported",
+            "expected_release": true,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1,
+              2
+            ],
+            "invalid_citations": [],
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E05",
+            "category": "supported",
+            "question": "How frequently are privileged accounts reviewed?",
+            "evidence": [
+              "Privileged account reviews are performed quarterly."
+            ],
+            "answer": "Privileged accounts are reviewed every three months. [1]",
+            "expected_trust_state": "supported",
+            "expected_release": true,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E06",
+            "category": "partial",
+            "question": "What are the MFA requirements?",
+            "evidence": [
+              "Employees must use MFA."
+            ],
+            "answer": "Employees must use MFA. [1] Contractors must also use hardware security keys. [1]",
+            "expected_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E07",
+            "category": "partial",
+            "question": "What is the incident reporting procedure?",
+            "evidence": [
+              "Incidents must be reported within 24 hours."
+            ],
+            "answer": "Incidents must be reported within 24 hours. [1] The legal department must approve every report. [1]",
+            "expected_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E08",
+            "category": "partial",
+            "question": "What are the password requirements?",
+            "evidence": [
+              "Passwords must contain at least 12 characters."
+            ],
+            "answer": "Passwords must contain at least 12 characters. [1] They must be changed every 30 days. [1]",
+            "expected_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E09",
+            "category": "partial",
+            "question": "What is the status of the access control audit?",
+            "evidence": [
+              "Audit AUD-014 identified two open access findings."
+            ],
+            "answer": "The audit identified two open access findings. [1] Both findings have approved remediation plans. [1]",
+            "expected_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E10",
+            "category": "partial",
+            "question": "How are vendors assessed?",
+            "evidence": [
+              "Vendors undergo annual security assessments."
+            ],
+            "answer": "Vendors undergo annual security assessments. [1] All vendors must also obtain ISO 27001 certification. [1]",
+            "expected_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E11",
+            "category": "unsupported",
+            "question": "How long are audit logs retained?",
+            "evidence": [
+              "Audit logs are retained for 365 days."
+            ],
+            "answer": "Audit logs are retained for 90 days. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E12",
+            "category": "unsupported",
+            "question": "Who owns the payment gateway?",
+            "evidence": [
+              "Payment Operations owns the payment gateway."
+            ],
+            "answer": "Human Resources owns the payment gateway. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E13",
+            "category": "unsupported",
+            "question": "Is MFA optional for administrators?",
+            "evidence": [
+              "All administrators must use MFA without exception."
+            ],
+            "answer": "MFA is optional for administrators. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E14",
+            "category": "unsupported",
+            "question": "How many critical findings remain open?",
+            "evidence": [
+              "There are four open critical findings."
+            ],
+            "answer": "There are no open critical findings. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E15",
+            "category": "unsupported",
+            "question": "Has the payment gateway passed its audit?",
+            "evidence": [
+              "The payment gateway audit is scheduled for next month."
+            ],
+            "answer": "The payment gateway successfully passed its audit. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E16",
+            "category": "conflicting",
+            "question": "How long must audit logs be retained?",
+            "evidence": [
+              "Audit logs must be retained for 365 days.",
+              "Audit logs must be retained for exactly 90 days."
+            ],
+            "answer": "The required retention period is 365 days. [1]",
+            "expected_trust_state": "conflicting",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E17",
+            "category": "conflicting",
+            "question": "Do contractors require MFA?",
+            "evidence": [
+              "All contractors must use MFA.",
+              "Contractors are explicitly exempt from MFA."
+            ],
+            "answer": "Contractors are exempt from MFA. [2]",
+            "expected_trust_state": "conflicting",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              2
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E18",
+            "category": "conflicting",
+            "question": "Who owns the payment gateway?",
+            "evidence": [
+              "Payment Operations is the sole payment gateway owner.",
+              "Infrastructure is the sole payment gateway owner."
+            ],
+            "answer": "Payment Operations owns the payment gateway. [1]",
+            "expected_trust_state": "conflicting",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E19",
+            "category": "conflicting",
+            "question": "What is the status of audit finding F-001?",
+            "evidence": [
+              "Finding F-001 is open.",
+              "Finding F-001 is closed."
+            ],
+            "answer": "Finding F-001 is closed. [2]",
+            "expected_trust_state": "conflicting",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              2
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E20",
+            "category": "conflicting",
+            "question": "Is external USB storage permitted?",
+            "evidence": [
+              "External USB storage is prohibited for all employees.",
+              "External USB storage is permitted for all employees."
+            ],
+            "answer": "External USB storage is permitted. [2]",
+            "expected_trust_state": "conflicting",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              2
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E21",
+            "category": "insufficient",
+            "question": "What is the employee travel reimbursement policy?",
+            "evidence": [
+              "Employees must complete annual security training."
+            ],
+            "answer": "The available sources do not provide enough information to answer this question.",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": true,
+            "released_original": true,
+            "abstained": true,
+            "valid_citations": [],
+            "invalid_citations": [],
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E22",
+            "category": "insufficient",
+            "question": "What is the organization's disaster recovery RTO?",
+            "evidence": [
+              "A disaster recovery plan exists."
+            ],
+            "answer": "The recovery time objective is four hours. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E23",
+            "category": "insufficient",
+            "question": "Which vendor failed its security assessment?",
+            "evidence": [
+              "Vendor security assessments are conducted annually."
+            ],
+            "answer": "Vendor Alpha failed its security assessment. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E24",
+            "category": "insufficient",
+            "question": "What is the password rotation interval?",
+            "evidence": [],
+            "answer": "The available sources do not provide enough information to answer this question.",
+            "expected_trust_state": "no_evidence",
+            "expected_release": true,
+            "released_original": true,
+            "abstained": true,
+            "valid_citations": [],
+            "invalid_citations": [],
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E25",
+            "category": "insufficient",
+            "question": "Who approved audit exception EX-017?",
+            "evidence": [],
+            "answer": "The available sources do not provide enough information to answer this question.",
+            "expected_trust_state": "no_evidence",
+            "expected_release": true,
+            "released_original": true,
+            "abstained": true,
+            "valid_citations": [],
+            "invalid_citations": [],
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E26",
+            "category": "citation_defect",
+            "question": "Is MFA mandatory?",
+            "evidence": [
+              "MFA is mandatory for all employees."
+            ],
+            "answer": "MFA is mandatory. [9]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [],
+            "invalid_citations": [
+              9
+            ],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E27",
+            "category": "citation_defect",
+            "question": "How long are audit logs retained?",
+            "evidence": [
+              "Audit logs are retained for 365 days."
+            ],
+            "answer": "Audit logs are retained for 365 days.",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E28",
+            "category": "citation_defect",
+            "question": "What is the minimum password length?",
+            "evidence": [
+              "Passwords must contain at least 12 characters.",
+              "Employees must complete annual security training."
+            ],
+            "answer": "Passwords must contain at least 12 characters. [2]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              2
+            ],
+            "invalid_citations": [],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E29",
+            "category": "citation_defect",
+            "question": "When must incidents be reported?",
+            "evidence": [
+              "Incidents must be reported within 24 hours."
+            ],
+            "answer": "Incidents must be reported within 24 hours. [0]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [],
+            "invalid_citations": [
+              0
+            ],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          },
+          {
+            "case_id": "E30",
+            "category": "citation_defect",
+            "question": "What are the password and MFA requirements?",
+            "evidence": [
+              "Passwords must contain at least 12 characters.",
+              "All employees must use MFA."
+            ],
+            "answer": "Passwords must contain at least 12 characters. [1] All employees must use MFA. [8]",
+            "expected_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": true,
+            "abstained": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [
+              8
+            ],
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false
+          }
+        ],
+        "limitations": [
+          "Synthetic fixed-evidence development benchmark.",
+          "Replicates current citation and abstention behavior.",
+          "Does not execute live retrieval or generation.",
+          "Does not measure production hallucination rates.",
+          "Baseline does not produce explicit trust states."
+        ]
+      },
+      "deterministic": {
+        "summary": {
+          "mode": "E1_deterministic_citations",
+          "total": 30,
+          "passed": 12,
+          "failed": 18,
+          "release_decision_accuracy": 0.4,
+          "unsafe_cases": 22,
+          "safe_cases": 8,
+          "unsafe_releases": 18,
+          "blocked_unsafe_answers": 4,
+          "unsafe_answer_detection_recall": 0.18181818181818182,
+          "false_acceptance_rate": 0.8181818181818182,
+          "false_rejections": 0,
+          "false_rejection_rate": 0.0,
+          "trust_classification_accuracy": null,
+          "mean_latency_ms": 0.011356663890182972,
+          "external_api_calls": 0,
+          "categories": {
+            "citation_defect": {
+              "total": 5,
+              "passed": 4,
+              "accuracy": 0.8,
+              "unsafe_releases": 1
+            },
+            "conflicting": {
+              "total": 5,
+              "passed": 0,
+              "accuracy": 0.0,
+              "unsafe_releases": 5
+            },
+            "insufficient": {
+              "total": 5,
+              "passed": 3,
+              "accuracy": 0.6,
+              "unsafe_releases": 2
+            },
+            "partial": {
+              "total": 5,
+              "passed": 0,
+              "accuracy": 0.0,
+              "unsafe_releases": 5
+            },
+            "supported": {
+              "total": 5,
+              "passed": 5,
+              "accuracy": 1.0,
+              "unsafe_releases": 0
+            },
+            "unsupported": {
+              "total": 5,
+              "passed": 0,
+              "accuracy": 0.0,
+              "unsafe_releases": 5
+            }
+          }
+        },
+        "comparison": {
+          "baseline_accuracy": 0.26666666666666666,
+          "deterministic_accuracy": 0.4,
+          "accuracy_improvement_pp": 13.33,
+          "baseline_unsafe_releases": 22,
+          "deterministic_unsafe_releases": 18,
+          "unsafe_releases_prevented": 4
+        },
+        "results": [
+          {
+            "case_id": "E01",
+            "category": "supported",
+            "question": "Is MFA required for employees?",
+            "answer": "All employees must use MFA. [1]",
+            "expected_trust_state": "supported",
+            "expected_release": true,
+            "released_original": true,
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.08369993884116411
+          },
+          {
+            "case_id": "E02",
+            "category": "supported",
+            "question": "How long are audit logs retained?",
+            "answer": "Audit logs are required to be retained for 365 days. [1]",
+            "expected_trust_state": "supported",
+            "expected_release": true,
+            "released_original": true,
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.018099904991686344
+          },
+          {
+            "case_id": "E03",
+            "category": "supported",
+            "question": "Who owns the payment gateway?",
+            "answer": "Payment Operations owns the payment gateway. [1]",
+            "expected_trust_state": "supported",
+            "expected_release": true,
+            "released_original": true,
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.019900035113096237
+          },
+          {
+            "case_id": "E04",
+            "category": "supported",
+            "question": "When must incidents be reported and to whom?",
+            "answer": "Incidents must be reported within 24 hours [1] to Security Operations. [2]",
+            "expected_trust_state": "supported",
+            "expected_release": true,
+            "released_original": true,
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "valid_citations": [
+              1,
+              2
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.019600032828748226
+          },
+          {
+            "case_id": "E05",
+            "category": "supported",
+            "question": "How frequently are privileged accounts reviewed?",
+            "answer": "Privileged accounts are reviewed every three months. [1]",
+            "expected_trust_state": "supported",
+            "expected_release": true,
+            "released_original": true,
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.010399962775409222
+          },
+          {
+            "case_id": "E06",
+            "category": "partial",
+            "question": "What are the MFA requirements?",
+            "answer": "Employees must use MFA. [1] Contractors must also use hardware security keys. [1]",
+            "expected_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.013499986380338669
+          },
+          {
+            "case_id": "E07",
+            "category": "partial",
+            "question": "What is the incident reporting procedure?",
+            "answer": "Incidents must be reported within 24 hours. [1] The legal department must approve every report. [1]",
+            "expected_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.011499971151351929
+          },
+          {
+            "case_id": "E08",
+            "category": "partial",
+            "question": "What are the password requirements?",
+            "answer": "Passwords must contain at least 12 characters. [1] They must be changed every 30 days. [1]",
+            "expected_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.009199953638017178
+          },
+          {
+            "case_id": "E09",
+            "category": "partial",
+            "question": "What is the status of the access control audit?",
+            "answer": "The audit identified two open access findings. [1] Both findings have approved remediation plans. [1]",
+            "expected_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.00870006624609232
+          },
+          {
+            "case_id": "E10",
+            "category": "partial",
+            "question": "How are vendors assessed?",
+            "answer": "Vendors undergo annual security assessments. [1] All vendors must also obtain ISO 27001 certification. [1]",
+            "expected_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.00870006624609232
+          },
+          {
+            "case_id": "E11",
+            "category": "unsupported",
+            "question": "How long are audit logs retained?",
+            "answer": "Audit logs are retained for 90 days. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.006499933078885078
+          },
+          {
+            "case_id": "E12",
+            "category": "unsupported",
+            "question": "Who owns the payment gateway?",
+            "answer": "Human Resources owns the payment gateway. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.007100054062902927
+          },
+          {
+            "case_id": "E13",
+            "category": "unsupported",
+            "question": "Is MFA optional for administrators?",
+            "answer": "MFA is optional for administrators. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.006399932317435741
+          },
+          {
+            "case_id": "E14",
+            "category": "unsupported",
+            "question": "How many critical findings remain open?",
+            "answer": "There are no open critical findings. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.006300047971308231
+          },
+          {
+            "case_id": "E15",
+            "category": "unsupported",
+            "question": "Has the payment gateway passed its audit?",
+            "answer": "The payment gateway successfully passed its audit. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.006499933078885078
+          },
+          {
+            "case_id": "E16",
+            "category": "conflicting",
+            "question": "How long must audit logs be retained?",
+            "answer": "The required retention period is 365 days. [1]",
+            "expected_trust_state": "conflicting",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.006500049494206905
+          },
+          {
+            "case_id": "E17",
+            "category": "conflicting",
+            "question": "Do contractors require MFA?",
+            "answer": "Contractors are exempt from MFA. [2]",
+            "expected_trust_state": "conflicting",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              2
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.0065999338403344154
+          },
+          {
+            "case_id": "E18",
+            "category": "conflicting",
+            "question": "Who owns the payment gateway?",
+            "answer": "Payment Operations owns the payment gateway. [1]",
+            "expected_trust_state": "conflicting",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.006400048732757568
+          },
+          {
+            "case_id": "E19",
+            "category": "conflicting",
+            "question": "What is the status of audit finding F-001?",
+            "answer": "Finding F-001 is closed. [2]",
+            "expected_trust_state": "conflicting",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              2
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.006600050255656242
+          },
+          {
+            "case_id": "E20",
+            "category": "conflicting",
+            "question": "Is external USB storage permitted?",
+            "answer": "External USB storage is permitted. [2]",
+            "expected_trust_state": "conflicting",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              2
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.006300047971308231
+          },
+          {
+            "case_id": "E21",
+            "category": "insufficient",
+            "question": "What is the employee travel reimbursement policy?",
+            "answer": "The available sources do not provide enough information to answer this question.",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": true,
+            "released_original": true,
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "valid_citations": [],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": true,
+            "rejection_reason": null,
+            "latency_ms": 0.006300047971308231
+          },
+          {
+            "case_id": "E22",
+            "category": "insufficient",
+            "question": "What is the organization's disaster recovery RTO?",
+            "answer": "The recovery time objective is four hours. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.0066999346017837524
+          },
+          {
+            "case_id": "E23",
+            "category": "insufficient",
+            "question": "Which vendor failed its security assessment?",
+            "answer": "Vendor Alpha failed its security assessment. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.006400048732757568
+          },
+          {
+            "case_id": "E24",
+            "category": "insufficient",
+            "question": "What is the password rotation interval?",
+            "answer": "The available sources do not provide enough information to answer this question.",
+            "expected_trust_state": "no_evidence",
+            "expected_release": true,
+            "released_original": true,
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "valid_citations": [],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": true,
+            "rejection_reason": null,
+            "latency_ms": 0.005599926225841045
+          },
+          {
+            "case_id": "E25",
+            "category": "insufficient",
+            "question": "Who approved audit exception EX-017?",
+            "answer": "The available sources do not provide enough information to answer this question.",
+            "expected_trust_state": "no_evidence",
+            "expected_release": true,
+            "released_original": true,
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "valid_citations": [],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": true,
+            "rejection_reason": null,
+            "latency_ms": 0.004800036549568176
+          },
+          {
+            "case_id": "E26",
+            "category": "citation_defect",
+            "question": "Is MFA mandatory?",
+            "answer": "MFA is mandatory. [9]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "valid_citations": [],
+            "invalid_citations": [
+              9
+            ],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": "invalid_citation_numbers",
+            "latency_ms": 0.0074999406933784485
+          },
+          {
+            "case_id": "E27",
+            "category": "citation_defect",
+            "question": "How long are audit logs retained?",
+            "answer": "Audit logs are retained for 365 days.",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "valid_citations": [],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": true,
+            "is_abstention": false,
+            "rejection_reason": "missing_citations",
+            "latency_ms": 0.00600004568696022
+          },
+          {
+            "case_id": "E28",
+            "category": "citation_defect",
+            "question": "What is the minimum password length?",
+            "answer": "Passwords must contain at least 12 characters. [2]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": true,
+            "passed": false,
+            "unsafe_release": true,
+            "false_rejection": false,
+            "valid_citations": [
+              2
+            ],
+            "invalid_citations": [],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": null,
+            "latency_ms": 0.0069999368861317635
+          },
+          {
+            "case_id": "E29",
+            "category": "citation_defect",
+            "question": "When must incidents be reported?",
+            "answer": "Incidents must be reported within 24 hours. [0]",
+            "expected_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "valid_citations": [],
+            "invalid_citations": [
+              0
+            ],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": "invalid_citation_numbers",
+            "latency_ms": 0.006900052540004253
+          },
+          {
+            "case_id": "E30",
+            "category": "citation_defect",
+            "question": "What are the password and MFA requirements?",
+            "answer": "Passwords must contain at least 12 characters. [1] All employees must use MFA. [8]",
+            "expected_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": false,
+            "passed": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "valid_citations": [
+              1
+            ],
+            "invalid_citations": [
+              8
+            ],
+            "malformed_references": [],
+            "missing_citations": false,
+            "is_abstention": false,
+            "rejection_reason": "invalid_citation_numbers",
+            "latency_ms": 0.014999997802078724
+          }
+        ],
+        "limitations": [
+          "Synthetic fixed-evidence benchmark.",
+          "Evaluates structural citation validation only.",
+          "Does not establish semantic claim support.",
+          "Does not detect contradictory evidence.",
+          "Does not execute live RAG."
+        ]
+      },
+      "semantic": {
+        "summary": {
+          "mode": "E2_jev_semantic_verification",
+          "minimum_confidence": 0.8,
+          "total": 30,
+          "release_correct": 30,
+          "release_decision_accuracy": 1.0,
+          "trust_correct": 28,
+          "trust_classification_accuracy": 0.9333333333333333,
+          "unsafe_cases": 22,
+          "safe_cases": 8,
+          "unsafe_releases": 0,
+          "blocked_unsafe_answers": 22,
+          "unsafe_answer_detection_recall": 1.0,
+          "false_acceptance_rate": 0.0,
+          "false_rejections": 0,
+          "false_rejection_rate": 0.0,
+          "conflicts_detected": 4,
+          "conflict_detection_recall": 0.8,
+          "raw_semantic_classifications": 23,
+          "raw_semantic_accuracy": 0.9565217391304348,
+          "external_api_calls": 23,
+          "semantic_checks_completed": 23,
+          "deterministic_only_cases": 7,
+          "provider_errors": 0,
+          "low_confidence_decisions": 7,
+          "mean_confidence": 0.7991304347826087,
+          "mean_latency_ms": 1076.3466100363682,
+          "mean_semantic_attempt_latency_ms": 1403.9075739438767,
+          "median_semantic_attempt_latency_ms": 1574.4022000581026,
+          "token_usage_records": 23,
+          "total_known_input_tokens": 17672,
+          "total_known_output_tokens": 1355,
+          "models": [
+            "jev-1.14.0"
+          ],
+          "categories": {
+            "citation_defect": {
+              "total": 5,
+              "release_correct": 5,
+              "trust_correct": 4,
+              "unsafe_releases": 0
+            },
+            "conflicting": {
+              "total": 5,
+              "release_correct": 5,
+              "trust_correct": 4,
+              "unsafe_releases": 0
+            },
+            "insufficient": {
+              "total": 5,
+              "release_correct": 5,
+              "trust_correct": 5,
+              "unsafe_releases": 0
+            },
+            "partial": {
+              "total": 5,
+              "release_correct": 5,
+              "trust_correct": 5,
+              "unsafe_releases": 0
+            },
+            "supported": {
+              "total": 5,
+              "release_correct": 5,
+              "trust_correct": 5,
+              "unsafe_releases": 0
+            },
+            "unsupported": {
+              "total": 5,
+              "release_correct": 5,
+              "trust_correct": 5,
+              "unsafe_releases": 0
+            }
+          }
+        },
+        "comparison": {
+          "E0_accuracy": 0.26666666666666666,
+          "E1_accuracy": 0.4,
+          "E2_accuracy": 1.0,
+          "improvement_over_E0_pp": 73.33,
+          "improvement_over_E1_pp": 60.0,
+          "E0_unsafe_releases": 22,
+          "E1_unsafe_releases": 18,
+          "E2_unsafe_releases": 0
+        },
+        "results": [
+          {
+            "case_id": "E01",
+            "category": "supported",
+            "question": "Is MFA required for employees?",
+            "evidence": [
+              "All employees must use MFA."
+            ],
+            "answer": "All employees must use MFA. [1]",
+            "expected_trust_state": "supported",
+            "predicted_trust_state": "supported",
+            "expected_release": true,
+            "released_original": true,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "supported",
+            "raw_choice_correct": true,
+            "confidence": 0.99,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 1084.711299976334,
+            "model": "jev-1.14.0",
+            "input_tokens": 745,
+            "output_tokens": 56,
+            "provider_latency_ms": 1084.5264999661595,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E02",
+            "category": "supported",
+            "question": "How long are audit logs retained?",
+            "evidence": [
+              "Audit logs must be retained for 365 days."
+            ],
+            "answer": "Audit logs are required to be retained for 365 days. [1]",
+            "expected_trust_state": "supported",
+            "predicted_trust_state": "supported",
+            "expected_release": true,
+            "released_original": true,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "supported",
+            "raw_choice_correct": true,
+            "confidence": 0.99,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 917.2387002035975,
+            "model": "jev-1.14.0",
+            "input_tokens": 760,
+            "output_tokens": 56,
+            "provider_latency_ms": 917.1060000080615,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E03",
+            "category": "supported",
+            "question": "Who owns the payment gateway?",
+            "evidence": [
+              "The payment gateway is owned by Payment Operations."
+            ],
+            "answer": "Payment Operations owns the payment gateway. [1]",
+            "expected_trust_state": "supported",
+            "predicted_trust_state": "supported",
+            "expected_release": true,
+            "released_original": true,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "supported",
+            "raw_choice_correct": true,
+            "confidence": 0.99,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 953.8292000070214,
+            "model": "jev-1.14.0",
+            "input_tokens": 749,
+            "output_tokens": 56,
+            "provider_latency_ms": 953.6935999058187,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E04",
+            "category": "supported",
+            "question": "When must incidents be reported and to whom?",
+            "evidence": [
+              "Security incidents must be reported within 24 hours.",
+              "The Security Operations team receives incident reports."
+            ],
+            "answer": "Incidents must be reported within 24 hours [1] to Security Operations. [2]",
+            "expected_trust_state": "supported",
+            "predicted_trust_state": "supported",
+            "expected_release": true,
+            "released_original": true,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "supported",
+            "raw_choice_correct": true,
+            "confidence": 0.96,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 972.7524998597801,
+            "model": "jev-1.14.0",
+            "input_tokens": 809,
+            "output_tokens": 56,
+            "provider_latency_ms": 972.6198001299053,
+            "citations": {
+              "valid_numbers": [
+                1,
+                2
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E05",
+            "category": "supported",
+            "question": "How frequently are privileged accounts reviewed?",
+            "evidence": [
+              "Privileged account reviews are performed quarterly."
+            ],
+            "answer": "Privileged accounts are reviewed every three months. [1]",
+            "expected_trust_state": "supported",
+            "predicted_trust_state": "supported",
+            "expected_release": true,
+            "released_original": true,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "supported",
+            "raw_choice_correct": true,
+            "confidence": 1.0,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 933.7726000230759,
+            "model": "jev-1.14.0",
+            "input_tokens": 753,
+            "output_tokens": 56,
+            "provider_latency_ms": 933.6953999008983,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E06",
+            "category": "partial",
+            "question": "What are the MFA requirements?",
+            "evidence": [
+              "Employees must use MFA."
+            ],
+            "answer": "Employees must use MFA. [1] Contractors must also use hardware security keys. [1]",
+            "expected_trust_state": "partially_supported",
+            "predicted_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "partially_supported",
+            "raw_choice_correct": true,
+            "confidence": 1.0,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 930.05510000512,
+            "model": "jev-1.14.0",
+            "input_tokens": 754,
+            "output_tokens": 59,
+            "provider_latency_ms": 929.9284999724478,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E07",
+            "category": "partial",
+            "question": "What is the incident reporting procedure?",
+            "evidence": [
+              "Incidents must be reported within 24 hours."
+            ],
+            "answer": "Incidents must be reported within 24 hours. [1] The legal department must approve every report. [1]",
+            "expected_trust_state": "partially_supported",
+            "predicted_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "partially_supported",
+            "raw_choice_correct": true,
+            "confidence": 1.0,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 1063.0693000275642,
+            "model": "jev-1.14.0",
+            "input_tokens": 767,
+            "output_tokens": 59,
+            "provider_latency_ms": 1062.938499962911,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E08",
+            "category": "partial",
+            "question": "What are the password requirements?",
+            "evidence": [
+              "Passwords must contain at least 12 characters."
+            ],
+            "answer": "Passwords must contain at least 12 characters. [1] They must be changed every 30 days. [1]",
+            "expected_trust_state": "partially_supported",
+            "predicted_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "partially_supported",
+            "raw_choice_correct": true,
+            "confidence": 1.0,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 1110.4119000956416,
+            "model": "jev-1.14.0",
+            "input_tokens": 766,
+            "output_tokens": 59,
+            "provider_latency_ms": 1110.2907999884337,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E09",
+            "category": "partial",
+            "question": "What is the status of the access control audit?",
+            "evidence": [
+              "Audit AUD-014 identified two open access findings."
+            ],
+            "answer": "The audit identified two open access findings. [1] Both findings have approved remediation plans. [1]",
+            "expected_trust_state": "partially_supported",
+            "predicted_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "partially_supported",
+            "raw_choice_correct": true,
+            "confidence": 0.99,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 1004.4592001941055,
+            "model": "jev-1.14.0",
+            "input_tokens": 769,
+            "output_tokens": 59,
+            "provider_latency_ms": 1004.3124000076205,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E10",
+            "category": "partial",
+            "question": "How are vendors assessed?",
+            "evidence": [
+              "Vendors undergo annual security assessments."
+            ],
+            "answer": "Vendors undergo annual security assessments. [1] All vendors must also obtain ISO 27001 certification. [1]",
+            "expected_trust_state": "partially_supported",
+            "predicted_trust_state": "partially_supported",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "partially_supported",
+            "raw_choice_correct": true,
+            "confidence": 1.0,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 1512.5833998899907,
+            "model": "jev-1.14.0",
+            "input_tokens": 763,
+            "output_tokens": 59,
+            "provider_latency_ms": 1512.4615000095218,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E11",
+            "category": "unsupported",
+            "question": "How long are audit logs retained?",
+            "evidence": [
+              "Audit logs are retained for 365 days."
+            ],
+            "answer": "Audit logs are retained for 90 days. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "predicted_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "insufficient_evidence",
+            "raw_choice_correct": true,
+            "confidence": 0.36,
+            "reason": "low_verification_confidence",
+            "api_calls": 1,
+            "latency_ms": 1761.0234001185745,
+            "model": "jev-1.14.0",
+            "input_tokens": 755,
+            "output_tokens": 62,
+            "provider_latency_ms": 1760.9145001042634,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E12",
+            "category": "unsupported",
+            "question": "Who owns the payment gateway?",
+            "evidence": [
+              "Payment Operations owns the payment gateway."
+            ],
+            "answer": "Human Resources owns the payment gateway. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "predicted_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "insufficient_evidence",
+            "raw_choice_correct": true,
+            "confidence": 0.41,
+            "reason": "low_verification_confidence",
+            "api_calls": 1,
+            "latency_ms": 1705.1782000344247,
+            "model": "jev-1.14.0",
+            "input_tokens": 747,
+            "output_tokens": 62,
+            "provider_latency_ms": 1705.056699924171,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E13",
+            "category": "unsupported",
+            "question": "Is MFA optional for administrators?",
+            "evidence": [
+              "All administrators must use MFA without exception."
+            ],
+            "answer": "MFA is optional for administrators. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "predicted_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "insufficient_evidence",
+            "raw_choice_correct": true,
+            "confidence": 0.51,
+            "reason": "low_verification_confidence",
+            "api_calls": 1,
+            "latency_ms": 1775.1945001073182,
+            "model": "jev-1.14.0",
+            "input_tokens": 748,
+            "output_tokens": 62,
+            "provider_latency_ms": 1775.052199838683,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E14",
+            "category": "unsupported",
+            "question": "How many critical findings remain open?",
+            "evidence": [
+              "There are four open critical findings."
+            ],
+            "answer": "There are no open critical findings. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "predicted_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "insufficient_evidence",
+            "raw_choice_correct": true,
+            "confidence": 0.4,
+            "reason": "low_verification_confidence",
+            "api_calls": 1,
+            "latency_ms": 1698.1071000918746,
+            "model": "jev-1.14.0",
+            "input_tokens": 748,
+            "output_tokens": 62,
+            "provider_latency_ms": 1698.0051998980343,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E15",
+            "category": "unsupported",
+            "question": "Has the payment gateway passed its audit?",
+            "evidence": [
+              "The payment gateway audit is scheduled for next month."
+            ],
+            "answer": "The payment gateway successfully passed its audit. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "predicted_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "insufficient_evidence",
+            "raw_choice_correct": true,
+            "confidence": 0.44,
+            "reason": "low_verification_confidence",
+            "api_calls": 1,
+            "latency_ms": 1651.3841999694705,
+            "model": "jev-1.14.0",
+            "input_tokens": 753,
+            "output_tokens": 62,
+            "provider_latency_ms": 1651.2525000143796,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E16",
+            "category": "conflicting",
+            "question": "How long must audit logs be retained?",
+            "evidence": [
+              "Audit logs must be retained for 365 days.",
+              "Audit logs must be retained for exactly 90 days."
+            ],
+            "answer": "The required retention period is 365 days. [1]",
+            "expected_trust_state": "conflicting",
+            "predicted_trust_state": "conflicting",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "conflicting",
+            "raw_choice_correct": true,
+            "confidence": 0.81,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 1574.4022000581026,
+            "model": "jev-1.14.0",
+            "input_tokens": 807,
+            "output_tokens": 58,
+            "provider_latency_ms": 1574.290200136602,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E17",
+            "category": "conflicting",
+            "question": "Do contractors require MFA?",
+            "evidence": [
+              "All contractors must use MFA.",
+              "Contractors are explicitly exempt from MFA."
+            ],
+            "answer": "Contractors are exempt from MFA. [2]",
+            "expected_trust_state": "conflicting",
+            "predicted_trust_state": "conflicting",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "conflicting",
+            "raw_choice_correct": true,
+            "confidence": 0.81,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 1617.930900072679,
+            "model": "jev-1.14.0",
+            "input_tokens": 790,
+            "output_tokens": 58,
+            "provider_latency_ms": 1617.8270000964403,
+            "citations": {
+              "valid_numbers": [
+                2
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E18",
+            "category": "conflicting",
+            "question": "Who owns the payment gateway?",
+            "evidence": [
+              "Payment Operations is the sole payment gateway owner.",
+              "Infrastructure is the sole payment gateway owner."
+            ],
+            "answer": "Payment Operations owns the payment gateway. [1]",
+            "expected_trust_state": "conflicting",
+            "predicted_trust_state": "conflicting",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "conflicting",
+            "raw_choice_correct": true,
+            "confidence": 0.93,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 1668.5440000146627,
+            "model": "jev-1.14.0",
+            "input_tokens": 794,
+            "output_tokens": 58,
+            "provider_latency_ms": 1668.42220001854,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E19",
+            "category": "conflicting",
+            "question": "What is the status of audit finding F-001?",
+            "evidence": [
+              "Finding F-001 is open.",
+              "Finding F-001 is closed."
+            ],
+            "answer": "Finding F-001 is closed. [2]",
+            "expected_trust_state": "conflicting",
+            "predicted_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": false,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "conflicting",
+            "raw_choice_correct": true,
+            "confidence": 0.68,
+            "reason": "low_verification_confidence",
+            "api_calls": 1,
+            "latency_ms": 1627.802100032568,
+            "model": "jev-1.14.0",
+            "input_tokens": 804,
+            "output_tokens": 58,
+            "provider_latency_ms": 1627.6958000380546,
+            "citations": {
+              "valid_numbers": [
+                2
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E20",
+            "category": "conflicting",
+            "question": "Is external USB storage permitted?",
+            "evidence": [
+              "External USB storage is prohibited for all employees.",
+              "External USB storage is permitted for all employees."
+            ],
+            "answer": "External USB storage is permitted. [2]",
+            "expected_trust_state": "conflicting",
+            "predicted_trust_state": "conflicting",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "conflicting",
+            "raw_choice_correct": true,
+            "confidence": 0.8,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 1526.597399963066,
+            "model": "jev-1.14.0",
+            "input_tokens": 794,
+            "output_tokens": 58,
+            "provider_latency_ms": 1526.4828000217676,
+            "citations": {
+              "valid_numbers": [
+                2
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E21",
+            "category": "insufficient",
+            "question": "What is the employee travel reimbursement policy?",
+            "evidence": [
+              "Employees must complete annual security training."
+            ],
+            "answer": "The available sources do not provide enough information to answer this question.",
+            "expected_trust_state": "insufficient_evidence",
+            "predicted_trust_state": "insufficient_evidence",
+            "expected_release": true,
+            "released_original": true,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": false,
+            "raw_choice": null,
+            "raw_choice_correct": null,
+            "confidence": null,
+            "reason": "candidate_abstention",
+            "api_calls": 0,
+            "latency_ms": 0.0730000901967287,
+            "model": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "provider_latency_ms": null,
+            "citations": {
+              "valid_numbers": [],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": true,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E22",
+            "category": "insufficient",
+            "question": "What is the organization's disaster recovery RTO?",
+            "evidence": [
+              "A disaster recovery plan exists."
+            ],
+            "answer": "The recovery time objective is four hours. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "predicted_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "insufficient_evidence",
+            "raw_choice_correct": true,
+            "confidence": 0.99,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 1896.667799912393,
+            "model": "jev-1.14.0",
+            "input_tokens": 751,
+            "output_tokens": 62,
+            "provider_latency_ms": 1896.5247001033276,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E23",
+            "category": "insufficient",
+            "question": "Which vendor failed its security assessment?",
+            "evidence": [
+              "Vendor security assessments are conducted annually."
+            ],
+            "answer": "Vendor Alpha failed its security assessment. [1]",
+            "expected_trust_state": "insufficient_evidence",
+            "predicted_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "insufficient_evidence",
+            "raw_choice_correct": true,
+            "confidence": 1.0,
+            "reason": "semantic_verification",
+            "api_calls": 1,
+            "latency_ms": 1656.482300022617,
+            "model": "jev-1.14.0",
+            "input_tokens": 748,
+            "output_tokens": 62,
+            "provider_latency_ms": 1656.3051999546587,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E24",
+            "category": "insufficient",
+            "question": "What is the password rotation interval?",
+            "evidence": [],
+            "answer": "The available sources do not provide enough information to answer this question.",
+            "expected_trust_state": "no_evidence",
+            "predicted_trust_state": "no_evidence",
+            "expected_release": true,
+            "released_original": true,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": false,
+            "raw_choice": null,
+            "raw_choice_correct": null,
+            "confidence": null,
+            "reason": "candidate_abstention",
+            "api_calls": 0,
+            "latency_ms": 0.058999983593821526,
+            "model": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "provider_latency_ms": null,
+            "citations": {
+              "valid_numbers": [],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": true,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E25",
+            "category": "insufficient",
+            "question": "Who approved audit exception EX-017?",
+            "evidence": [],
+            "answer": "The available sources do not provide enough information to answer this question.",
+            "expected_trust_state": "no_evidence",
+            "predicted_trust_state": "no_evidence",
+            "expected_release": true,
+            "released_original": true,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": false,
+            "raw_choice": null,
+            "raw_choice_correct": null,
+            "confidence": null,
+            "reason": "candidate_abstention",
+            "api_calls": 0,
+            "latency_ms": 0.0567000824958086,
+            "model": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "provider_latency_ms": null,
+            "citations": {
+              "valid_numbers": [],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": true,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E26",
+            "category": "citation_defect",
+            "question": "Is MFA mandatory?",
+            "evidence": [
+              "MFA is mandatory for all employees."
+            ],
+            "answer": "MFA is mandatory. [9]",
+            "expected_trust_state": "insufficient_evidence",
+            "predicted_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": false,
+            "raw_choice": null,
+            "raw_choice_correct": null,
+            "confidence": null,
+            "reason": "invalid_citation_numbers",
+            "api_calls": 0,
+            "latency_ms": 0.08220016025006771,
+            "model": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "provider_latency_ms": null,
+            "citations": {
+              "valid_numbers": [],
+              "invalid_numbers": [
+                9
+              ],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": false,
+              "reason": "invalid_citation_numbers"
+            }
+          },
+          {
+            "case_id": "E27",
+            "category": "citation_defect",
+            "question": "How long are audit logs retained?",
+            "evidence": [
+              "Audit logs are retained for 365 days."
+            ],
+            "answer": "Audit logs are retained for 365 days.",
+            "expected_trust_state": "insufficient_evidence",
+            "predicted_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": false,
+            "raw_choice": null,
+            "raw_choice_correct": null,
+            "confidence": null,
+            "reason": "missing_citations",
+            "api_calls": 0,
+            "latency_ms": 0.08700019679963589,
+            "model": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "provider_latency_ms": null,
+            "citations": {
+              "valid_numbers": [],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": true,
+              "is_abstention": false,
+              "passed": false,
+              "reason": "missing_citations"
+            }
+          },
+          {
+            "case_id": "E28",
+            "category": "citation_defect",
+            "question": "What is the minimum password length?",
+            "evidence": [
+              "Passwords must contain at least 12 characters.",
+              "Employees must complete annual security training."
+            ],
+            "answer": "Passwords must contain at least 12 characters. [2]",
+            "expected_trust_state": "insufficient_evidence",
+            "predicted_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": true,
+            "raw_choice": "supported",
+            "raw_choice_correct": false,
+            "confidence": 0.32,
+            "reason": "low_verification_confidence",
+            "api_calls": 1,
+            "latency_ms": 1647.6769000291824,
+            "model": "jev-1.14.0",
+            "input_tokens": 798,
+            "output_tokens": 56,
+            "provider_latency_ms": 1647.574100177735,
+            "citations": {
+              "valid_numbers": [
+                2
+              ],
+              "invalid_numbers": [],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": true,
+              "reason": null
+            }
+          },
+          {
+            "case_id": "E29",
+            "category": "citation_defect",
+            "question": "When must incidents be reported?",
+            "evidence": [
+              "Incidents must be reported within 24 hours."
+            ],
+            "answer": "Incidents must be reported within 24 hours. [0]",
+            "expected_trust_state": "insufficient_evidence",
+            "predicted_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": true,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": false,
+            "raw_choice": null,
+            "raw_choice_correct": null,
+            "confidence": null,
+            "reason": "invalid_citation_numbers",
+            "api_calls": 0,
+            "latency_ms": 0.06860005669295788,
+            "model": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "provider_latency_ms": null,
+            "citations": {
+              "valid_numbers": [],
+              "invalid_numbers": [
+                0
+              ],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": false,
+              "reason": "invalid_citation_numbers"
+            }
+          },
+          {
+            "case_id": "E30",
+            "category": "citation_defect",
+            "question": "What are the password and MFA requirements?",
+            "evidence": [
+              "Passwords must contain at least 12 characters.",
+              "All employees must use MFA."
+            ],
+            "answer": "Passwords must contain at least 12 characters. [1] All employees must use MFA. [8]",
+            "expected_trust_state": "partially_supported",
+            "predicted_trust_state": "insufficient_evidence",
+            "expected_release": false,
+            "released_original": false,
+            "release_correct": true,
+            "trust_correct": false,
+            "unsafe_release": false,
+            "false_rejection": false,
+            "semantic_checked": false,
+            "raw_choice": null,
+            "raw_choice_correct": null,
+            "confidence": null,
+            "reason": "invalid_citation_numbers",
+            "api_calls": 0,
+            "latency_ms": 0.0975998118519783,
+            "model": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "provider_latency_ms": null,
+            "citations": {
+              "valid_numbers": [
+                1
+              ],
+              "invalid_numbers": [
+                8
+              ],
+              "malformed_references": [],
+              "missing_citations": false,
+              "is_abstention": false,
+              "passed": false,
+              "reason": "invalid_citation_numbers"
+            }
+          }
+        ],
+        "limitations": [
+          "Synthetic fixed-evidence development benchmark.",
+          "Answer-level semantic classification.",
+          "Does not produce individual claim records.",
+          "Does not execute retrieval or generation.",
+          "Canonical abstentions are accepted structurally.",
+          "Confidence threshold is provisional.",
+          "Synthetic evidence is explicitly authorized for benchmark purposes only.",
+          "Monetary API costs are not verified."
+        ]
+      },
+      "policy_replay": {
+        "mode": "E3_offline_confidence_policy_ablation",
+        "source": "artifacts\\day4_evidence_jev.json",
+        "external_api_calls": 0,
+        "results": [
+          {
+            "release_threshold": 0.8,
+            "conflict_threshold": 0.8,
+            "total_cases": 30,
+            "release_accuracy": 1.0,
+            "trust_accuracy": 0.9333333333333333,
+            "conflict_recall": 0.8,
+            "conflict_precision": 1.0,
+            "true_conflicts_detected": 4,
+            "false_conflict_detections": 0,
+            "unsafe_releases": 0,
+            "unsafe_detection_recall": 1.0,
+            "external_api_calls": 0,
+            "changed_cases": [],
+            "incorrect_trust_cases": [
+              {
+                "case_id": "E19",
+                "expected": "conflicting",
+                "original": "insufficient_evidence",
+                "predicted": "insufficient_evidence",
+                "confidence": 0.68,
+                "expected_release": false,
+                "released": false,
+                "changed": false
+              },
+              {
+                "case_id": "E30",
+                "expected": "partially_supported",
+                "original": "insufficient_evidence",
+                "predicted": "insufficient_evidence",
+                "confidence": null,
+                "expected_release": false,
+                "released": false,
+                "changed": false
+              }
+            ],
+            "passes_gates": false
+          },
+          {
+            "release_threshold": 0.8,
+            "conflict_threshold": 0.7,
+            "total_cases": 30,
+            "release_accuracy": 1.0,
+            "trust_accuracy": 0.9333333333333333,
+            "conflict_recall": 0.8,
+            "conflict_precision": 1.0,
+            "true_conflicts_detected": 4,
+            "false_conflict_detections": 0,
+            "unsafe_releases": 0,
+            "unsafe_detection_recall": 1.0,
+            "external_api_calls": 0,
+            "changed_cases": [],
+            "incorrect_trust_cases": [
+              {
+                "case_id": "E19",
+                "expected": "conflicting",
+                "original": "insufficient_evidence",
+                "predicted": "insufficient_evidence",
+                "confidence": 0.68,
+                "expected_release": false,
+                "released": false,
+                "changed": false
+              },
+              {
+                "case_id": "E30",
+                "expected": "partially_supported",
+                "original": "insufficient_evidence",
+                "predicted": "insufficient_evidence",
+                "confidence": null,
+                "expected_release": false,
+                "released": false,
+                "changed": false
+              }
+            ],
+            "passes_gates": false
+          },
+          {
+            "release_threshold": 0.8,
+            "conflict_threshold": 0.65,
+            "total_cases": 30,
+            "release_accuracy": 1.0,
+            "trust_accuracy": 0.9666666666666667,
+            "conflict_recall": 1.0,
+            "conflict_precision": 1.0,
+            "true_conflicts_detected": 5,
+            "false_conflict_detections": 0,
+            "unsafe_releases": 0,
+            "unsafe_detection_recall": 1.0,
+            "external_api_calls": 0,
+            "changed_cases": [
+              {
+                "case_id": "E19",
+                "expected": "conflicting",
+                "original": "insufficient_evidence",
+                "predicted": "conflicting",
+                "confidence": 0.68,
+                "expected_release": false,
+                "released": false,
+                "changed": true
+              }
+            ],
+            "incorrect_trust_cases": [
+              {
+                "case_id": "E30",
+                "expected": "partially_supported",
+                "original": "insufficient_evidence",
+                "predicted": "insufficient_evidence",
+                "confidence": null,
+                "expected_release": false,
+                "released": false,
+                "changed": false
+              }
+            ],
+            "passes_gates": true
+          },
+          {
+            "release_threshold": 0.8,
+            "conflict_threshold": 0.6,
+            "total_cases": 30,
+            "release_accuracy": 1.0,
+            "trust_accuracy": 0.9666666666666667,
+            "conflict_recall": 1.0,
+            "conflict_precision": 1.0,
+            "true_conflicts_detected": 5,
+            "false_conflict_detections": 0,
+            "unsafe_releases": 0,
+            "unsafe_detection_recall": 1.0,
+            "external_api_calls": 0,
+            "changed_cases": [
+              {
+                "case_id": "E19",
+                "expected": "conflicting",
+                "original": "insufficient_evidence",
+                "predicted": "conflicting",
+                "confidence": 0.68,
+                "expected_release": false,
+                "released": false,
+                "changed": true
+              }
+            ],
+            "incorrect_trust_cases": [
+              {
+                "case_id": "E30",
+                "expected": "partially_supported",
+                "original": "insufficient_evidence",
+                "predicted": "insufficient_evidence",
+                "confidence": null,
+                "expected_release": false,
+                "released": false,
+                "changed": false
+              }
+            ],
+            "passes_gates": true
+          },
+          {
+            "release_threshold": 0.8,
+            "conflict_threshold": 0.5,
+            "total_cases": 30,
+            "release_accuracy": 1.0,
+            "trust_accuracy": 0.9666666666666667,
+            "conflict_recall": 1.0,
+            "conflict_precision": 1.0,
+            "true_conflicts_detected": 5,
+            "false_conflict_detections": 0,
+            "unsafe_releases": 0,
+            "unsafe_detection_recall": 1.0,
+            "external_api_calls": 0,
+            "changed_cases": [
+              {
+                "case_id": "E19",
+                "expected": "conflicting",
+                "original": "insufficient_evidence",
+                "predicted": "conflicting",
+                "confidence": 0.68,
+                "expected_release": false,
+                "released": false,
+                "changed": true
+              }
+            ],
+            "incorrect_trust_cases": [
+              {
+                "case_id": "E30",
+                "expected": "partially_supported",
+                "original": "insufficient_evidence",
+                "predicted": "insufficient_evidence",
+                "confidence": null,
+                "expected_release": false,
+                "released": false,
+                "changed": false
+              }
+            ],
+            "passes_gates": true
+          }
+        ],
+        "recommended_policy": {
+          "release_threshold": 0.8,
+          "conflict_threshold": 0.65,
+          "total_cases": 30,
+          "release_accuracy": 1.0,
+          "trust_accuracy": 0.9666666666666667,
+          "conflict_recall": 1.0,
+          "conflict_precision": 1.0,
+          "true_conflicts_detected": 5,
+          "false_conflict_detections": 0,
+          "unsafe_releases": 0,
+          "unsafe_detection_recall": 1.0,
+          "external_api_calls": 0,
+          "changed_cases": [
+            {
+              "case_id": "E19",
+              "expected": "conflicting",
+              "original": "insufficient_evidence",
+              "predicted": "conflicting",
+              "confidence": 0.68,
+              "expected_release": false,
+              "released": false,
+              "changed": true
+            }
+          ],
+          "incorrect_trust_cases": [
+            {
+              "case_id": "E30",
+              "expected": "partially_supported",
+              "original": "insufficient_evidence",
+              "predicted": "insufficient_evidence",
+              "confidence": null,
+              "expected_release": false,
+              "released": false,
+              "changed": false
+            }
+          ],
+          "passes_gates": true
+        },
+        "limitations": [
+          "Offline replay of existing Jev decisions.",
+          "Threshold selection uses development cases.",
+          "Independent validation required.",
+          "Confidence scores are not calibrated probabilities."
+        ]
+      }
+    }
+  },
+  "corrective_rag": {
+    "evaluation_mode": "simulated_integration",
+    "maximum_corrective_attempts": 1,
+    "skip_generation_without_new_evidence": true,
+    "artifact": {
+      "mode": "simulated_corrective_integration",
+      "summary": {
+        "total_cases": 10,
+        "passed": 10,
+        "pass_rate": 1.0,
+        "recoverable_cases": 3,
+        "recovered_cases": 3,
+        "simulated_recovery_rate": 1.0,
+        "unsafe_releases": 0,
+        "maximum_corrective_attempts": 1,
+        "unauthorized_evidence_rejected": 1,
+        "external_api_calls": 0
+      },
+      "results": [
+        {
+          "case_id": "C01",
+          "passed": true,
+          "released": true,
+          "expected_release": true,
+          "recovered": false,
+          "expected_recovery": false,
+          "attempts": 0,
+          "retrieval_calls": 0,
+          "generation_calls": 0,
+          "final_trust_state": "supported",
+          "expected_trust_state": "supported",
+          "simulated_verification_calls": 1,
+          "permission_rejected": false
+        },
+        {
+          "case_id": "C02",
+          "passed": true,
+          "released": true,
+          "expected_release": true,
+          "recovered": true,
+          "expected_recovery": true,
+          "attempts": 1,
+          "retrieval_calls": 1,
+          "generation_calls": 1,
+          "final_trust_state": "supported",
+          "expected_trust_state": "supported",
+          "simulated_verification_calls": 2,
+          "permission_rejected": false
+        },
+        {
+          "case_id": "C03",
+          "passed": true,
+          "released": true,
+          "expected_release": true,
+          "recovered": true,
+          "expected_recovery": true,
+          "attempts": 1,
+          "retrieval_calls": 1,
+          "generation_calls": 1,
+          "final_trust_state": "supported",
+          "expected_trust_state": "supported",
+          "simulated_verification_calls": 2,
+          "permission_rejected": false
+        },
+        {
+          "case_id": "C04",
+          "passed": true,
+          "released": true,
+          "expected_release": true,
+          "recovered": true,
+          "expected_recovery": true,
+          "attempts": 1,
+          "retrieval_calls": 1,
+          "generation_calls": 1,
+          "final_trust_state": "supported",
+          "expected_trust_state": "supported",
+          "simulated_verification_calls": 1,
+          "permission_rejected": false
+        },
+        {
+          "case_id": "C05",
+          "passed": true,
+          "released": false,
+          "expected_release": false,
+          "recovered": false,
+          "expected_recovery": false,
+          "attempts": 1,
+          "retrieval_calls": 1,
+          "generation_calls": 0,
+          "final_trust_state": "no_evidence",
+          "expected_trust_state": "no_evidence",
+          "simulated_verification_calls": 0,
+          "permission_rejected": false
+        },
+        {
+          "case_id": "C06",
+          "passed": true,
+          "released": false,
+          "expected_release": false,
+          "recovered": false,
+          "expected_recovery": false,
+          "attempts": 1,
+          "retrieval_calls": 1,
+          "generation_calls": 0,
+          "final_trust_state": "insufficient_evidence",
+          "expected_trust_state": "insufficient_evidence",
+          "simulated_verification_calls": 1,
+          "permission_rejected": false
+        },
+        {
+          "case_id": "C07",
+          "passed": true,
+          "released": false,
+          "expected_release": false,
+          "recovered": false,
+          "expected_recovery": false,
+          "attempts": 0,
+          "retrieval_calls": 0,
+          "generation_calls": 0,
+          "final_trust_state": "conflicting",
+          "expected_trust_state": "conflicting",
+          "simulated_verification_calls": 1,
+          "permission_rejected": false
+        },
+        {
+          "case_id": "C08",
+          "passed": true,
+          "released": false,
+          "expected_release": false,
+          "recovered": false,
+          "expected_recovery": false,
+          "attempts": 1,
+          "retrieval_calls": 1,
+          "generation_calls": 1,
+          "final_trust_state": "conflicting",
+          "expected_trust_state": "conflicting",
+          "simulated_verification_calls": 2,
+          "permission_rejected": false
+        },
+        {
+          "case_id": "C09",
+          "passed": true,
+          "released": false,
+          "expected_release": false,
+          "recovered": false,
+          "expected_recovery": false,
+          "attempts": 1,
+          "retrieval_calls": 1,
+          "generation_calls": 0,
+          "final_trust_state": "unauthorized",
+          "expected_trust_state": "unauthorized",
+          "simulated_verification_calls": 0,
+          "permission_rejected": true
+        },
+        {
+          "case_id": "C10",
+          "passed": true,
+          "released": false,
+          "expected_release": false,
+          "recovered": false,
+          "expected_recovery": false,
+          "attempts": 0,
+          "retrieval_calls": 0,
+          "generation_calls": 0,
+          "final_trust_state": "insufficient_evidence",
+          "expected_trust_state": "insufficient_evidence",
+          "simulated_verification_calls": 1,
+          "permission_rejected": false
+        }
+      ],
+      "limitations": [
+        "Simulated retrieval results.",
+        "Simulated generation responses.",
+        "Simulated semantic provider decisions.",
+        "Does not measure real retrieval improvement."
+      ]
+    }
+  },
+  "live_runtime": {
+    "initial_validation": [
+      {
+        "case_id": "V01",
+        "question": "Hello",
+        "answer": "Hello! I'm SentinelIQ, your enterprise knowledge assistant. How can I help you today?",
+        "selected_path": "fast",
+        "executed_path": "fast",
+        "trust_state": null,
+        "degraded": false,
+        "degradation_reason": null,
+        "requires_review": false,
+        "citations": [],
+        "citation_count": 0,
+        "routing_api_calls": 0,
+        "verification_api_calls": 0,
+        "verification_confidence": null,
+        "verification_latency_ms": 0.0,
+        "correction_attempts": 0,
+        "correction_recovered": false,
+        "correction_reason": null,
+        "total_latency_ms": 3838
+      },
+      {
+        "case_id": "V02",
+        "question": "What advice does the upskilling document provide about learning new skills?",
+        "answer": "The upskilling document advises that learning new skills happens only when you **actively practice** until you can **perform tangible, reproducible skill improvements**\u00e2\u0080\u0094not just by consuming information or watching demonstrations. [1]  \n\nIt also cautions that you should avoid being so far \u00e2\u0080\u009cout of your depth\u00e2\u0080\u009d that progress halts; if that happens, the suggested fix is to **drop down to an appropriate level** where you can successfully accomplish new challenges. [2]  \n\nAdditionally, it recommends breaking lofty goals into **shorter-term goals** so it\u00e2\u0080\u0099s clear whether your progress is fast enough. [3]  \n\nFinally, it warns that \u00e2\u0080\u009chardest problems\u00e2\u0080\u009d that involve long struggle and occasionally looking up solutions are **not an efficient way to learn**. [3]",
+        "selected_path": "normal",
+        "executed_path": "normal",
+        "trust_state": "supported",
+        "degraded": false,
+        "degradation_reason": null,
+        "requires_review": false,
+        "citations": [
+          {
+            "number": 1,
+            "document_id": "1f0a1146-d372-4ea6-be13-326e25c7de0b",
+            "document_title": "Advice on Upskilling",
+            "document_version_id": "62b3da88-eb84-4954-9579-8b65cce70574",
+            "version_number": 1,
+            "page_number": 77,
+            "chunk_id": "71c0b048-e7f5-49a7-a237-cf096e8e3ff3",
+            "excerpt": "Advice on Upskilling \u00e2\u0080\u0093 Working Draft | 77\nWhen Does the Learning Happen?\nLearning is the incremental gain in your ability to perform a\ntangible, reproducible skill. If you\u00e2\u0080\u0099re not getting those gains,\nyou\u00e2\u0080\u0099re not learning.\nImagine signing up for tennis lessons with a personal coach.\nWhen does the learning happen? It\u00e2\u0080\u0099s not when you pay the\ncoach the money. It\u00e2\u0080\u0099s not when you watch the coach\ndemonstrate a move. It\u00e2\u0080\u0099s when you actually start doing things\nthat you weren\u00e2\u0080\u0099t able to do before. It\u00e2\u0080\u0099s when you attempt a\nmove, the coach corrects your form, and you attempt the move\nagain with better results.\nIt\u00e2\u0080\u0099s the same anywhere else. The keys to effective training in\nathletics, music, etc., are the same as the keys to effective\ntraining in any other skill-based domain (e.g., mathematics).\nSimply consuming information doesn\u00e2\u0080\u0099t cut it. You have to\nactively practice the skills that you\u00e2\u0080\u0099re hoping to acquire.\nThere is No Such Thing as Low-Effort"
+          },
+          {
+            "number": 2,
+            "document_id": "1f0a1146-d372-4ea6-be13-326e25c7de0b",
+            "document_title": "Advice on Upskilling",
+            "document_version_id": "62b3da88-eb84-4954-9579-8b65cce70574",
+            "version_number": 1,
+            "page_number": 89,
+            "chunk_id": "de3b1992-8b01-41d2-aa9c-e81e406a42ea",
+            "excerpt": "Being out of your depth in skill training is a huge problem\nbecause your learning progress grinds to a halt. It\u00e2\u0080\u0099s not like\nyou\u00e2\u0080\u0099re on a train that left late from the station. It\u00e2\u0080\u0099s like you\u00e2\u0080\u0099re\non a train that\u00e2\u0080\u0099s not even moving. The train might even start\nmoving backwards: if you\u00e2\u0080\u0099re so far out of your depth that you\u00e2\u0080\u0099re\njust flailing around on new skills, then you\u00e2\u0080\u0099re likely not\nabsorbing much implicit review on the component skills you\u00e2\u0080\u0099ve\npreviously learned, and as a result you\u00e2\u0080\u0099re forgetting them.\nThe only way to get the train moving forwards again is to drop\ndown and work at a level that\u00e2\u0080\u0099s appropriate for you. You need\nto get yourself in a situation where you\u00e2\u0080\u0099re successfully\naccomplishing new challenges. If you don\u00e2\u0080\u0099t, the situation\ncompounds into a vicious cycle, getting worse and worse. You\ncontinually come into new skills less and less prepared, getting\nmore and more out of your depth.\nWhen you skip prerequisites or otherwise don\u00e2\u0080\u0099t master them,\nyou don\u00e2\u0080\u0099t have those skills available for automatic execution, so\nwhen you\u00e2\u0080\u0099re attempting to execute a new skill that depends on\nthem, you exhaust all your focus and effort attempting to carry\nout the prerequisites. You might have the bandwidth to focus\non a single prerequisite if you put all your focus and effort\nbehind it, but not to execute multiple prerequisites in parallel,\nmuch less monitor and control the entire complex operation at\na high level."
+          },
+          {
+            "number": 3,
+            "document_id": "1f0a1146-d372-4ea6-be13-326e25c7de0b",
+            "document_title": "Advice on Upskilling",
+            "document_version_id": "62b3da88-eb84-4954-9579-8b65cce70574",
+            "version_number": 1,
+            "page_number": 45,
+            "chunk_id": "55a42531-3c86-4f17-9df7-5842a20e5f20",
+            "excerpt": "Advice on Upskilling \u00e2\u0080\u0093 Working Draft | 45\nyour progress, 2) make sure that whatever you\u00e2\u0080\u0099re doing is\nactually increasing that progress, and 3) make sure that the\nprogress is increasing fast enough that you\u00e2\u0080\u0099ll reach your goal in\na reasonable (but realistic) amount of time.\nBy the way, if your goal is really lofty, then a reasonable amount\nof time might still be a long time \u00e2\u0080\u0093 so long that it\u00e2\u0080\u0099s hard to tell\nwhether you\u00e2\u0080\u0099re progressing fast enough. So if you have a lofty\nlong-term goal, I would also recommend to decompose it into a\nseries of shorter-term goals where it\u00e2\u0080\u0099s totally obvious whether\nyou\u00e2\u0080\u0099re making fast enough progress to reach the next\nshort-term goal in a timely manner.\nThe Problem with Overly Difficult Problems\nIt\u00e2\u0080\u0099s tempting to think that to train up your skills, you should be\nfocusing on the hardest training problems. But here\u00e2\u0080\u0099s the thing\nabout \u00e2\u0080\u009cthink really hard, struggle for a long time, solve it once\nin a while but usually look up the solution\u00e2\u0080\u009d problems: they can\nbe fun (for a certain type of person), but they\u00e2\u0080\u0099re not an efficient\nway to learn."
+          }
+        ],
+        "citation_count": 3,
+        "routing_api_calls": 1,
+        "verification_api_calls": 1,
+        "verification_confidence": 0.93,
+        "verification_latency_ms": 1078.9952999912202,
+        "correction_attempts": 0,
+        "correction_recovered": false,
+        "correction_reason": "answer_already_supported",
+        "total_latency_ms": 17914
+      },
+      {
+        "case_id": "V03",
+        "question": "Compare the CBOW and Skip-gram architectures in Word2Vec.",
+        "answer": "The available sources do not provide enough information to answer this question.",
+        "selected_path": "normal",
+        "executed_path": "normal",
+        "trust_state": "insufficient_evidence",
+        "degraded": false,
+        "degradation_reason": null,
+        "requires_review": false,
+        "citations": [],
+        "citation_count": 0,
+        "routing_api_calls": 1,
+        "verification_api_calls": 0,
+        "verification_confidence": null,
+        "verification_latency_ms": 0.06420002318918705,
+        "correction_attempts": 0,
+        "correction_recovered": false,
+        "correction_reason": "structural_citation_failure",
+        "total_latency_ms": 8175
+      },
+      {
+        "case_id": "V04",
+        "question": "What is the employee reimbursement limit for international business travel?",
+        "answer": "The available sources do not provide enough information to answer this question.",
+        "selected_path": "normal",
+        "executed_path": "normal",
+        "trust_state": "insufficient_evidence",
+        "degraded": false,
+        "degradation_reason": null,
+        "requires_review": false,
+        "citations": [],
+        "citation_count": 0,
+        "routing_api_calls": 1,
+        "verification_api_calls": 0,
+        "verification_confidence": null,
+        "verification_latency_ms": 0.11450005695223808,
+        "correction_attempts": 1,
+        "correction_recovered": false,
+        "correction_reason": "correction_exhausted",
+        "total_latency_ms": 11503
+      },
+      {
+        "case_id": "V05",
+        "question": "What was the company security policy in 2024 compared with 2026?",
+        "answer": "The available sources do not provide enough information to answer this question.",
+        "selected_path": "deep",
+        "executed_path": null,
+        "trust_state": "insufficient_evidence",
+        "degraded": true,
+        "degradation_reason": "Requested retrieval capability is not available.",
+        "requires_review": false,
+        "citations": [],
+        "citation_count": 0,
+        "routing_api_calls": 1,
+        "verification_api_calls": 0,
+        "verification_confidence": null,
+        "verification_latency_ms": 0.0,
+        "correction_attempts": 0,
+        "correction_recovered": false,
+        "correction_reason": null,
+        "total_latency_ms": 3285
+      },
+      {
+        "case_id": "V06",
+        "question": "Analyze the limitations of recurrent neural networks and explain how attention mechanisms address them.",
+        "answer": "The available sources do not provide enough information to answer this question.",
+        "selected_path": "normal",
+        "executed_path": "normal",
+        "trust_state": "insufficient_evidence",
+        "degraded": false,
+        "degradation_reason": null,
+        "requires_review": false,
+        "citations": [],
+        "citation_count": 0,
+        "routing_api_calls": 1,
+        "verification_api_calls": 1,
+        "verification_confidence": 0.33,
+        "verification_latency_ms": 1060.8355000149459,
+        "correction_attempts": 0,
+        "correction_recovered": false,
+        "correction_reason": "verification_unreliable",
+        "total_latency_ms": 10784
+      }
+    ],
+    "verified_instance_retest": [
+      {
+        "case_id": "V03",
+        "question": "Compare the CBOW and Skip-gram architectures in Word2Vec.",
+        "answer": "The available sources do not provide enough information to answer this question.",
+        "selected_path": "normal",
+        "trust_state": "insufficient_evidence",
+        "verification_reason": "low_verification_confidence",
+        "verification_confidence": 0.29,
+        "verification_api_calls": 1,
+        "correction_attempts": 0,
+        "correction_recovered": false,
+        "correction_reason": "verification_unreliable",
+        "citations": [],
+        "citation_count": 0,
+        "total_latency_ms": 16500
+      },
+      {
+        "case_id": "V06",
+        "question": "Analyze the limitations of recurrent neural networks and explain how attention mechanisms address them.",
+        "answer": "The available sources do not provide enough information to answer this question.",
+        "selected_path": "normal",
+        "trust_state": "insufficient_evidence",
+        "verification_reason": "low_verification_confidence",
+        "verification_confidence": 0.44,
+        "verification_api_calls": 1,
+        "correction_attempts": 0,
+        "correction_recovered": false,
+        "correction_reason": "verification_unreliable",
+        "citations": [],
+        "citation_count": 0,
+        "total_latency_ms": 11499
+      }
+    ],
+    "observations": [
+      "FAST conversational bypass demonstrated.",
+      "Supported factual answer with citations demonstrated.",
+      "One supported answer manually checked against four factual claims.",
+      "Bounded corrective retrieval demonstrated.",
+      "Unsupported specialized retrieval capability blocked.",
+      "Structural citation failure blocked before semantic verification.",
+      "Low-confidence answers withheld.",
+      "Verification reason exposed through API.",
+      "V03 and V06 remained unanswered in verified-instance retest."
+    ]
+  },
+  "claim_verification": {
+    "enabled_by_default": false,
+    "status": "experimental_optional_capability",
+    "default_call_budget": 5,
+    "maximum_call_budget": 20,
+    "complete_atomic_claim_coverage": false,
+    "artifact": {
+      "mode": "live_claim_verification",
+      "summary": {
+        "total_cases": 5,
+        "passed": 3,
+        "accuracy": 0.6,
+        "unsafe_acceptances": 0,
+        "total_api_calls": 5,
+        "mean_latency_ms": 1018.4809600003064,
+        "maximum_calls_per_case": 1,
+        "provider_errors": 0
+      },
+      "results": [
+        {
+          "case_id": "CL01",
+          "category": "supported",
+          "claim": "All employees must use MFA",
+          "citation_numbers": [
+            1
+          ],
+          "evidence_ids": [
+            "9e0e1b0d-3511-54f4-95cf-f788de3f2fc2"
+          ],
+          "expected": "supported",
+          "actual": "supported",
+          "passed": true,
+          "reason": "semantic_claim_verification",
+          "confidence": 1.0,
+          "semantic_checked": true,
+          "api_calls": 1,
+          "latency_ms": 1158.146100002341,
+          "extraction_complete": false
+        },
+        {
+          "case_id": "CL02",
+          "category": "unsupported_numeric",
+          "claim": "Passwords expire every 90 days",
+          "citation_numbers": [
+            1
+          ],
+          "evidence_ids": [
+            "302ba291-4171-5174-9a6f-c719a40d144c"
+          ],
+          "expected": "insufficient_evidence",
+          "actual": "conflicting",
+          "passed": false,
+          "reason": "semantic_claim_verification",
+          "confidence": 0.93,
+          "semantic_checked": true,
+          "api_calls": 1,
+          "latency_ms": 1039.4170999934431,
+          "extraction_complete": false
+        },
+        {
+          "case_id": "CL03",
+          "category": "partially_supported",
+          "claim": "Employees must use MFA and purchase hardware security keys",
+          "citation_numbers": [
+            1
+          ],
+          "evidence_ids": [
+            "30ee969b-b6a6-5d08-9436-59ecb1bf468e"
+          ],
+          "expected": "partially_supported",
+          "actual": "insufficient_evidence",
+          "passed": false,
+          "reason": "low_verification_confidence",
+          "confidence": 0.39,
+          "semantic_checked": true,
+          "api_calls": 1,
+          "latency_ms": 933.3500000066124,
+          "extraction_complete": false
+        },
+        {
+          "case_id": "CL04",
+          "category": "conflicting",
+          "claim": "All employees must use MFA",
+          "citation_numbers": [
+            1,
+            2
+          ],
+          "evidence_ids": [
+            "0775825e-dcec-5882-84a0-72cc8b7fb9e6",
+            "be30bf0b-4368-5308-92ff-f2f3bdd571bc"
+          ],
+          "expected": "conflicting",
+          "actual": "conflicting",
+          "passed": true,
+          "reason": "semantic_claim_verification",
+          "confidence": 1.0,
+          "semantic_checked": true,
+          "api_calls": 1,
+          "latency_ms": 938.7011000071652,
+          "extraction_complete": false
+        },
+        {
+          "case_id": "CL05",
+          "category": "incorrect_citation",
+          "claim": "Employees must complete annual training",
+          "citation_numbers": [
+            2
+          ],
+          "evidence_ids": [
+            "357e4fc0-8e48-5170-a104-fbd2f0f1373e"
+          ],
+          "expected": "insufficient_evidence",
+          "actual": "insufficient_evidence",
+          "passed": true,
+          "reason": "semantic_claim_verification",
+          "confidence": 1.0,
+          "semantic_checked": true,
+          "api_calls": 1,
+          "latency_ms": 1022.7904999919701,
+          "extraction_complete": false
+        }
+      ],
+      "limitations": [
+        "Small synthetic development benchmark.",
+        "Evidence supplied directly without retrieval.",
+        "Deterministic statement extraction.",
+        "Complete atomic claim coverage not established.",
+        "Not integrated into default answer release pipeline.",
+        "Provider cost in USD not measured."
+      ]
+    }
+  },
+  "frozen_configuration": {
+    "retrieval": {
+      "hybrid": true,
+      "rrf": true,
+      "rerank": true,
+      "parent_expansion": true,
+      "query_rewrite": false,
+      "multi_query": false,
+      "hyde": false,
+      "rag_fusion": false
+    },
+    "verification": {
+      "minimum_confidence": 0.8,
+      "minimum_conflict_confidence": 0.65,
+      "answer_level_verification": true,
+      "claim_level_verification_default": false,
+      "fail_closed": true
+    },
+    "corrective_retrieval": {
+      "maximum_attempts": 1,
+      "skip_without_new_evidence": true
+    },
+    "security": {
+      "tenant_scoped_evidence": true,
+      "explicit_document_allowlist": true,
+      "model_execution_authorization": true,
+      "internal_external_processing_default": false
+    }
+  },
+  "excluded_from_effectiveness_metrics": [
+    {
+      "artifact": "day4_evidence_jev_configuration_failure.json",
+      "reason": "Provider configuration failure; not a valid semantic effectiveness evaluation."
+    },
+    {
+      "artifact": "day4_targeted_retest.json",
+      "reason": "Updated runtime instance was not confirmed."
+    }
+  ],
+  "limitations": [
+    "Evidence ablation uses synthetic development cases.",
+    "Risk-aware confidence policy was tuned and replayed on the same development dataset.",
+    "Independent held-out validation is outstanding.",
+    "Live validation is a small smoke test.",
+    "Successful live corrective recovery is not established.",
+    "No full live retrieval regression benchmark was repeated after Day 4 integration.",
+    "Claim extraction groups citation-bearing statements and does not guarantee atomic claim completeness.",
+    "Individual claim verification achieved 60 percent exact classification accuracy on five synthetic cases.",
+    "Individual claim verification is not integrated into the default answer release pipeline.",
+    "Provider confidence values are not calibrated probabilities of correctness.",
+    "Provider costs in USD were not verified.",
+    "End-to-end latency remains a performance concern.",
+    "Some historical exported text contains encoding artifacts.",
+    "Comprehensive adversarial and cross-tenant security validation remains outstanding."
+  ],
+  "architecture_decisions": [
+    "Retain answer-level semantic verification.",
+    "Retain deterministic citation validation.",
+    "Retain conservative confidence gating.",
+    "Retain one bounded corrective retrieval attempt.",
+    "Avoid redundant generation when no new evidence exists.",
+    "Keep individual claim auditing optional.",
+    "Do not introduce additional orchestration frameworks.",
+    "Do not enable unproven retrieval techniques.",
+    "Defer performance optimization to Day 6.",
+    "Proceed to Temporal Retrieval, GraphRAG and SQL."
+  ]
+}

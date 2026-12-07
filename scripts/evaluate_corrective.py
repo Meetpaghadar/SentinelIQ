@@ -134,10 +134,7 @@ CASES = [
         "id": "C06",
         "initial_evidence": (IRRELEVANT_EVIDENCE,),
         "initial_answer": SUPPORTED_ANSWER,
-        "decisions": [
-            "insufficient_evidence",
-            "insufficient_evidence",
-        ],
+        "decisions": ["insufficient_evidence"],
         "corrected_evidence": (IRRELEVANT_EVIDENCE,),
         "corrected_answer": UNSUPPORTED_ANSWER,
         "expected_release": False,

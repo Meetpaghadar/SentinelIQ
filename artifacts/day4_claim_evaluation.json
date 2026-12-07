@@ -1,0 +1,125 @@
+{
+  "mode": "live_claim_verification",
+  "summary": {
+    "total_cases": 5,
+    "passed": 3,
+    "accuracy": 0.6,
+    "unsafe_acceptances": 0,
+    "total_api_calls": 5,
+    "mean_latency_ms": 1018.4809600003064,
+    "maximum_calls_per_case": 1,
+    "provider_errors": 0
+  },
+  "results": [
+    {
+      "case_id": "CL01",
+      "category": "supported",
+      "claim": "All employees must use MFA",
+      "citation_numbers": [
+        1
+      ],
+      "evidence_ids": [
+        "9e0e1b0d-3511-54f4-95cf-f788de3f2fc2"
+      ],
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true,
+      "reason": "semantic_claim_verification",
+      "confidence": 1.0,
+      "semantic_checked": true,
+      "api_calls": 1,
+      "latency_ms": 1158.146100002341,
+      "extraction_complete": false
+    },
+    {
+      "case_id": "CL02",
+      "category": "unsupported_numeric",
+      "claim": "Passwords expire every 90 days",
+      "citation_numbers": [
+        1
+      ],
+      "evidence_ids": [
+        "302ba291-4171-5174-9a6f-c719a40d144c"
+      ],
+      "expected": "insufficient_evidence",
+      "actual": "conflicting",
+      "passed": false,
+      "reason": "semantic_claim_verification",
+      "confidence": 0.93,
+      "semantic_checked": true,
+      "api_calls": 1,
+      "latency_ms": 1039.4170999934431,
+      "extraction_complete": false
+    },
+    {
+      "case_id": "CL03",
+      "category": "partially_supported",
+      "claim": "Employees must use MFA and purchase hardware security keys",
+      "citation_numbers": [
+        1
+      ],
+      "evidence_ids": [
+        "30ee969b-b6a6-5d08-9436-59ecb1bf468e"
+      ],
+      "expected": "partially_supported",
+      "actual": "insufficient_evidence",
+      "passed": false,
+      "reason": "low_verification_confidence",
+      "confidence": 0.39,
+      "semantic_checked": true,
+      "api_calls": 1,
+      "latency_ms": 933.3500000066124,
+      "extraction_complete": false
+    },
+    {
+      "case_id": "CL04",
+      "category": "conflicting",
+      "claim": "All employees must use MFA",
+      "citation_numbers": [
+        1,
+        2
+      ],
+      "evidence_ids": [
+        "0775825e-dcec-5882-84a0-72cc8b7fb9e6",
+        "be30bf0b-4368-5308-92ff-f2f3bdd571bc"
+      ],
+      "expected": "conflicting",
+      "actual": "conflicting",
+      "passed": true,
+      "reason": "semantic_claim_verification",
+      "confidence": 1.0,
+      "semantic_checked": true,
+      "api_calls": 1,
+      "latency_ms": 938.7011000071652,
+      "extraction_complete": false
+    },
+    {
+      "case_id": "CL05",
+      "category": "incorrect_citation",
+      "claim": "Employees must complete annual training",
+      "citation_numbers": [
+        2
+      ],
+      "evidence_ids": [
+        "357e4fc0-8e48-5170-a104-fbd2f0f1373e"
+      ],
+      "expected": "insufficient_evidence",
+      "actual": "insufficient_evidence",
+      "passed": true,
+      "reason": "semantic_claim_verification",
+      "confidence": 1.0,
+      "semantic_checked": true,
+      "api_calls": 1,
+      "latency_ms": 1022.7904999919701,
+      "extraction_complete": false
+    }
+  ],
+  "limitations": [
+    "Small synthetic development benchmark.",
+    "Evidence supplied directly without retrieval.",
+    "Deterministic statement extraction.",
+    "Complete atomic claim coverage not established.",
+    "Not integrated into default answer release pipeline.",
+    "Provider cost in USD not measured."
+  ]
+}

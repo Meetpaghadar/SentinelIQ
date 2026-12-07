@@ -119,6 +119,22 @@ class CorrectiveExecutor:
         )
 
         verified_evidence = assessment.evidence
+        initial_passages = {(item.evidence_id, item.excerpt) for item in initial_evidence}
+
+        corrected_passages = {(item.evidence_id, item.excerpt) for item in verified_evidence}
+
+        if not corrected_passages.difference(initial_passages):
+            return CorrectiveExecutionResult(
+                answer=ABSTENTION_ANSWER,
+                evidence=(),
+                initial_verification=initial_verification,
+                final_verification=initial_verification,
+                attempted=True,
+                recovered=False,
+                attempts=1,
+                reason="no_new_evidence",
+                latency_ms=self._elapsed_ms(started),
+            )
 
         if assessment.ready_for_verification:
             corrected_answer = generate(

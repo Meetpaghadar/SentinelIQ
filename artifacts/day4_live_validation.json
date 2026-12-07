@@ -1,0 +1,169 @@
+﻿[
+    {
+        "case_id":  "V01",
+        "question":  "Hello",
+        "answer":  "Hello! I\u0027m SentinelIQ, your enterprise knowledge assistant. How can I help you today?",
+        "selected_path":  "fast",
+        "executed_path":  "fast",
+        "trust_state":  null,
+        "degraded":  false,
+        "degradation_reason":  null,
+        "requires_review":  false,
+        "citations":  [
+
+                      ],
+        "citation_count":  0,
+        "routing_api_calls":  0,
+        "verification_api_calls":  0,
+        "verification_confidence":  null,
+        "verification_latency_ms":  0.0,
+        "correction_attempts":  0,
+        "correction_recovered":  false,
+        "correction_reason":  null,
+        "total_latency_ms":  3838
+    },
+    {
+        "case_id":  "V02",
+        "question":  "What advice does the upskilling document provide about learning new skills?",
+        "answer":  "The upskilling document advises that learning new skills happens only when you **actively practice** until you can **perform tangible, reproducible skill improvements**ânot just by consuming information or watching demonstrations. [1]  \n\nIt also cautions that you should avoid being so far âout of your depthâ that progress halts; if that happens, the suggested fix is to **drop down to an appropriate level** where you can successfully accomplish new challenges. [2]  \n\nAdditionally, it recommends breaking lofty goals into **shorter-term goals** so itâs clear whether your progress is fast enough. [3]  \n\nFinally, it warns that âhardest problemsâ that involve long struggle and occasionally looking up solutions are **not an efficient way to learn**. [3]",
+        "selected_path":  "normal",
+        "executed_path":  "normal",
+        "trust_state":  "supported",
+        "degraded":  false,
+        "degradation_reason":  null,
+        "requires_review":  false,
+        "citations":  [
+                          {
+                              "number":  1,
+                              "document_id":  "1f0a1146-d372-4ea6-be13-326e25c7de0b",
+                              "document_title":  "Advice on Upskilling",
+                              "document_version_id":  "62b3da88-eb84-4954-9579-8b65cce70574",
+                              "version_number":  1,
+                              "page_number":  77,
+                              "chunk_id":  "71c0b048-e7f5-49a7-a237-cf096e8e3ff3",
+                              "excerpt":  "Advice on Upskilling â Working Draft | 77\nWhen Does the Learning Happen?\nLearning is the incremental gain in your ability to perform a\ntangible, reproducible skill. If youâre not getting those gains,\nyouâre not learning.\nImagine signing up for tennis lessons with a personal coach.\nWhen does the learning happen? Itâs not when you pay the\ncoach the money. Itâs not when you watch the coach\ndemonstrate a move. Itâs when you actually start doing things\nthat you werenât able to do before. Itâs when you attempt a\nmove, the coach corrects your form, and you attempt the move\nagain with better results.\nItâs the same anywhere else. The keys to effective training in\nathletics, music, etc., are the same as the keys to effective\ntraining in any other skill-based domain (e.g., mathematics).\nSimply consuming information doesnât cut it. You have to\nactively practice the skills that youâre hoping to acquire.\nThere is No Such Thing as Low-Effort"
+                          },
+                          {
+                              "number":  2,
+                              "document_id":  "1f0a1146-d372-4ea6-be13-326e25c7de0b",
+                              "document_title":  "Advice on Upskilling",
+                              "document_version_id":  "62b3da88-eb84-4954-9579-8b65cce70574",
+                              "version_number":  1,
+                              "page_number":  89,
+                              "chunk_id":  "de3b1992-8b01-41d2-aa9c-e81e406a42ea",
+                              "excerpt":  "Being out of your depth in skill training is a huge problem\nbecause your learning progress grinds to a halt. Itâs not like\nyouâre on a train that left late from the station. Itâs like youâre\non a train thatâs not even moving. The train might even start\nmoving backwards: if youâre so far out of your depth that youâre\njust flailing around on new skills, then youâre likely not\nabsorbing much implicit review on the component skills youâve\npreviously learned, and as a result youâre forgetting them.\nThe only way to get the train moving forwards again is to drop\ndown and work at a level thatâs appropriate for you. You need\nto get yourself in a situation where youâre successfully\naccomplishing new challenges. If you donât, the situation\ncompounds into a vicious cycle, getting worse and worse. You\ncontinually come into new skills less and less prepared, getting\nmore and more out of your depth.\nWhen you skip prerequisites or otherwise donât master them,\nyou donât have those skills available for automatic execution, so\nwhen youâre attempting to execute a new skill that depends on\nthem, you exhaust all your focus and effort attempting to carry\nout the prerequisites. You might have the bandwidth to focus\non a single prerequisite if you put all your focus and effort\nbehind it, but not to execute multiple prerequisites in parallel,\nmuch less monitor and control the entire complex operation at\na high level."
+                          },
+                          {
+                              "number":  3,
+                              "document_id":  "1f0a1146-d372-4ea6-be13-326e25c7de0b",
+                              "document_title":  "Advice on Upskilling",
+                              "document_version_id":  "62b3da88-eb84-4954-9579-8b65cce70574",
+                              "version_number":  1,
+                              "page_number":  45,
+                              "chunk_id":  "55a42531-3c86-4f17-9df7-5842a20e5f20",
+                              "excerpt":  "Advice on Upskilling â Working Draft | 45\nyour progress, 2) make sure that whatever youâre doing is\nactually increasing that progress, and 3) make sure that the\nprogress is increasing fast enough that youâll reach your goal in\na reasonable (but realistic) amount of time.\nBy the way, if your goal is really lofty, then a reasonable amount\nof time might still be a long time â so long that itâs hard to tell\nwhether youâre progressing fast enough. So if you have a lofty\nlong-term goal, I would also recommend to decompose it into a\nseries of shorter-term goals where itâs totally obvious whether\nyouâre making fast enough progress to reach the next\nshort-term goal in a timely manner.\nThe Problem with Overly Difficult Problems\nItâs tempting to think that to train up your skills, you should be\nfocusing on the hardest training problems. But hereâs the thing\nabout âthink really hard, struggle for a long time, solve it once\nin a while but usually look up the solutionâ problems: they can\nbe fun (for a certain type of person), but theyâre not an efficient\nway to learn."
+                          }
+                      ],
+        "citation_count":  3,
+        "routing_api_calls":  1,
+        "verification_api_calls":  1,
+        "verification_confidence":  0.93,
+        "verification_latency_ms":  1078.9952999912202,
+        "correction_attempts":  0,
+        "correction_recovered":  false,
+        "correction_reason":  "answer_already_supported",
+        "total_latency_ms":  17914
+    },
+    {
+        "case_id":  "V03",
+        "question":  "Compare the CBOW and Skip-gram architectures in Word2Vec.",
+        "answer":  "The available sources do not provide enough information to answer this question.",
+        "selected_path":  "normal",
+        "executed_path":  "normal",
+        "trust_state":  "insufficient_evidence",
+        "degraded":  false,
+        "degradation_reason":  null,
+        "requires_review":  false,
+        "citations":  [
+
+                      ],
+        "citation_count":  0,
+        "routing_api_calls":  1,
+        "verification_api_calls":  0,
+        "verification_confidence":  null,
+        "verification_latency_ms":  0.06420002318918705,
+        "correction_attempts":  0,
+        "correction_recovered":  false,
+        "correction_reason":  "structural_citation_failure",
+        "total_latency_ms":  8175
+    },
+    {
+        "case_id":  "V04",
+        "question":  "What is the employee reimbursement limit for international business travel?",
+        "answer":  "The available sources do not provide enough information to answer this question.",
+        "selected_path":  "normal",
+        "executed_path":  "normal",
+        "trust_state":  "insufficient_evidence",
+        "degraded":  false,
+        "degradation_reason":  null,
+        "requires_review":  false,
+        "citations":  [
+
+                      ],
+        "citation_count":  0,
+        "routing_api_calls":  1,
+        "verification_api_calls":  0,
+        "verification_confidence":  null,
+        "verification_latency_ms":  0.11450005695223808,
+        "correction_attempts":  1,
+        "correction_recovered":  false,
+        "correction_reason":  "correction_exhausted",
+        "total_latency_ms":  11503
+    },
+    {
+        "case_id":  "V05",
+        "question":  "What was the company security policy in 2024 compared with 2026?",
+        "answer":  "The available sources do not provide enough information to answer this question.",
+        "selected_path":  "deep",
+        "executed_path":  null,
+        "trust_state":  "insufficient_evidence",
+        "degraded":  true,
+        "degradation_reason":  "Requested retrieval capability is not available.",
+        "requires_review":  false,
+        "citations":  [
+
+                      ],
+        "citation_count":  0,
+        "routing_api_calls":  1,
+        "verification_api_calls":  0,
+        "verification_confidence":  null,
+        "verification_latency_ms":  0.0,
+        "correction_attempts":  0,
+        "correction_recovered":  false,
+        "correction_reason":  null,
+        "total_latency_ms":  3285
+    },
+    {
+        "case_id":  "V06",
+        "question":  "Analyze the limitations of recurrent neural networks and explain how attention mechanisms address them.",
+        "answer":  "The available sources do not provide enough information to answer this question.",
+        "selected_path":  "normal",
+        "executed_path":  "normal",
+        "trust_state":  "insufficient_evidence",
+        "degraded":  false,
+        "degradation_reason":  null,
+        "requires_review":  false,
+        "citations":  [
+
+                      ],
+        "citation_count":  0,
+        "routing_api_calls":  1,
+        "verification_api_calls":  1,
+        "verification_confidence":  0.33,
+        "verification_latency_ms":  1060.8355000149459,
+        "correction_attempts":  0,
+        "correction_recovered":  false,
+        "correction_reason":  "verification_unreliable",
+        "total_latency_ms":  10784
+    }
+]

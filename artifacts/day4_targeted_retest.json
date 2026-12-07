@@ -1,0 +1,38 @@
+﻿[
+    {
+        "case_id":  "V03",
+        "question":  "Compare the CBOW and Skip-gram architectures in Word2Vec.",
+        "answer":  "The available sources do not provide enough information to answer this question.",
+        "selected_path":  "normal",
+        "trust_state":  "insufficient_evidence",
+        "verification_reason":  null,
+        "verification_confidence":  null,
+        "verification_api_calls":  0,
+        "correction_attempts":  0,
+        "correction_recovered":  false,
+        "correction_reason":  "structural_citation_failure",
+        "citations":  [
+
+                      ],
+        "citation_count":  0,
+        "total_latency_ms":  13514
+    },
+    {
+        "case_id":  "V06",
+        "question":  "Analyze the limitations of recurrent neural networks and explain how attention mechanisms address them.",
+        "answer":  "The available sources do not provide enough information to answer this question.",
+        "selected_path":  "normal",
+        "trust_state":  "insufficient_evidence",
+        "verification_reason":  null,
+        "verification_confidence":  0.41,
+        "verification_api_calls":  1,
+        "correction_attempts":  0,
+        "correction_recovered":  false,
+        "correction_reason":  "verification_unreliable",
+        "citations":  [
+
+                      ],
+        "citation_count":  0,
+        "total_latency_ms":  10707
+    }
+]

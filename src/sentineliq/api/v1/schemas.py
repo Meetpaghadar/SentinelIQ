@@ -62,6 +62,7 @@ class QueryResponse(BaseModel):
 
     requires_review: bool = False
 
+    verification_reason: str | None = None
     verification_confidence: float | None = None
 
     verification_api_calls: int = 0

@@ -203,19 +203,17 @@ def test_empty_corrective_retrieval():
         corrected_state=TrustState.NO_EVIDENCE,
     )
 
+    assert result.attempted is True
     assert result.attempts == 1
     assert result.recovered is False
     assert result.answer == ABSTENTION_ANSWER
+    assert result.reason == "no_new_evidence"
+    assert result.evidence == ()
+    assert result.final_verification is result.initial_verification
 
     retrieve.assert_called_once()
     generate.assert_not_called()
-
-    verifier.verify.assert_called_once_with(
-        tenant_id=TENANT_ID,
-        question=QUESTION,
-        answer=ABSTENTION_ANSWER,
-        evidence=(),
-    )
+    verifier.verify.assert_not_called()
 
 
 def test_cross_tenant_evidence_rejected():

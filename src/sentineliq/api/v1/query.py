@@ -126,6 +126,7 @@ def query_knowledge(
         # Evidence verification and trust.
         trust_state=result.trust_state,
         requires_review=result.requires_review,
+        verification_reason=(result.verification_reason),
         verification_confidence=(result.verification_confidence),
         verification_api_calls=(result.verification_api_calls),
         verification_latency_ms=(result.verification_latency_ms),

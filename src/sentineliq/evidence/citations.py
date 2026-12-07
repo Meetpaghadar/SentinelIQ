@@ -1,9 +1,14 @@
 import re
 from dataclasses import dataclass
 
+from sentineliq.contracts.evidence import Claim
+
+
 CITATION_PATTERN = re.compile(r"\[(\d+)\]")
 
 BRACKET_PATTERN = re.compile(r"\[([^\[\]\n]*)\]")
+
+CITATION_GROUP_PATTERN = re.compile(r"(?:\[\d+\][ \t]*)+")
 
 ABSTENTION_ANSWER = (
     "The available sources do not provide enough information to answer this question."
@@ -41,9 +46,7 @@ class CitationValidator:
             sorted(number for number in numbers if not 1 <= number <= evidence_count)
         )
 
-        malformed = self._malformed_references(
-            answer,
-        )
+        malformed = self._malformed_references(answer)
 
         is_abstention = " ".join(answer.split()).casefold() == ABSTENTION_ANSWER.casefold()
 
@@ -92,10 +95,88 @@ class CitationValidator:
                 malformed.append(match.group(0))
                 continue
 
-            if re.fullmatch(r"\d+", match.group(1)):
+            if re.fullmatch(
+                r"\d+",
+                match.group(1),
+            ):
                 continue
 
-            if re.match(r"^[+\-]?\d", value):
+            if re.match(
+                r"^[+\-]?\d",
+                value,
+            ):
                 malformed.append(match.group(0))
 
         return tuple(dict.fromkeys(malformed))
+
+
+class ClaimExtractor:
+    """
+    Deterministically extracts citation-bearing
+    statements from generated answers.
+
+    This is not a complete linguistic or semantic
+    atomic-claim extraction system.
+    """
+
+    def extract(
+        self,
+        answer: str,
+    ) -> tuple[Claim, ...]:
+        normalized = " ".join(answer.split())
+
+        if not normalized:
+            return ()
+
+        if normalized.casefold() == ABSTENTION_ANSWER.casefold():
+            return ()
+
+        claims: list[Claim] = []
+
+        cursor = 0
+
+        for match in CITATION_GROUP_PATTERN.finditer(normalized):
+            statement = normalized[cursor : match.start()].strip()
+
+            numbers = tuple(
+                dict.fromkeys(int(value) for value in CITATION_PATTERN.findall(match.group(0)))
+            )
+
+            cursor = match.end()
+
+            statement = self._clean(statement)
+
+            if not statement:
+                continue
+
+            if any(number < 1 for number in numbers):
+                raise ValueError("Invalid claim citation number")
+
+            claims.append(
+                Claim(
+                    claim_id=len(claims) + 1,
+                    text=statement,
+                    citation_numbers=numbers,
+                )
+            )
+
+        # Preserve trailing uncited content instead
+        # of silently discarding it.
+        trailing = self._clean(normalized[cursor:])
+
+        if trailing:
+            claims.append(
+                Claim(
+                    claim_id=len(claims) + 1,
+                    text=trailing,
+                    citation_numbers=(),
+                )
+            )
+
+        return tuple(claims)
+
+    @staticmethod
+    def _clean(
+        statement: str,
+    ) -> str:
+        return statement.strip(" \t\r\n.,;:!?-*#")

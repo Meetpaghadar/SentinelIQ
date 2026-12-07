@@ -97,10 +97,10 @@
       "expected_recovery": false,
       "attempts": 1,
       "retrieval_calls": 1,
-      "generation_calls": 1,
+      "generation_calls": 0,
       "final_trust_state": "insufficient_evidence",
       "expected_trust_state": "insufficient_evidence",
-      "simulated_verification_calls": 2,
+      "simulated_verification_calls": 1,
       "permission_rejected": false
     },
     {
