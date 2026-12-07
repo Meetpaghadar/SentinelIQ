@@ -45,6 +45,7 @@ class GraphRetriever:
         access_scope: RetrievalAccessScope,
         max_depth: int = 2,
         limit: int = 20,
+        match_query: bool = False,
     ) -> list[GraphFact]:
 
         if access_scope.tenant_id != tenant_id:
@@ -115,10 +116,39 @@ class GraphRetriever:
             if depth == 1:
                 normalized = entity.strip().lower()
 
-                predicate = or_(
-                    func.lower(source.name) == normalized,
-                    func.lower(target.name) == normalized,
-                )
+                if match_query:
+
+                    def normalize_text(value):
+                        return func.concat(
+                            " ",
+                            func.trim(
+                                func.regexp_replace(
+                                    func.lower(value),
+                                    "[^a-z0-9]+",
+                                    " ",
+                                    "g",
+                                )
+                            ),
+                            " ",
+                        )
+
+                    predicate = or_(
+                        func.strpos(
+                            normalize_text(entity),
+                            normalize_text(source.name),
+                        )
+                        > 0,
+                        func.strpos(
+                            normalize_text(entity),
+                            normalize_text(target.name),
+                        )
+                        > 0,
+                    )
+                else:
+                    predicate = or_(
+                        func.lower(source.name) == normalized,
+                        func.lower(target.name) == normalized,
+                    )
 
             else:
                 if not frontier:

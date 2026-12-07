@@ -40,6 +40,7 @@ from sentineliq.querying import (
     RetrievalBackend,
 )
 from sentineliq.querying.executor import PlannedRetrievalExecution
+from sentineliq.querying.graph_executor import GraphRetrievalExecutor
 from sentineliq.querying.temporal_executor import (
     TemporalExecutionUnavailable,
     TemporalRetrievalExecutor,
@@ -182,6 +183,7 @@ class RAGService:
         self._query_executor = QueryPlanExecutor(retrieval_service)
 
         self._temporal_executor = TemporalRetrievalExecutor(self._query_executor)
+        self._graph_executor = GraphRetrievalExecutor()
 
         self._evidence_verifier = evidence_verifier
 
@@ -246,29 +248,25 @@ class RAGService:
             ),
         )
 
-        # Graph and SQL remain unavailable until implemented.
-        unavailable_strategies = {
-            RetrievalStrategy.GRAPH,
-            RetrievalStrategy.SQL,
-        }
-
-        unavailable_intents = {
-            QueryIntent.RELATIONSHIP,
-            QueryIntent.STRUCTURED,
-        }
-
         temporal_requested = (
             analysis.intent is QueryIntent.TEMPORAL
             or analysis.temporal_intent
             or RetrievalStrategy.TEMPORAL in plan.strategies
         )
 
-        if (
-            unavailable_strategies.intersection(plan.strategies)
-            or analysis.intent in unavailable_intents
+        graph_requested = (
+            analysis.intent is QueryIntent.RELATIONSHIP
             or analysis.relationship_intent
+            or RetrievalStrategy.GRAPH in plan.strategies
+        )
+
+        sql_requested = (
+            analysis.intent is QueryIntent.STRUCTURED
             or analysis.structured_data_intent
-        ):
+            or RetrievalStrategy.SQL in plan.strategies
+        )
+
+        if sql_requested or (temporal_requested and graph_requested):
             return self._blocked_runtime_answer(
                 question=question,
                 plan=plan,
@@ -277,8 +275,6 @@ class RAGService:
                 degraded=True,
             )
 
-        # Deterministic temporal requirements cannot be
-        # downgraded to current-only retrieval by the planner.
         if temporal_requested:
             plan = replace(
                 plan,
@@ -293,6 +289,20 @@ class RAGService:
                 rag_fusion=False,
                 rerank=True,
                 parent_expansion=True,
+                corrective_retrieval=False,
+            )
+
+        elif graph_requested:
+            plan = replace(
+                plan,
+                path=QueryPath.DEEP,
+                strategies=(RetrievalStrategy.GRAPH,),
+                rewrite=False,
+                multi_query=False,
+                hyde=False,
+                rag_fusion=False,
+                rerank=False,
+                parent_expansion=False,
                 corrective_retrieval=False,
             )
 
@@ -417,7 +427,20 @@ class RAGService:
             techniques.append("parent_expansion")
 
         # Initial authorized retrieval.
-        if temporal_requested:
+        if graph_requested:
+            techniques.append("graph")
+
+            execution = self._graph_executor.execute(
+                session=session,
+                tenant_id=tenant_id,
+                query=question,
+                plan=plan,
+                access_scope=access_scope,
+            )
+
+            retrieval_metrics = None
+
+        elif temporal_requested:
             techniques.append("temporal")
 
             try:
@@ -511,6 +534,15 @@ class RAGService:
                             "the version number and its relevant requirements. "
                             "End that statement with its numbered evidence citation. "
                             if temporal_requested
+                            else ""
+                        )
+                        + (
+                            "Graph evidence may contain multiple connected facts. "
+                            "For multi-hop answers, cite every relationship "
+                            "needed to establish the conclusion. "
+                            "Do not invent missing relationships or reverse "
+                            "the direction of ownership and dependency. "
+                            if graph_requested
                             else ""
                         )
                         + "Do not use outside knowledge. "

@@ -1,0 +1,219 @@
+﻿[
+    {
+        "id":  "G01",
+        "passed":  true,
+        "question":  "Who owns Payment Gateway?",
+        "latency_ms":  7612,
+        "response":  {
+                         "answer":  "The Payment Gateway is owned by the Payments Team. [1]",
+                         "citations":  [
+                                           {
+                                               "number":  1,
+                                               "document_id":  "e8ef9888-e404-4b08-b90e-e4003749ed6d",
+                                               "document_title":  "Apex Financial Compliance Register",
+                                               "document_version_id":  "2638514e-f9e3-4fc0-8167-eb19f9441237",
+                                               "version_number":  1,
+                                               "page_number":  null,
+                                               "chunk_id":  "a5f14680-0f69-41e3-9b82-0f0e7a6d7d95",
+                                               "excerpt":  "The Payment Gateway system is owned by the Payments Team."
+                                           }
+                                       ],
+                         "degraded":  false,
+                         "degradation_reason":  null,
+                         "selected_path":  "deep",
+                         "executed_path":  "deep",
+                         "routing_source":  "jev",
+                         "routing_choice":  "graph",
+                         "routing_confidence":  0.81,
+                         "routing_fallback_reason":  null,
+                         "routing_model":  "jev-1.14.0",
+                         "routing_input_tokens":  569,
+                         "routing_output_tokens":  60,
+                         "routing_latency_ms":  964.1501999867614,
+                         "routing_api_calls":  1,
+                         "trust_state":  "supported",
+                         "requires_review":  false,
+                         "verification_reason":  "semantic_verification",
+                         "verification_confidence":  0.96,
+                         "verification_api_calls":  1,
+                         "verification_latency_ms":  1506.6923999984283,
+                         "correction_attempts":  0,
+                         "correction_recovered":  false,
+                         "correction_reason":  "correction_disabled"
+                     }
+    },
+    {
+        "id":  "G02",
+        "passed":  true,
+        "question":  "Which systems are related to AUD-2026-014?",
+        "latency_ms":  8489,
+        "response":  {
+                         "answer":  "AUD-2026-014 is related to the following systems:\n\n- Payment Gateway system [1]  \n- MFA Control (supported by the Access Policy) [2] [4]",
+                         "citations":  [
+                                           {
+                                               "number":  1,
+                                               "document_id":  "e8ef9888-e404-4b08-b90e-e4003749ed6d",
+                                               "document_title":  "Apex Financial Compliance Register",
+                                               "document_version_id":  "2638514e-f9e3-4fc0-8167-eb19f9441237",
+                                               "version_number":  1,
+                                               "page_number":  null,
+                                               "chunk_id":  "bb677ce1-c44c-4be9-bdd4-50f143dc64cb",
+                                               "excerpt":  "Audit AUD-2026-014 audits the Payment Gateway system."
+                                           },
+                                           {
+                                               "number":  2,
+                                               "document_id":  "e8ef9888-e404-4b08-b90e-e4003749ed6d",
+                                               "document_title":  "Apex Financial Compliance Register",
+                                               "document_version_id":  "2638514e-f9e3-4fc0-8167-eb19f9441237",
+                                               "version_number":  1,
+                                               "page_number":  null,
+                                               "chunk_id":  "be1c5711-0ada-41c4-a0a3-7fd0095b2ade",
+                                               "excerpt":  "Audit AUD-2026-014 assesses the MFA Control."
+                                           },
+                                           {
+                                               "number":  4,
+                                               "document_id":  "e8ef9888-e404-4b08-b90e-e4003749ed6d",
+                                               "document_title":  "Apex Financial Compliance Register",
+                                               "document_version_id":  "2638514e-f9e3-4fc0-8167-eb19f9441237",
+                                               "version_number":  1,
+                                               "page_number":  null,
+                                               "chunk_id":  "20d76758-2e52-48df-9acc-76af6c18ecf6",
+                                               "excerpt":  "The MFA Control is supported by the Access Policy."
+                                           }
+                                       ],
+                         "degraded":  false,
+                         "degradation_reason":  null,
+                         "selected_path":  "deep",
+                         "executed_path":  "deep",
+                         "routing_source":  "jev",
+                         "routing_choice":  "graph",
+                         "routing_confidence":  0.83,
+                         "routing_fallback_reason":  null,
+                         "routing_model":  "jev-1.14.0",
+                         "routing_input_tokens":  580,
+                         "routing_output_tokens":  60,
+                         "routing_latency_ms":  1576.8284999940079,
+                         "routing_api_calls":  1,
+                         "trust_state":  "supported",
+                         "requires_review":  false,
+                         "verification_reason":  "semantic_verification",
+                         "verification_confidence":  0.88,
+                         "verification_api_calls":  1,
+                         "verification_latency_ms":  1501.724900008412,
+                         "correction_attempts":  0,
+                         "correction_recovered":  false,
+                         "correction_reason":  "correction_disabled"
+                     }
+    },
+    {
+        "id":  "G03",
+        "passed":  true,
+        "question":  "Which control is related to AUD-2026-014?",
+        "latency_ms":  7652,
+        "response":  {
+                         "answer":  "AUD-2026-014 is related to the **MFA Control**. [2]",
+                         "citations":  [
+                                           {
+                                               "number":  2,
+                                               "document_id":  "e8ef9888-e404-4b08-b90e-e4003749ed6d",
+                                               "document_title":  "Apex Financial Compliance Register",
+                                               "document_version_id":  "2638514e-f9e3-4fc0-8167-eb19f9441237",
+                                               "version_number":  1,
+                                               "page_number":  null,
+                                               "chunk_id":  "be1c5711-0ada-41c4-a0a3-7fd0095b2ade",
+                                               "excerpt":  "Audit AUD-2026-014 assesses the MFA Control."
+                                           }
+                                       ],
+                         "degraded":  false,
+                         "degradation_reason":  null,
+                         "selected_path":  "deep",
+                         "executed_path":  "deep",
+                         "routing_source":  "jev",
+                         "routing_choice":  "graph",
+                         "routing_confidence":  0.69,
+                         "routing_fallback_reason":  null,
+                         "routing_model":  "jev-1.14.0",
+                         "routing_input_tokens":  580,
+                         "routing_output_tokens":  60,
+                         "routing_latency_ms":  1813.0253999843262,
+                         "routing_api_calls":  1,
+                         "trust_state":  "supported",
+                         "requires_review":  false,
+                         "verification_reason":  "semantic_verification",
+                         "verification_confidence":  0.92,
+                         "verification_api_calls":  1,
+                         "verification_latency_ms":  1604.6147999877576,
+                         "correction_attempts":  0,
+                         "correction_recovered":  false,
+                         "correction_reason":  "correction_disabled"
+                     }
+    },
+    {
+        "id":  "G04",
+        "passed":  false,
+        "question":  "Which team owns the system audited by AUD-2026-014?",
+        "latency_ms":  9611,
+        "response":  {
+                         "answer":  "The available sources do not provide enough information to answer this question.",
+                         "citations":  [
+
+                                       ],
+                         "degraded":  false,
+                         "degradation_reason":  null,
+                         "selected_path":  "deep",
+                         "executed_path":  "deep",
+                         "routing_source":  "jev",
+                         "routing_choice":  "graph",
+                         "routing_confidence":  0.65,
+                         "routing_fallback_reason":  null,
+                         "routing_model":  "jev-1.14.0",
+                         "routing_input_tokens":  583,
+                         "routing_output_tokens":  60,
+                         "routing_latency_ms":  2154.1167999967,
+                         "routing_api_calls":  1,
+                         "trust_state":  "insufficient_evidence",
+                         "requires_review":  false,
+                         "verification_reason":  "low_verification_confidence",
+                         "verification_confidence":  0.43,
+                         "verification_api_calls":  1,
+                         "verification_latency_ms":  1673.8269999914337,
+                         "correction_attempts":  0,
+                         "correction_recovered":  false,
+                         "correction_reason":  "correction_disabled"
+                     }
+    },
+    {
+        "id":  "G05",
+        "passed":  true,
+        "question":  "Who owns Unknown Billing Engine?",
+        "latency_ms":  4100,
+        "response":  {
+                         "answer":  "The available sources do not provide enough information to answer this question.",
+                         "citations":  [
+
+                                       ],
+                         "degraded":  false,
+                         "degradation_reason":  null,
+                         "selected_path":  "deep",
+                         "executed_path":  "deep",
+                         "routing_source":  "jev",
+                         "routing_choice":  "graph",
+                         "routing_confidence":  0.82,
+                         "routing_fallback_reason":  null,
+                         "routing_model":  "jev-1.14.0",
+                         "routing_input_tokens":  570,
+                         "routing_output_tokens":  60,
+                         "routing_latency_ms":  992.4992000160273,
+                         "routing_api_calls":  1,
+                         "trust_state":  "no_evidence",
+                         "requires_review":  false,
+                         "verification_reason":  "candidate_abstention",
+                         "verification_confidence":  null,
+                         "verification_api_calls":  0,
+                         "verification_latency_ms":  0.03200001083314419,
+                         "correction_attempts":  0,
+                         "correction_recovered":  false,
+                         "correction_reason":  "correction_disabled"
+                     }
+    }
+]

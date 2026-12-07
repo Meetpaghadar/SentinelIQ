@@ -9,6 +9,10 @@ from sentineliq.decision import DecisionProvider
 from sentineliq.querying.temporal import VERSION_PATTERN
 
 YEAR_PATTERN = re.compile(r"\b(?:19|20)\d{2}\b")
+AUDIT_ID_PATTERN = re.compile(
+    r"\baud-\d{4}-\d+\b",
+    re.IGNORECASE,
+)
 
 
 class QueryAnalyzer:
@@ -219,7 +223,7 @@ class QueryAnalyzer:
 
         return (
             any(term in lowered for term in terms)
-            or YEAR_PATTERN.search(lowered) is not None
+            or YEAR_PATTERN.search(AUDIT_ID_PATTERN.sub("", lowered)) is not None
             or VERSION_PATTERN.search(lowered) is not None
         )
 
@@ -241,6 +245,15 @@ class QueryAnalyzer:
             "connected to",
             "linked to",
             "which systems",
+            "who owns",
+            "owned by",
+            "which team owns",
+            "which team is responsible",
+            "which control",
+            "which policy supports",
+            "audits which",
+            "which system does",
+            "relationship path",
         )
 
         return any(term in lowered for term in terms)
