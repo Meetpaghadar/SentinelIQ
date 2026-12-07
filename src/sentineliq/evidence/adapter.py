@@ -90,10 +90,14 @@ class EvidenceAdapter:
     ) -> RetrievalStrategy:
         method = retrieval_method.casefold()
 
+        if "temporal" in method:
+            return RetrievalStrategy.TEMPORAL
+
         if "hybrid" in method:
             return RetrievalStrategy.HYBRID
 
         has_dense = "dense" in method
+
         has_sparse = "bm25" in method or "sparse" in method
 
         if has_dense and has_sparse:
@@ -142,8 +146,6 @@ class EvidenceAdapter:
 
         rerank_score = self._valid_score(result.rerank_score)
 
-        # A child score is not an independent assessment
-        # of the entire expanded parent passage.
         relevance = None if expanded else rerank_score
 
         evidence_id = (
@@ -169,6 +171,16 @@ class EvidenceAdapter:
                 "document_title": result.document_title,
                 "version_number": result.version_number,
                 "retrieval_method": result.retrieval_method,
+                "effective_from": (
+                    result.effective_from.isoformat() if result.effective_from is not None else None
+                ),
+                "effective_until": (
+                    result.effective_until.isoformat()
+                    if result.effective_until is not None
+                    else None
+                ),
+                "version_status": result.version_status,
+                "temporal_targets": result.temporal_targets,
                 "similarity": result.similarity,
                 "dense_score": result.dense_score,
                 "sparse_score": result.sparse_score,

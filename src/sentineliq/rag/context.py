@@ -128,17 +128,25 @@ class ContextAssembler:
                 item.retrieval_method.value,
             )
 
-            rendered = "\n".join(
-                [
-                    f"[{number}]",
-                    f"Document: {title}",
-                    f"Version: {version}",
-                    f"Page: {item.page_number}",
-                    f"Retrieval: {retrieval_method}",
-                    "Evidence:",
-                    item.excerpt,
-                ]
-            )
+            metadata = [
+                f"[{number}]",
+                f"Document: {title}",
+                f"Version: {version}",
+                f"Page: {item.page_number}",
+                f"Retrieval: {retrieval_method}",
+            ]
+            if item.provenance.get("temporal_targets"):
+                metadata.extend(
+                    [
+                        f"Document ID: {item.document_id}",
+                        f"Version ID: {item.version_id}",
+                        f"Effective from: {item.provenance.get('effective_from')}",
+                        f"Effective until (exclusive): {item.provenance.get('effective_until')}",
+                        f"Version status: {item.provenance.get('version_status')}",
+                        f"Temporal targets: {item.provenance.get('temporal_targets')}",
+                    ]
+                )
+            rendered = "\n".join([*metadata, "Evidence:", item.excerpt])
 
             items.append(
                 CanonicalContextItem(

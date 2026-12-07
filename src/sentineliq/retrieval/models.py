@@ -1,4 +1,5 @@
 from dataclasses import dataclass, replace
+from datetime import datetime
 from uuid import UUID
 
 
@@ -24,6 +25,13 @@ class RetrievalResult:
     child_chunk_id: UUID | None = None
 
     rerank_score: float | None = None
+
+    effective_from: datetime | None = None
+    effective_until: datetime | None = None
+
+    version_status: str | None = None
+
+    temporal_targets: tuple[str, ...] = ()
 
     def with_updates(
         self,

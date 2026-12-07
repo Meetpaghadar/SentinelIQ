@@ -21,6 +21,7 @@ from sentineliq.ingestion.structure import (
 from sentineliq.models import (
     Chunk,
     DocumentVersion,
+    KnowledgeStatus,
     ParentChunk,
     Section,
 )
@@ -100,6 +101,9 @@ def reprocess_document_version(
 
     if version is None:
         raise ValueError(f"Document version not found: {document_version_id}")
+
+    if version.status == KnowledgeStatus.REVOKED.value:
+        raise PermissionError("Revoked document versions cannot be reprocessed")
 
     document = version.document
 

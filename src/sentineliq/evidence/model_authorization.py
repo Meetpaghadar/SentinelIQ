@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from dataclasses import replace
 from uuid import UUID
 
 from sqlalchemy import select
@@ -40,6 +41,7 @@ class ModelExecutionAuthorizer:
     ) -> None:
         try:
             data_classification = DataClassification(classification)
+
         except ValueError as exc:
             raise ModelAuthorizationError("Unknown data classification") from exc
 
@@ -82,11 +84,10 @@ class ModelExecutionAuthorizer:
             allowed_classifications = allowed_classifications & access_scope.allowed_classifications
 
         if not allowed_classifications or not access_scope.allowed_document_ids:
-            return RetrievalAccessScope(
-                tenant_id=tenant_id,
+            return replace(
+                access_scope,
                 allowed_classifications=allowed_classifications,
                 allowed_document_ids=frozenset(),
-                policies_resolved=True,
             )
 
         statement = select(Document.id).where(
@@ -100,11 +101,12 @@ class ModelExecutionAuthorizer:
         # Never expand the original user authorization.
         document_ids = document_ids & access_scope.allowed_document_ids
 
-        return RetrievalAccessScope(
-            tenant_id=tenant_id,
+        # Preserve the original knowledge snapshot and
+        # any future retrieval scope attributes.
+        return replace(
+            access_scope,
             allowed_classifications=allowed_classifications,
             allowed_document_ids=document_ids,
-            policies_resolved=True,
         )
 
 

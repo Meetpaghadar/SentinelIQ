@@ -3,7 +3,6 @@ from dataclasses import dataclass
 
 from sentineliq.contracts.evidence import Claim
 
-
 CITATION_PATTERN = re.compile(r"\[(\d+)\]")
 
 BRACKET_PATTERN = re.compile(r"\[([^\[\]\n]*)\]")

@@ -4,18 +4,18 @@ from collections import Counter
 from dataclasses import dataclass
 from uuid import UUID
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from sentineliq.models import (
     Chunk,
     Document,
     DocumentVersion,
-    KnowledgeStatus,
 )
 from sentineliq.retrieval.access import (
     RetrievalAccessScope,
     build_access_predicates,
+    build_version_predicates,
 )
 from sentineliq.retrieval.models import (
     RetrievalResult,
@@ -127,6 +127,9 @@ class BM25Retriever:
                 Document.title,
                 DocumentVersion.id.label("document_version_id"),
                 DocumentVersion.version_number,
+                DocumentVersion.effective_from,
+                DocumentVersion.effective_until,
+                DocumentVersion.status.label("version_status"),
                 Chunk.page_number,
                 Chunk.content,
                 Chunk.contextual_summary,
@@ -141,15 +144,7 @@ class BM25Retriever:
             )
             .where(
                 *build_access_predicates(scope),
-                DocumentVersion.status == KnowledgeStatus.ACTIVE.value,
-                or_(
-                    DocumentVersion.effective_from.is_(None),
-                    DocumentVersion.effective_from <= func.now(),
-                ),
-                or_(
-                    DocumentVersion.effective_until.is_(None),
-                    DocumentVersion.effective_until > func.now(),
-                ),
+                *build_version_predicates(scope),
             )
         )
 
@@ -168,6 +163,9 @@ class BM25Retriever:
                 document_title=(row.title),
                 document_version_id=(row.document_version_id),
                 version_number=(row.version_number),
+                effective_from=row.effective_from,
+                effective_until=row.effective_until,
+                version_status=row.version_status,
                 page_number=(row.page_number),
                 content=(row.content),
                 similarity=0.0,

@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from datetime import datetime, timezone
 from typing import cast
 from unittest.mock import MagicMock
 from uuid import uuid4
@@ -109,7 +110,7 @@ def test_reranker_preserves_original_metadata() -> None:
     assert result.rerank_score == 0.91
     assert result.chunk_id == original.chunk_id
     assert result.document_id == original.document_id
-    assert result.document_version_id == (original.document_version_id)
+    assert result.document_version_id == original.document_version_id
     assert result.content == original.content
     assert result.similarity == original.similarity
     assert result.dense_score == original.dense_score
@@ -166,8 +167,26 @@ def test_parent_expansion_preserves_rerank_score() -> None:
     tenant_id = uuid4()
     parent_id = uuid4()
 
+    effective_from = datetime(
+        2024,
+        1,
+        1,
+        tzinfo=timezone.utc,
+    )
+
+    effective_until = datetime(
+        2025,
+        1,
+        1,
+        tzinfo=timezone.utc,
+    )
+
     child = _result().with_updates(
         rerank_score=0.92,
+        effective_from=effective_from,
+        effective_until=effective_until,
+        version_status="superseded",
+        temporal_targets=("2024",),
     )
 
     mock_session = MagicMock()
@@ -180,18 +199,32 @@ def test_parent_expansion_preserves_rerank_score() -> None:
             "parent_page_number": 2,
             "document_id": child.document_id,
             "document_title": child.document_title,
-            "document_version_id": (child.document_version_id),
+            "document_version_id": child.document_version_id,
             "version_number": child.version_number,
+            # Temporal version metadata.
+            "effective_from": effective_from,
+            "effective_until": effective_until,
+            "version_status": "superseded",
         }
     ]
 
     expander = ParentExpander()
+
+    from sentineliq.retrieval.access import historical_snapshot
 
     results = expander.expand(
         session=cast(Session, mock_session),
         children=[child],
         access_scope=RetrievalAccessScope(
             tenant_id=tenant_id,
+            snapshot=historical_snapshot(
+                datetime(
+                    2024,
+                    6,
+                    1,
+                    tzinfo=timezone.utc,
+                )
+            ),
         ),
     )
 
@@ -199,11 +232,18 @@ def test_parent_expansion_preserves_rerank_score() -> None:
 
     parent = results[0]
 
+    # Original retrieval metadata.
     assert parent.chunk_id == parent_id
     assert parent.child_chunk_id == child.chunk_id
     assert parent.rerank_score == 0.92
     assert parent.dense_score == child.dense_score
     assert parent.sparse_score == child.sparse_score
     assert parent.fusion_score == child.fusion_score
-    assert parent.document_version_id == (child.document_version_id)
+    assert parent.document_version_id == child.document_version_id
     assert parent.retrieval_method.endswith("+parent")
+
+    # Temporal metadata must survive parent expansion.
+    assert parent.effective_from == effective_from
+    assert parent.effective_until == effective_until
+    assert parent.version_status == "superseded"
+    assert parent.temporal_targets == ("2024",)

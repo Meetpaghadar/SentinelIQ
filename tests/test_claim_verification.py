@@ -14,7 +14,6 @@ from sentineliq.decision.contracts import ChoiceDecision
 from sentineliq.evidence.citations import ABSTENTION_ANSWER
 from sentineliq.evidence.verifier import EvidenceVerifier
 
-
 TENANT_ID = uuid4()
 
 DOCUMENT_ID = uuid4()

@@ -1,19 +1,19 @@
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from sentineliq.models import (
     Chunk,
     Document,
     DocumentVersion,
-    KnowledgeStatus,
     ParentChunk,
 )
 from sentineliq.retrieval.access import (
     RetrievalAccessScope,
     build_access_predicates,
+    build_version_predicates,
 )
 from sentineliq.retrieval.models import RetrievalResult
 
@@ -41,6 +41,9 @@ class ParentExpander:
                 Document.title.label("document_title"),
                 DocumentVersion.id.label("document_version_id"),
                 DocumentVersion.version_number.label("version_number"),
+                DocumentVersion.effective_from.label("effective_from"),
+                DocumentVersion.effective_until.label("effective_until"),
+                DocumentVersion.status.label("version_status"),
             )
             .join(
                 ParentChunk,
@@ -58,15 +61,7 @@ class ParentExpander:
             .where(
                 Chunk.id.in_(child_ids),
                 *build_access_predicates(access_scope),
-                DocumentVersion.status == KnowledgeStatus.ACTIVE.value,
-                or_(
-                    DocumentVersion.effective_from.is_(None),
-                    DocumentVersion.effective_from <= func.now(),
-                ),
-                or_(
-                    DocumentVersion.effective_until.is_(None),
-                    DocumentVersion.effective_until > func.now(),
-                ),
+                *build_version_predicates(access_scope),
             )
         )
 
@@ -117,6 +112,10 @@ class ParentExpander:
                     retrieval_method=(f"{child.retrieval_method}+parent"),
                     child_chunk_id=child.chunk_id,
                     rerank_score=child.rerank_score,
+                    effective_from=row["effective_from"],
+                    effective_until=row["effective_until"],
+                    version_status=row["version_status"],
+                    temporal_targets=child.temporal_targets,
                 )
             )
 
