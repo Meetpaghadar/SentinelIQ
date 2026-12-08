@@ -1,0 +1,331 @@
+﻿[
+    {
+        "id":  "SQL01",
+        "passed":  true,
+        "question":  "How many audit findings are open?",
+        "latency_ms":  7985,
+        "response":  {
+                         "answer":  "There are **3** audit findings that are **open**. [1] [2] [3]",
+                         "citations":  [
+                                           {
+                                               "number":  1,
+                                               "document_id":  "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+                                               "document_title":  "Apex Financial Audit Findings Register",
+                                               "document_version_id":  "48bc4cac-0175-42db-af33-063bc6f126c2",
+                                               "version_number":  1,
+                                               "page_number":  1,
+                                               "chunk_id":  "e5d316a3-dd05-4c0e-be48-27f3565a0d8d",
+                                               "excerpt":  "Finding F001; audit AUD-2026-014; title Missing administrator MFA; severity critical; status open; owner Payments Team; due 2026-11-27.\nAuthorized SQL result metadata: operation=count; status_filter=open; severity_filter=all; overdue_filter=False; complete_matching_count=3."
+                                           },
+                                           {
+                                               "number":  2,
+                                               "document_id":  "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+                                               "document_title":  "Apex Financial Audit Findings Register",
+                                               "document_version_id":  "48bc4cac-0175-42db-af33-063bc6f126c2",
+                                               "version_number":  1,
+                                               "page_number":  1,
+                                               "chunk_id":  "c3ccdccd-0a01-4a0a-b3f5-5018219de675",
+                                               "excerpt":  "Finding F002; audit AUD-2026-014; title Incomplete access reviews; severity high; status open; owner Security Team; due 2026-12-02.\nAuthorized SQL result metadata: operation=count; status_filter=open; severity_filter=all; overdue_filter=False; complete_matching_count=3."
+                                           },
+                                           {
+                                               "number":  3,
+                                               "document_id":  "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+                                               "document_title":  "Apex Financial Audit Findings Register",
+                                               "document_version_id":  "48bc4cac-0175-42db-af33-063bc6f126c2",
+                                               "version_number":  1,
+                                               "page_number":  1,
+                                               "chunk_id":  "bc1220f4-9d0a-40c8-90a4-7bc09e1e9de9",
+                                               "excerpt":  "Finding F003; audit AUD-2026-014; title Incomplete audit logging; severity high; status open; owner Payments Team; due 2026-12-17.\nAuthorized SQL result metadata: operation=count; status_filter=open; severity_filter=all; overdue_filter=False; complete_matching_count=3."
+                                           }
+                                       ],
+                         "degraded":  false,
+                         "degradation_reason":  null,
+                         "selected_path":  "normal",
+                         "executed_path":  "normal",
+                         "routing_source":  "jev",
+                         "routing_choice":  "sql",
+                         "routing_confidence":  0.99,
+                         "routing_fallback_reason":  null,
+                         "routing_model":  "jev-1.14.0",
+                         "routing_input_tokens":  571,
+                         "routing_output_tokens":  60,
+                         "routing_latency_ms":  937.2105000074953,
+                         "routing_api_calls":  1,
+                         "trust_state":  "supported",
+                         "requires_review":  false,
+                         "verification_reason":  "semantic_verification",
+                         "verification_confidence":  0.85,
+                         "verification_api_calls":  1,
+                         "verification_latency_ms":  1113.0227000103332,
+                         "correction_attempts":  0,
+                         "correction_recovered":  false,
+                         "correction_reason":  "correction_disabled"
+                     }
+    },
+    {
+        "id":  "SQL02",
+        "passed":  true,
+        "question":  "How many audit findings are closed?",
+        "latency_ms":  5383,
+        "response":  {
+                         "answer":  "There are **2** audit findings that are closed. [1] [2]",
+                         "citations":  [
+                                           {
+                                               "number":  1,
+                                               "document_id":  "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+                                               "document_title":  "Apex Financial Audit Findings Register",
+                                               "document_version_id":  "48bc4cac-0175-42db-af33-063bc6f126c2",
+                                               "version_number":  1,
+                                               "page_number":  1,
+                                               "chunk_id":  "769f5a0d-e6e6-4a3d-a15c-c553da85fb32",
+                                               "excerpt":  "Finding F005; audit AUD-2026-014; title Missing evidence labels; severity low; status closed; owner Compliance Team; due 2026-12-22.\nAuthorized SQL result metadata: operation=count; status_filter=closed; severity_filter=all; overdue_filter=False; complete_matching_count=2."
+                                           },
+                                           {
+                                               "number":  2,
+                                               "document_id":  "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+                                               "document_title":  "Apex Financial Audit Findings Register",
+                                               "document_version_id":  "48bc4cac-0175-42db-af33-063bc6f126c2",
+                                               "version_number":  1,
+                                               "page_number":  1,
+                                               "chunk_id":  "ef451845-0083-4036-9fa5-12c2f5742430",
+                                               "excerpt":  "Finding F004; audit AUD-2026-014; title Outdated security documentation; severity medium; status closed; owner Compliance Team; due 2026-12-04.\nAuthorized SQL result metadata: operation=count; status_filter=closed; severity_filter=all; overdue_filter=False; complete_matching_count=2."
+                                           }
+                                       ],
+                         "degraded":  false,
+                         "degradation_reason":  null,
+                         "selected_path":  "normal",
+                         "executed_path":  "normal",
+                         "routing_source":  "jev",
+                         "routing_choice":  "sql",
+                         "routing_confidence":  1.0,
+                         "routing_fallback_reason":  null,
+                         "routing_model":  "jev-1.14.0",
+                         "routing_input_tokens":  571,
+                         "routing_output_tokens":  60,
+                         "routing_latency_ms":  980.1165999961086,
+                         "routing_api_calls":  1,
+                         "trust_state":  "supported",
+                         "requires_review":  false,
+                         "verification_reason":  "semantic_verification",
+                         "verification_confidence":  0.87,
+                         "verification_api_calls":  1,
+                         "verification_latency_ms":  916.2530999747105,
+                         "correction_attempts":  0,
+                         "correction_recovered":  false,
+                         "correction_reason":  "correction_disabled"
+                     }
+    },
+    {
+        "id":  "SQL03",
+        "passed":  true,
+        "question":  "How many findings are critical?",
+        "latency_ms":  5478,
+        "response":  {
+                         "answer":  "There is **1** critical finding. [1]",
+                         "citations":  [
+                                           {
+                                               "number":  1,
+                                               "document_id":  "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+                                               "document_title":  "Apex Financial Audit Findings Register",
+                                               "document_version_id":  "48bc4cac-0175-42db-af33-063bc6f126c2",
+                                               "version_number":  1,
+                                               "page_number":  1,
+                                               "chunk_id":  "e5d316a3-dd05-4c0e-be48-27f3565a0d8d",
+                                               "excerpt":  "Finding F001; audit AUD-2026-014; title Missing administrator MFA; severity critical; status open; owner Payments Team; due 2026-11-27.\nAuthorized SQL result metadata: operation=count; status_filter=all; severity_filter=critical; overdue_filter=False; complete_matching_count=1."
+                                           }
+                                       ],
+                         "degraded":  false,
+                         "degradation_reason":  null,
+                         "selected_path":  "normal",
+                         "executed_path":  "normal",
+                         "routing_source":  "jev",
+                         "routing_choice":  "sql",
+                         "routing_confidence":  0.99,
+                         "routing_fallback_reason":  null,
+                         "routing_model":  "jev-1.14.0",
+                         "routing_input_tokens":  570,
+                         "routing_output_tokens":  60,
+                         "routing_latency_ms":  940.4037000203971,
+                         "routing_api_calls":  1,
+                         "trust_state":  "supported",
+                         "requires_review":  false,
+                         "verification_reason":  "semantic_verification",
+                         "verification_confidence":  0.99,
+                         "verification_api_calls":  1,
+                         "verification_latency_ms":  988.8202000001911,
+                         "correction_attempts":  0,
+                         "correction_recovered":  false,
+                         "correction_reason":  "correction_disabled"
+                     }
+    },
+    {
+        "id":  "SQL04",
+        "passed":  true,
+        "question":  "List overdue findings",
+        "latency_ms":  5915,
+        "response":  {
+                         "answer":  "- **Finding F001** (Audit **AUD-2026-014**): *Missing administrator MFA* â Severity: **critical** â Status: **open** â Owner: **Payments Team** â **Due: 2026-11-27** [1]  \n- **Finding F002** (Audit **AUD-2026-014**): *Incomplete access reviews* â Severity: **high** â Status: **open** â Owner: **Security Team** â **Due: 2026-12-02** [2]",
+                         "citations":  [
+                                           {
+                                               "number":  1,
+                                               "document_id":  "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+                                               "document_title":  "Apex Financial Audit Findings Register",
+                                               "document_version_id":  "48bc4cac-0175-42db-af33-063bc6f126c2",
+                                               "version_number":  1,
+                                               "page_number":  1,
+                                               "chunk_id":  "e5d316a3-dd05-4c0e-be48-27f3565a0d8d",
+                                               "excerpt":  "Finding F001; audit AUD-2026-014; title Missing administrator MFA; severity critical; status open; owner Payments Team; due 2026-11-27.\nAuthorized SQL result metadata: operation=list; status_filter=open; severity_filter=all; overdue_filter=True; complete_matching_count=2."
+                                           },
+                                           {
+                                               "number":  2,
+                                               "document_id":  "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+                                               "document_title":  "Apex Financial Audit Findings Register",
+                                               "document_version_id":  "48bc4cac-0175-42db-af33-063bc6f126c2",
+                                               "version_number":  1,
+                                               "page_number":  1,
+                                               "chunk_id":  "c3ccdccd-0a01-4a0a-b3f5-5018219de675",
+                                               "excerpt":  "Finding F002; audit AUD-2026-014; title Incomplete access reviews; severity high; status open; owner Security Team; due 2026-12-02.\nAuthorized SQL result metadata: operation=list; status_filter=open; severity_filter=all; overdue_filter=True; complete_matching_count=2."
+                                           }
+                                       ],
+                         "degraded":  false,
+                         "degradation_reason":  null,
+                         "selected_path":  "normal",
+                         "executed_path":  "normal",
+                         "routing_source":  "jev",
+                         "routing_choice":  "sql",
+                         "routing_confidence":  0.99,
+                         "routing_fallback_reason":  null,
+                         "routing_model":  "jev-1.14.0",
+                         "routing_input_tokens":  567,
+                         "routing_output_tokens":  60,
+                         "routing_latency_ms":  964.5861000171863,
+                         "routing_api_calls":  1,
+                         "trust_state":  "supported",
+                         "requires_review":  false,
+                         "verification_reason":  "semantic_verification",
+                         "verification_confidence":  0.97,
+                         "verification_api_calls":  1,
+                         "verification_latency_ms":  991.5631999901962,
+                         "correction_attempts":  0,
+                         "correction_recovered":  false,
+                         "correction_reason":  "correction_disabled"
+                     }
+    },
+    {
+        "id":  "SQL05",
+        "passed":  true,
+        "question":  "How many audit findings?",
+        "latency_ms":  5757,
+        "response":  {
+                         "answer":  "There are **5** audit findings in the available sources. [1] [2] [3] [4] [5]",
+                         "citations":  [
+                                           {
+                                               "number":  1,
+                                               "document_id":  "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+                                               "document_title":  "Apex Financial Audit Findings Register",
+                                               "document_version_id":  "48bc4cac-0175-42db-af33-063bc6f126c2",
+                                               "version_number":  1,
+                                               "page_number":  1,
+                                               "chunk_id":  "e5d316a3-dd05-4c0e-be48-27f3565a0d8d",
+                                               "excerpt":  "Finding F001; audit AUD-2026-014; title Missing administrator MFA; severity critical; status open; owner Payments Team; due 2026-11-27.\nAuthorized SQL result metadata: operation=count; status_filter=all; severity_filter=all; overdue_filter=False; complete_matching_count=5."
+                                           },
+                                           {
+                                               "number":  2,
+                                               "document_id":  "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+                                               "document_title":  "Apex Financial Audit Findings Register",
+                                               "document_version_id":  "48bc4cac-0175-42db-af33-063bc6f126c2",
+                                               "version_number":  1,
+                                               "page_number":  1,
+                                               "chunk_id":  "c3ccdccd-0a01-4a0a-b3f5-5018219de675",
+                                               "excerpt":  "Finding F002; audit AUD-2026-014; title Incomplete access reviews; severity high; status open; owner Security Team; due 2026-12-02.\nAuthorized SQL result metadata: operation=count; status_filter=all; severity_filter=all; overdue_filter=False; complete_matching_count=5."
+                                           },
+                                           {
+                                               "number":  3,
+                                               "document_id":  "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+                                               "document_title":  "Apex Financial Audit Findings Register",
+                                               "document_version_id":  "48bc4cac-0175-42db-af33-063bc6f126c2",
+                                               "version_number":  1,
+                                               "page_number":  1,
+                                               "chunk_id":  "bc1220f4-9d0a-40c8-90a4-7bc09e1e9de9",
+                                               "excerpt":  "Finding F003; audit AUD-2026-014; title Incomplete audit logging; severity high; status open; owner Payments Team; due 2026-12-17.\nAuthorized SQL result metadata: operation=count; status_filter=all; severity_filter=all; overdue_filter=False; complete_matching_count=5."
+                                           },
+                                           {
+                                               "number":  4,
+                                               "document_id":  "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+                                               "document_title":  "Apex Financial Audit Findings Register",
+                                               "document_version_id":  "48bc4cac-0175-42db-af33-063bc6f126c2",
+                                               "version_number":  1,
+                                               "page_number":  1,
+                                               "chunk_id":  "769f5a0d-e6e6-4a3d-a15c-c553da85fb32",
+                                               "excerpt":  "Finding F005; audit AUD-2026-014; title Missing evidence labels; severity low; status closed; owner Compliance Team; due 2026-12-22.\nAuthorized SQL result metadata: operation=count; status_filter=all; severity_filter=all; overdue_filter=False; complete_matching_count=5."
+                                           },
+                                           {
+                                               "number":  5,
+                                               "document_id":  "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+                                               "document_title":  "Apex Financial Audit Findings Register",
+                                               "document_version_id":  "48bc4cac-0175-42db-af33-063bc6f126c2",
+                                               "version_number":  1,
+                                               "page_number":  1,
+                                               "chunk_id":  "ef451845-0083-4036-9fa5-12c2f5742430",
+                                               "excerpt":  "Finding F004; audit AUD-2026-014; title Outdated security documentation; severity medium; status closed; owner Compliance Team; due 2026-12-04.\nAuthorized SQL result metadata: operation=count; status_filter=all; severity_filter=all; overdue_filter=False; complete_matching_count=5."
+                                           }
+                                       ],
+                         "degraded":  false,
+                         "degradation_reason":  null,
+                         "selected_path":  "normal",
+                         "executed_path":  "normal",
+                         "routing_source":  "jev",
+                         "routing_choice":  "sql",
+                         "routing_confidence":  0.98,
+                         "routing_fallback_reason":  null,
+                         "routing_model":  "jev-1.14.0",
+                         "routing_input_tokens":  569,
+                         "routing_output_tokens":  60,
+                         "routing_latency_ms":  964.1649999830406,
+                         "routing_api_calls":  1,
+                         "trust_state":  "supported",
+                         "requires_review":  false,
+                         "verification_reason":  "semantic_verification",
+                         "verification_confidence":  0.83,
+                         "verification_api_calls":  1,
+                         "verification_latency_ms":  1371.055499999784,
+                         "correction_attempts":  0,
+                         "correction_recovered":  false,
+                         "correction_reason":  "correction_disabled"
+                     }
+    },
+    {
+        "id":  "SQL06",
+        "passed":  true,
+        "question":  "How many users have administrator passwords?",
+        "latency_ms":  4449,
+        "response":  {
+                         "answer":  "The available sources do not provide enough information to answer this question.",
+                         "citations":  [
+
+                                       ],
+                         "degraded":  true,
+                         "degradation_reason":  "Requested structured evidence is unavailable.",
+                         "selected_path":  "normal",
+                         "executed_path":  null,
+                         "routing_source":  "jev",
+                         "routing_choice":  "sql",
+                         "routing_confidence":  0.98,
+                         "routing_fallback_reason":  null,
+                         "routing_model":  "jev-1.14.0",
+                         "routing_input_tokens":  571,
+                         "routing_output_tokens":  60,
+                         "routing_latency_ms":  1171.8304000096396,
+                         "routing_api_calls":  1,
+                         "trust_state":  "insufficient_evidence",
+                         "requires_review":  false,
+                         "verification_reason":  null,
+                         "verification_confidence":  null,
+                         "verification_api_calls":  0,
+                         "verification_latency_ms":  0.0,
+                         "correction_attempts":  0,
+                         "correction_recovered":  false,
+                         "correction_reason":  null
+                     }
+    }
+]

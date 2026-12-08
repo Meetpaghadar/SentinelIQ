@@ -292,16 +292,14 @@ def test_engine_supports_future_evidence_contracts(
 ) -> None:
     tenant_id = uuid4()
 
-    is_graph = strategy is RetrievalStrategy.GRAPH
-
     item = Evidence(
         evidence_id=str(uuid4()),
         tenant_id=tenant_id,
         excerpt="Authorized structured evidence.",
         retrieval_method=strategy,
-        document_id=uuid4() if is_graph else None,
-        version_id=uuid4() if is_graph else None,
-        chunk_id=uuid4() if is_graph else None,
+        document_id=uuid4(),
+        version_id=uuid4(),
+        chunk_id=uuid4(),
         authorization_verified=True,
     )
 
@@ -311,5 +309,5 @@ def test_engine_supports_future_evidence_contracts(
     )
 
     assert result.ready_for_verification is True
-    assert result.document_count == (1 if is_graph else 0)
+    assert result.document_count == 1
     assert result.trust_state is None

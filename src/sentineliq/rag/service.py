@@ -41,6 +41,10 @@ from sentineliq.querying import (
 )
 from sentineliq.querying.executor import PlannedRetrievalExecution
 from sentineliq.querying.graph_executor import GraphRetrievalExecutor
+from sentineliq.querying.sql_executor import (
+    SQLExecutionUnavailable,
+    SQLRetrievalExecutor,
+)
 from sentineliq.querying.temporal_executor import (
     TemporalExecutionUnavailable,
     TemporalRetrievalExecutor,
@@ -184,6 +188,7 @@ class RAGService:
 
         self._temporal_executor = TemporalRetrievalExecutor(self._query_executor)
         self._graph_executor = GraphRetrievalExecutor()
+        self._sql_executor = SQLRetrievalExecutor()
 
         self._evidence_verifier = evidence_verifier
 
@@ -266,7 +271,7 @@ class RAGService:
             or RetrievalStrategy.SQL in plan.strategies
         )
 
-        if sql_requested or (temporal_requested and graph_requested):
+        if sum((sql_requested, temporal_requested, graph_requested)) > 1:
             return self._blocked_runtime_answer(
                 question=question,
                 plan=plan,
@@ -297,6 +302,20 @@ class RAGService:
                 plan,
                 path=QueryPath.DEEP,
                 strategies=(RetrievalStrategy.GRAPH,),
+                rewrite=False,
+                multi_query=False,
+                hyde=False,
+                rag_fusion=False,
+                rerank=False,
+                parent_expansion=False,
+                corrective_retrieval=False,
+            )
+
+        elif sql_requested:
+            plan = replace(
+                plan,
+                path=QueryPath.NORMAL,
+                strategies=(RetrievalStrategy.SQL,),
                 rewrite=False,
                 multi_query=False,
                 hyde=False,
@@ -427,7 +446,30 @@ class RAGService:
             techniques.append("parent_expansion")
 
         # Initial authorized retrieval.
-        if graph_requested:
+        if sql_requested:
+            techniques.append("sql")
+
+            try:
+                execution = self._sql_executor.execute(
+                    session=session,
+                    tenant_id=tenant_id,
+                    query=question,
+                    plan=plan,
+                    access_scope=access_scope,
+                )
+
+            except SQLExecutionUnavailable:
+                return self._blocked_runtime_answer(
+                    question=question,
+                    plan=plan,
+                    reason="Requested structured evidence is unavailable.",
+                    rag_started=rag_started,
+                    degraded=True,
+                )
+
+            retrieval_metrics = None
+
+        elif graph_requested:
             techniques.append("graph")
 
             execution = self._graph_executor.execute(
@@ -543,6 +585,15 @@ class RAGService:
                             "Do not invent missing relationships or reverse "
                             "the direction of ownership and dependency. "
                             if graph_requested
+                            else ""
+                        )
+                        + (
+                            "Use the complete matching count calculated "
+                            "by the authorized SQL query for count questions. "
+                            "Counts refer only to authorized records. "
+                            "Never invent missing rows or extrapolate counts. "
+                            "Cite the evidence records supporting the count. "
+                            if sql_requested
                             else ""
                         )
                         + "Do not use outside knowledge. "

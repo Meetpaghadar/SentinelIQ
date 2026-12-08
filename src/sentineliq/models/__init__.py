@@ -8,6 +8,7 @@ from sentineliq.models.document import (
     ParentChunk,
     Section,
 )
+from sentineliq.models.finding import AuditFinding
 from sentineliq.models.graph import GraphEdge as GraphEdge
 from sentineliq.models.graph import GraphNode as GraphNode
 from sentineliq.models.ingestion import (

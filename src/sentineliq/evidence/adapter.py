@@ -90,6 +90,9 @@ class EvidenceAdapter:
     ) -> RetrievalStrategy:
         method = retrieval_method.casefold()
 
+        if method == "sql":
+            return RetrievalStrategy.SQL
+
         if method == "graph":
             return RetrievalStrategy.GRAPH
 
