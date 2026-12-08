@@ -1,0 +1,93 @@
+﻿{
+    "phase":  "6A",
+    "additional_memory_model_calls":  0,
+    "database_checks":  {
+                            "total":  10,
+                            "passed":  10
+                        },
+    "initial_live_failure":  {
+                                 "confidence":  0.71,
+                                 "reason":  "low_verification_confidence"
+                             },
+    "targeted_retest":  {
+                            "initial_response":  {
+                                                     "answer":  "The current **Payment Gateway Access Control Policy (version 3)** requires **multi-factor authentication (MFA) to be mandatory for all payment gateway users without exception**. [1]",
+                                                     "citations":  [
+                                                                       {
+                                                                           "number":  1,
+                                                                           "document_id":  "1e60dc93-2d2a-4b55-9994-d3ddbb418818",
+                                                                           "document_title":  "Payment Gateway Access Control Policy",
+                                                                           "document_version_id":  "2982dc7f-340c-49e0-9df0-3ad8cbacdb75",
+                                                                           "version_number":  3,
+                                                                           "page_number":  1,
+                                                                           "chunk_id":  "75eaefdc-5c5e-4df3-9b34-7200a8456a69",
+                                                                           "excerpt":  "Apex Financial. Payment Gateway Access Control Policy. Policy version 3. MFA is mandatory for all payment gateway users without exception."
+                                                                       }
+                                                                   ],
+                                                     "conversation_id":  "05ed07f1-74b0-48f0-b68d-0ce480749335",
+                                                     "context_used":  false,
+                                                     "degraded":  false,
+                                                     "degradation_reason":  null,
+                                                     "selected_path":  "normal",
+                                                     "executed_path":  "normal",
+                                                     "routing_source":  "jev",
+                                                     "routing_choice":  "normal",
+                                                     "routing_confidence":  0.86,
+                                                     "routing_fallback_reason":  null,
+                                                     "routing_model":  "jev-1.14.0",
+                                                     "routing_input_tokens":  575,
+                                                     "routing_output_tokens":  60,
+                                                     "routing_latency_ms":  1455.744099977892,
+                                                     "routing_api_calls":  1,
+                                                     "trust_state":  "supported",
+                                                     "requires_review":  false,
+                                                     "verification_reason":  "semantic_verification",
+                                                     "verification_confidence":  0.97,
+                                                     "verification_api_calls":  1,
+                                                     "verification_latency_ms":  1329.5211999793537,
+                                                     "correction_attempts":  0,
+                                                     "correction_recovered":  false,
+                                                     "correction_reason":  "answer_already_supported"
+                                                 },
+                            "deletion_passed":  true,
+                            "followup_response":  {
+                                                      "answer":  "In 2025 (effective **from 2025-01-01**), the **Payment Gateway Access Control Policy (Version 2)** required **MFA for payment gateway administrators and remote users**. [1]",
+                                                      "citations":  [
+                                                                        {
+                                                                            "number":  1,
+                                                                            "document_id":  "1e60dc93-2d2a-4b55-9994-d3ddbb418818",
+                                                                            "document_title":  "Payment Gateway Access Control Policy",
+                                                                            "document_version_id":  "a0a344e5-0dc2-431b-b7c6-078812a95f4e",
+                                                                            "version_number":  2,
+                                                                            "page_number":  1,
+                                                                            "chunk_id":  "2b54b039-168c-4cd3-9448-ee3edf8c9204",
+                                                                            "excerpt":  "Apex Financial. Payment Gateway Access Control Policy. Policy version 2. MFA is required for payment gateway administrators and remote users."
+                                                                        }
+                                                                    ],
+                                                      "conversation_id":  "05ed07f1-74b0-48f0-b68d-0ce480749335",
+                                                      "context_used":  true,
+                                                      "degraded":  false,
+                                                      "degradation_reason":  null,
+                                                      "selected_path":  "deep",
+                                                      "executed_path":  "normal",
+                                                      "routing_source":  "jev",
+                                                      "routing_choice":  "temporal",
+                                                      "routing_confidence":  0.95,
+                                                      "routing_fallback_reason":  null,
+                                                      "routing_model":  "jev-1.14.0",
+                                                      "routing_input_tokens":  580,
+                                                      "routing_output_tokens":  61,
+                                                      "routing_latency_ms":  1423.4795999946073,
+                                                      "routing_api_calls":  1,
+                                                      "trust_state":  "supported",
+                                                      "requires_review":  false,
+                                                      "verification_reason":  "semantic_verification",
+                                                      "verification_confidence":  0.89,
+                                                      "verification_api_calls":  1,
+                                                      "verification_latency_ms":  1576.62419998087,
+                                                      "correction_attempts":  0,
+                                                      "correction_recovered":  false,
+                                                      "correction_reason":  "correction_disabled"
+                                                  }
+                        }
+}

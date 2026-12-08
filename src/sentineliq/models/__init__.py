@@ -1,3 +1,4 @@
+from sentineliq.models.conversation import Conversation
 from sentineliq.models.document import (
     Chunk,
     DataClassification,
@@ -26,6 +27,7 @@ from sentineliq.models.user import User
 
 __all__ = [
     "Chunk",
+    "Conversation",
     "DataClassification",
     "Document",
     "DocumentVersion",

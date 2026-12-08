@@ -1,0 +1,36 @@
+﻿[
+    {
+        "id":  "M11",
+        "passed":  false,
+        "response":  {
+                         "answer":  "The available sources do not provide enough information to answer this question.",
+                         "citations":  [
+
+                                       ],
+                         "conversation_id":  "eec0a6c8-a3a3-4879-82fa-15cce2dc8ea7",
+                         "context_used":  false,
+                         "degraded":  false,
+                         "degradation_reason":  null,
+                         "selected_path":  "normal",
+                         "executed_path":  "normal",
+                         "routing_source":  "jev",
+                         "routing_choice":  "normal",
+                         "routing_confidence":  0.88,
+                         "routing_fallback_reason":  null,
+                         "routing_model":  "jev-1.14.0",
+                         "routing_input_tokens":  574,
+                         "routing_output_tokens":  60,
+                         "routing_latency_ms":  1510.390700015705,
+                         "routing_api_calls":  1,
+                         "trust_state":  "insufficient_evidence",
+                         "requires_review":  false,
+                         "verification_reason":  "low_verification_confidence",
+                         "verification_confidence":  0.71,
+                         "verification_api_calls":  1,
+                         "verification_latency_ms":  1816.0681999870576,
+                         "correction_attempts":  0,
+                         "correction_recovered":  false,
+                         "correction_reason":  "verification_unreliable"
+                     }
+    }
+]

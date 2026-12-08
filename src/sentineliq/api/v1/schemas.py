@@ -15,6 +15,10 @@ class QueryRequest(BaseModel):
         le=20,
     )
 
+    remember: bool = False
+
+    conversation_id: UUID | None = None
+
 
 class CitationResponse(BaseModel):
     number: int
@@ -34,6 +38,10 @@ class CitationResponse(BaseModel):
 class QueryResponse(BaseModel):
     answer: str
     citations: list[CitationResponse]
+
+    conversation_id: UUID | None = None
+
+    context_used: bool = False
 
     # Execution metadata.
     degraded: bool = False

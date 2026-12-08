@@ -1,4 +1,6 @@
-from fastapi import APIRouter, Depends
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy.orm import Session
 
 from sentineliq.api.v1.schemas import (
@@ -14,6 +16,12 @@ from sentineliq.decision import JevDecisionProvider
 from sentineliq.embeddings.service import EmbeddingService
 from sentineliq.evidence.verifier import EvidenceVerifier
 from sentineliq.querying import QueryPlanner
+from sentineliq.querying.memory import (
+    ConversationMemory,
+    FollowupUnresolved,
+    MemoryConflict,
+    MemoryUnavailable,
+)
 from sentineliq.rag.service import RAGService
 from sentineliq.retrieval.service import RetrievalService
 
@@ -75,6 +83,35 @@ def query_knowledge(
 ) -> QueryResponse:
     authorization = current_user.authorization_context()
 
+    memory_enabled = request.remember or request.conversation_id is not None
+
+    memory = None
+    question = request.question
+    conversation_id = None
+
+    if memory_enabled:
+        try:
+            memory = ConversationMemory.prepare(
+                session=session,
+                authorization=authorization,
+                question=request.question,
+                conversation_id=request.conversation_id,
+            )
+
+        except MemoryUnavailable:
+            raise HTTPException(
+                status_code=404,
+                detail="Conversation unavailable",
+            ) from None
+
+        except FollowupUnresolved:
+            raise HTTPException(
+                status_code=422,
+                detail="Please restate the question with its full context",
+            ) from None
+
+        question = memory.resolved_query
+
     embedding_service = EmbeddingService()
 
     retrieval_service = RetrievalService(embedding_service)
@@ -88,12 +125,29 @@ def query_knowledge(
     result = rag_service.answer(
         session=session,
         tenant_id=authorization.tenant_id,
-        question=request.question,
+        question=question,
         limit=request.limit,
         authorization=authorization,
     )
 
+    if memory is not None:
+        try:
+            conversation_id = ConversationMemory.save(
+                session=session,
+                authorization=authorization,
+                context=memory,
+                supported=(result.trust_state == "supported" and not result.degraded),
+            )
+
+        except MemoryConflict:
+            raise HTTPException(
+                status_code=409,
+                detail="Conversation changed; please retry",
+            ) from None
+
     return QueryResponse(
+        conversation_id=conversation_id,
+        context_used=memory.context_used if memory else False,
         answer=result.answer,
         citations=[
             CitationResponse(
@@ -135,3 +189,29 @@ def query_knowledge(
         correction_recovered=result.correction_recovered,
         correction_reason=result.correction_reason,
     )
+
+
+@router.delete(
+    "/conversations/{conversation_id}",
+    status_code=204,
+    response_class=Response,
+)
+def delete_conversation(
+    conversation_id: UUID,
+    current_user: AuthenticatedUser = Depends(require_permission("knowledge:query")),
+    session: Session = Depends(get_db),
+) -> Response:
+
+    removed = ConversationMemory.remove(
+        session=session,
+        authorization=current_user.authorization_context(),
+        conversation_id=conversation_id,
+    )
+
+    if not removed:
+        raise HTTPException(
+            status_code=404,
+            detail="Conversation unavailable",
+        )
+
+    return Response(status_code=204)
