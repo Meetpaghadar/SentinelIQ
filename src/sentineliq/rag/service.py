@@ -41,6 +41,7 @@ from sentineliq.querying import (
 )
 from sentineliq.querying.executor import PlannedRetrievalExecution
 from sentineliq.querying.graph_executor import GraphRetrievalExecutor
+from sentineliq.querying.security import SecurityGuard
 from sentineliq.querying.sql_executor import (
     SQLExecutionUnavailable,
     SQLRetrievalExecutor,
@@ -217,6 +218,18 @@ class RAGService:
 
         if limit <= 0 or limit > 20:
             raise ValueError("limit must be between 1 and 20")
+
+        query_security = SecurityGuard.inspect_text(question)
+
+        if query_security.blocked:
+            return RAGAnswer(
+                answer=ABSTENTION_ANSWER,
+                citations=[],
+                retrieval_query=question,
+                trust_state=TrustState.INSUFFICIENT_EVIDENCE.value,
+                verification_reason="security_query_blocked",
+                total_rag_latency_ms=self._elapsed_ms(rag_started),
+            )
 
         analysis = self._query_analyzer.analyze(question)
 
@@ -541,12 +554,36 @@ class RAGService:
             access_scope=access_scope,
         )
 
+        evidence_security = SecurityGuard.inspect_evidence(assembled.evidence)
+
+        if evidence_security.blocked:
+            blocked = self._blocked_runtime_answer(
+                question=question,
+                plan=plan,
+                reason="Retrieved evidence failed security inspection.",
+                rag_started=rag_started,
+            )
+
+            return replace(
+                blocked,
+                verification_reason="security_evidence_blocked",
+                requires_review=True,
+            )
+
         generation_records: list[GenerationResult] = []
+
+        security_blocked = False
 
         def generate(
             original_question: str,
             evidence: Sequence[Evidence],
         ) -> str:
+            nonlocal security_blocked
+
+            if SecurityGuard.inspect_evidence(evidence).blocked:
+                security_blocked = True
+                return ABSTENTION_ANSWER
+
             context = self._context_assembler.assemble_evidence(
                 tenant_id=tenant_id,
                 evidence=evidence,
@@ -625,7 +662,13 @@ class RAGService:
 
             generation_records.append(generation)
 
-            return generation.text.strip()
+            candidate = generation.text.strip()
+
+            if SecurityGuard.inspect_text(candidate).blocked:
+                security_blocked = True
+                return ABSTENTION_ANSWER
+
+            return candidate
 
         # Generate the initial candidate.
         initial_answer = generate(
@@ -680,6 +723,12 @@ class RAGService:
                 access_scope=scope,
             )
 
+            nonlocal security_blocked
+
+            if SecurityGuard.inspect_evidence(corrected_context.evidence).blocked:
+                security_blocked = True
+                return ()
+
             # Preserve previously retrieved evidence.
             merged = {item.evidence_id: item for item in assembled.evidence}
 
@@ -710,11 +759,26 @@ class RAGService:
             retrieve=retrieve_corrective,
             generate=generate,
             correction_allowed=(
-                plan.corrective_retrieval
+                not security_blocked
+                and plan.corrective_retrieval
                 and not execution.degraded
                 and len(assembled.evidence) < 20
             ),
         )
+
+        if security_blocked:
+            blocked = self._blocked_runtime_answer(
+                question=question,
+                plan=plan,
+                reason="Candidate or corrective evidence failed security inspection.",
+                rag_started=rag_started,
+            )
+
+            return replace(
+                blocked,
+                verification_reason="security_output_or_correction_blocked",
+                requires_review=True,
+            )
 
         final_verification = correction.final_verification
 

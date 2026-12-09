@@ -22,13 +22,14 @@ from sentineliq.models import (
     Section,
 )
 from sentineliq.querying.analyzer import QueryAnalyzer
+from sentineliq.querying.security import SecurityGuard
 from sentineliq.retrieval.access import (
     build_access_predicates,
     build_version_predicates,
     resolve_access_scope,
 )
 
-CACHE_POLICY_VERSION = "exact-public-v2"
+CACHE_POLICY_VERSION = "exact-public-v3"
 MAX_CACHE_ENTRIES = 128
 CACHE_TTL_SECONDS = 300
 MAX_CACHE_VERSIONS = 2000
@@ -124,6 +125,9 @@ class AnswerCache:
 
 def question_is_cacheable(question: str) -> bool:
     if not question.strip():
+        return False
+
+    if SecurityGuard.inspect_text(question).blocked:
         return False
 
     analysis = QueryAnalyzer().analyze(question)
