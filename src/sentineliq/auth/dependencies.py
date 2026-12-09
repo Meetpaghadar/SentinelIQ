@@ -48,12 +48,15 @@ def get_current_user(
             credentials.credentials,
             settings.jwt_secret_key,
             algorithms=[settings.jwt_algorithm],
+            options={
+                "require": ["sub", "tenant_id", "iat", "exp"],
+            },
         )
 
         user_id = UUID(payload["sub"])
         token_tenant_id = UUID(payload["tenant_id"])
 
-    except (jwt.InvalidTokenError, KeyError, ValueError) as exc:
+    except (jwt.InvalidTokenError, KeyError, ValueError, TypeError, AttributeError) as exc:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired access token",
@@ -101,10 +104,12 @@ def resolve_authenticated_user(
         session.scalars(
             select(Permission.code)
             .join(RolePermission, RolePermission.permission_id == Permission.id)
+            .join(Role, Role.id == RolePermission.role_id)
             .join(UserRole, UserRole.role_id == RolePermission.role_id)
             .where(
                 UserRole.user_id == user.id,
                 UserRole.tenant_id == user.tenant_id,
+                Role.tenant_id == user.tenant_id,
             )
         ).all()
     )

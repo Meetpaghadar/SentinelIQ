@@ -1,3 +1,4 @@
+import logging
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
@@ -55,6 +56,8 @@ from sentineliq.retrieval.access import (
     RetrievalAccessScope,
     resolve_access_scope,
 )
+
+logger = logging.getLogger(__name__)
 
 INSUFFICIENT_EVIDENCE_ANSWER = ABSTENTION_ANSWER
 
@@ -222,6 +225,10 @@ class RAGService:
         query_security = SecurityGuard.inspect_text(question)
 
         if query_security.blocked:
+            logger.warning(
+                "query_security_blocked",
+                extra={"signals": query_security.signals},
+            )
             return RAGAnswer(
                 answer=ABSTENTION_ANSWER,
                 citations=[],
@@ -557,6 +564,10 @@ class RAGService:
         evidence_security = SecurityGuard.inspect_evidence(assembled.evidence)
 
         if evidence_security.blocked:
+            logger.warning(
+                "evidence_security_blocked",
+                extra={"signals": evidence_security.signals},
+            )
             blocked = self._blocked_runtime_answer(
                 question=question,
                 plan=plan,
@@ -767,6 +778,7 @@ class RAGService:
         )
 
         if security_blocked:
+            logger.warning("output_or_correction_security_blocked")
             blocked = self._blocked_runtime_answer(
                 question=question,
                 plan=plan,

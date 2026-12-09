@@ -1,10 +1,14 @@
+import logging
 from dataclasses import dataclass
 
 from sentineliq.contracts import RerankerProvider
 from sentineliq.providers.openai_reranker import (
     OpenAIRerankerProvider,
 )
+from sentineliq.querying.security import SecurityGuard
 from sentineliq.retrieval.models import RetrievalResult
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True, slots=True)
@@ -32,6 +36,18 @@ class LLMReranker:
 
         if not candidates:
             return []
+
+        if SecurityGuard.inspect_text(query).blocked or any(
+            SecurityGuard.inspect_text(candidate.content).blocked
+            or SecurityGuard.inspect_text(candidate.document_title).blocked
+            for candidate in candidates
+        ):
+            logger.warning(
+                "reranking_security_blocked",
+                extra={"candidate_count": len(candidates)},
+            )
+            # Never send suspicious candidates to the provider.
+            return candidates[:limit]
 
         documents = [
             "\n".join(
