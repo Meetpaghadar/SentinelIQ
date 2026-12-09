@@ -21,6 +21,11 @@ from sentineliq.querying.cache import (
     answer_cache,
     build_cache_key,
 )
+from sentineliq.querying.investigation import (
+    InvestigationEngine,
+    InvestigationRequest,
+    InvestigationResponse,
+)
 from sentineliq.querying.memory import (
     ConversationMemory,
     FollowupUnresolved,
@@ -261,48 +266,36 @@ def delete_conversation(
     return Response(status_code=204)
 
 
-
-@router.get("/diagnostics/cache", include_in_schema=False)
-def cache_diagnostics(
-    current_user: AuthenticatedUser = Depends(
-        require_permission("knowledge:query")
-    ),
+@router.post(
+    "/investigations",
+    response_model=InvestigationResponse,
+)
+def investigate_audit(
+    request: InvestigationRequest,
+    current_user: AuthenticatedUser = Depends(require_permission("knowledge:query")),
     session: Session = Depends(get_db),
-) -> dict:
-
-    import os
-
-    settings = get_settings()
-
-    if settings.env != "development":
-        raise HTTPException(status_code=404, detail="Not found")
+) -> InvestigationResponse:
 
     authorization = current_user.authorization_context()
 
-    try:
-        key = build_cache_key(
-            session=session,
-            authorization=authorization,
-            question="What is the current Payment Gateway Access Control Policy?",
-            limit=5,
+    verifier = _build_evidence_verifier()
+
+    if verifier is None:
+        raise HTTPException(
+            status_code=503,
+            detail="Investigation verification unavailable",
         )
 
-        eligible = key is not None
-        error_type = None
+    retrieval_service = RetrievalService(EmbeddingService())
 
-    except (SQLAlchemyError, ValueError) as exc:
-        session.rollback()
-        eligible = False
-        error_type = type(exc).__name__
+    rag_service = RAGService(
+        retrieval_service,
+        query_planner=QueryPlanner(),
+        evidence_verifier=verifier,
+    )
 
-    return {
-        "process_id": os.getpid(),
-        "cache_enabled": settings.cache_enabled,
-        "jev_enabled": settings.jev_enabled,
-        "environment": settings.env,
-        "environment_variable": os.getenv(
-            "SENTINELIQ_CACHE_ENABLED"
-        ),
-        "cache_eligible": eligible,
-        "error_type": error_type,
-    }
+    return InvestigationEngine(rag_service).run(
+        session=session,
+        authorization=authorization,
+        audit_code=request.audit_code,
+    )

@@ -29,12 +29,24 @@ class FindingQuery:
     status: str | None = None
     severity: str | None = None
     overdue: bool = False
+    audit_code: str | None = None
 
 
 class FindingQueryInterpreter:
     @staticmethod
     def interpret(question: str) -> FindingQuery:
         normalized = " ".join(question.casefold().split()).rstrip(" ?.")
+
+        audit_code = None
+
+        audit_match = re.search(
+            r" for audit (aud-\d{4}-\d{3,12})$",
+            normalized,
+        )
+
+        if audit_match:
+            audit_code = audit_match.group(1).upper()
+            normalized = normalized[: audit_match.start()]
 
         pattern = (
             r"(how many|count|list|show) "
@@ -78,6 +90,7 @@ class FindingQueryInterpreter:
             status=status,
             severity=severity,
             overdue=bool(overdue),
+            audit_code=audit_code,
         )
 
 
@@ -153,6 +166,9 @@ class SQLRetrievalExecutor:
             )
         )
 
+        if request.audit_code:
+            statement = statement.where(AuditFinding.audit_code == request.audit_code)
+
         if request.status:
             statement = statement.where(AuditFinding.status == request.status)
 
@@ -219,6 +235,7 @@ class SQLRetrievalExecutor:
                 f"{expected_source}\n"
                 "Authorized SQL result metadata: "
                 f"operation={request.operation}; "
+                f"audit_filter={request.audit_code or 'all'}; "
                 f"status_filter={request.status or 'all'}; "
                 f"severity_filter={request.severity or 'all'}; "
                 f"overdue_filter={request.overdue}; "

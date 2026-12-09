@@ -1,0 +1,177 @@
+{
+  "phase": "6C",
+  "architecture": {
+    "orchestration": "deterministic_bounded_workflow",
+    "maximum_steps": 4,
+    "cooperative_time_budget_seconds": 60,
+    "dynamic_tool_execution": false,
+    "arbitrary_sql": false,
+    "additional_synthesis_calls": 0,
+    "external_system_writes": false,
+    "additional_dependencies": 0
+  },
+  "routing_validation": {
+    "passed": 4,
+    "total": 4
+  },
+  "live_validation": {
+    "audit_code": "AUD-2026-014",
+    "status": "complete",
+    "supported_steps": 4,
+    "attempted_steps": 4,
+    "requires_review": false,
+    "routing_api_calls": 0,
+    "verification_api_calls": 4,
+    "correction_attempts": 0,
+    "client_latency_ms": 19988,
+    "workflow_latency_ms": 17291.711999976542,
+    "citation_count": 7,
+    "mean_verification_confidence": 0.9575,
+    "steps": [
+      {
+        "step_id": "I01",
+        "title": "Current access control policy",
+        "strategy": "hybrid",
+        "status": "supported",
+        "answer": "The current Payment Gateway Access Control Policy (Policy version 3) states that **MFA is mandatory for all payment gateway users without exception**. [1]",
+        "citations": [
+          {
+            "number": 1,
+            "document_id": "1e60dc93-2d2a-4b55-9994-d3ddbb418818",
+            "document_title": "Payment Gateway Access Control Policy",
+            "document_version_id": "2982dc7f-340c-49e0-9df0-3ad8cbacdb75",
+            "version_number": 3,
+            "page_number": 1,
+            "chunk_id": "75eaefdc-5c5e-4df3-9b34-7200a8456a69",
+            "excerpt": "Apex Financial. Payment Gateway Access Control Policy. Policy version 3. MFA is mandatory for all payment gateway users without exception."
+          }
+        ],
+        "trust_state": "supported",
+        "verification_confidence": 0.96,
+        "latency_ms": 8592.838599986862,
+        "routing_api_calls": 0,
+        "verification_api_calls": 1,
+        "correction_attempts": 0,
+        "reason": null
+      },
+      {
+        "step_id": "I02",
+        "title": "Historical access control policy",
+        "strategy": "temporal",
+        "status": "supported",
+        "answer": "In 2025 (from 2025-01-01 to 2026-01-01 exclusive), the **Payment Gateway Access Control Policy (Version 2)** required that **multi-factor authentication (MFA) is required for payment gateway administrators and remote users**. [1]",
+        "citations": [
+          {
+            "number": 1,
+            "document_id": "1e60dc93-2d2a-4b55-9994-d3ddbb418818",
+            "document_title": "Payment Gateway Access Control Policy",
+            "document_version_id": "a0a344e5-0dc2-431b-b7c6-078812a95f4e",
+            "version_number": 2,
+            "page_number": 1,
+            "chunk_id": "2b54b039-168c-4cd3-9448-ee3edf8c9204",
+            "excerpt": "Apex Financial. Payment Gateway Access Control Policy. Policy version 2. MFA is required for payment gateway administrators and remote users."
+          }
+        ],
+        "trust_state": "supported",
+        "verification_confidence": 0.95,
+        "latency_ms": 3681.1936000012793,
+        "routing_api_calls": 0,
+        "verification_api_calls": 1,
+        "correction_attempts": 0,
+        "reason": null
+      },
+      {
+        "step_id": "I03",
+        "title": "Audited system and responsible team",
+        "strategy": "graph",
+        "status": "supported",
+        "answer": "The Payments Team owns the system audited by AUD-2026-014 (the Payment Gateway system). [1] [3]",
+        "citations": [
+          {
+            "number": 1,
+            "document_id": "e8ef9888-e404-4b08-b90e-e4003749ed6d",
+            "document_title": "Apex Financial Compliance Register",
+            "document_version_id": "2638514e-f9e3-4fc0-8167-eb19f9441237",
+            "version_number": 1,
+            "page_number": null,
+            "chunk_id": "bb677ce1-c44c-4be9-bdd4-50f143dc64cb",
+            "excerpt": "Audit AUD-2026-014 audits the Payment Gateway system."
+          },
+          {
+            "number": 3,
+            "document_id": "e8ef9888-e404-4b08-b90e-e4003749ed6d",
+            "document_title": "Apex Financial Compliance Register",
+            "document_version_id": "2638514e-f9e3-4fc0-8167-eb19f9441237",
+            "version_number": 1,
+            "page_number": null,
+            "chunk_id": "a5f14680-0f69-41e3-9b82-0f0e7a6d7d95",
+            "excerpt": "The Payment Gateway system is owned by the Payments Team."
+          }
+        ],
+        "trust_state": "supported",
+        "verification_confidence": 0.93,
+        "latency_ms": 2465.7139999908395,
+        "routing_api_calls": 0,
+        "verification_api_calls": 1,
+        "correction_attempts": 0,
+        "reason": null
+      },
+      {
+        "step_id": "I04",
+        "title": "Open audit findings",
+        "strategy": "sql",
+        "status": "supported",
+        "answer": "- **F001** \u00e2\u0080\u0094 *Missing administrator MFA* (Severity: critical) \u00e2\u0080\u0094 **Status:** open \u00e2\u0080\u0094 **Owner:** Payments Team \u00e2\u0080\u0094 **Due:** 2026-11-27. [1]  \n- **F002** \u00e2\u0080\u0094 *Incomplete access reviews* (Severity: high) \u00e2\u0080\u0094 **Status:** open \u00e2\u0080\u0094 **Owner:** Security Team \u00e2\u0080\u0094 **Due:** 2026-12-02. [2]  \n- **F003** \u00e2\u0080\u0094 *Incomplete audit logging* (Severity: high) \u00e2\u0080\u0094 **Status:** open \u00e2\u0080\u0094 **Owner:** Payments Team \u00e2\u0080\u0094 **Due:** 2026-12-17. [3]",
+        "citations": [
+          {
+            "number": 1,
+            "document_id": "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+            "document_title": "Apex Financial Audit Findings Register",
+            "document_version_id": "48bc4cac-0175-42db-af33-063bc6f126c2",
+            "version_number": 1,
+            "page_number": 1,
+            "chunk_id": "e5d316a3-dd05-4c0e-be48-27f3565a0d8d",
+            "excerpt": "Finding F001; audit AUD-2026-014; title Missing administrator MFA; severity critical; status open; owner Payments Team; due 2026-11-27.\nAuthorized SQL result metadata: operation=list; audit_filter=AUD-2026-014; status_filter=open; severity_filter=all; overdue_filter=False; complete_matching_count=3."
+          },
+          {
+            "number": 2,
+            "document_id": "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+            "document_title": "Apex Financial Audit Findings Register",
+            "document_version_id": "48bc4cac-0175-42db-af33-063bc6f126c2",
+            "version_number": 1,
+            "page_number": 1,
+            "chunk_id": "c3ccdccd-0a01-4a0a-b3f5-5018219de675",
+            "excerpt": "Finding F002; audit AUD-2026-014; title Incomplete access reviews; severity high; status open; owner Security Team; due 2026-12-02.\nAuthorized SQL result metadata: operation=list; audit_filter=AUD-2026-014; status_filter=open; severity_filter=all; overdue_filter=False; complete_matching_count=3."
+          },
+          {
+            "number": 3,
+            "document_id": "8600ed16-32b1-4b09-b2b9-9fec6ea2eefa",
+            "document_title": "Apex Financial Audit Findings Register",
+            "document_version_id": "48bc4cac-0175-42db-af33-063bc6f126c2",
+            "version_number": 1,
+            "page_number": 1,
+            "chunk_id": "bc1220f4-9d0a-40c8-90a4-7bc09e1e9de9",
+            "excerpt": "Finding F003; audit AUD-2026-014; title Incomplete audit logging; severity high; status open; owner Payments Team; due 2026-12-17.\nAuthorized SQL result metadata: operation=list; audit_filter=AUD-2026-014; status_filter=open; severity_filter=all; overdue_filter=False; complete_matching_count=3."
+          }
+        ],
+        "trust_state": "supported",
+        "verification_confidence": 0.99,
+        "latency_ms": 2551.8431999953464,
+        "routing_api_calls": 0,
+        "verification_api_calls": 1,
+        "correction_attempts": 0,
+        "reason": null
+      }
+    ]
+  },
+  "limitations": [
+    "Single synthetic audit workflow",
+    "Single live investigation benchmark",
+    "Manual evidence review pending",
+    "Cooperative rather than hard execution deadline",
+    "Persistent investigation history pending",
+    "Atomic authorization across workflow pending",
+    "Populated multi-audit isolation testing pending",
+    "Human review status is not regulatory certification"
+  ]
+}
