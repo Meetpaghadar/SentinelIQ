@@ -1,0 +1,97 @@
+{
+  "phase": "6B",
+  "implementation_status": "exact_cache_complete",
+  "architecture": {
+    "storage": "bounded_in_process_lru",
+    "maximum_entries": 128,
+    "ttl_seconds": 300,
+    "public_only": true,
+    "default_enabled": false,
+    "semantic_answer_reuse": false,
+    "redis_required": false,
+    "additional_dependencies": 0
+  },
+  "database_validation": {
+    "authorization_and_invalidation": {
+      "passed": 15,
+      "total": 15
+    },
+    "derived_data_freshness": {
+      "passed": 10,
+      "total": 10
+    },
+    "combined": {
+      "passed": 25,
+      "total": 25
+    }
+  },
+  "fingerprint_performance": {
+    "runs": 20,
+    "mean_ms": 25.74,
+    "median_ms": 18.06,
+    "minimum_ms": 15.61,
+    "maximum_ms": 163.07,
+    "consistent": true
+  },
+  "live_performance": {
+    "cold_requests": 1,
+    "cold_latency_ms": 9798,
+    "warm_latencies_ms": [
+      36,
+      36,
+      30,
+      31,
+      37
+    ],
+    "mean_warm_latency_ms": 34,
+    "warm_hits": 5,
+    "warm_requests": 5,
+    "speedup": 288.1764705882353,
+    "latency_reduction_percent": 99.65299040620535,
+    "warm_routing_calls": 0,
+    "warm_verification_calls": 0
+  },
+  "semantic_matching_evaluation": {
+    "total_cases": 20,
+    "development_cases": 10,
+    "heldout_cases": 10,
+    "embedding_requests": 1,
+    "embedded_questions": 36,
+    "selected_threshold": 0.92,
+    "development": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 5,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.2
+    },
+    "heldout": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 5,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.2
+    },
+    "decision": "do_not_enable_semantic_answer_reuse",
+    "reason": "Unsafe matches at lower thresholds and limited recall at zero-observed-false-positive threshold"
+  },
+  "limitations": [
+    "Single-process cache",
+    "Public-only knowledge scope",
+    "One cold and five warm live requests",
+    "Small synthetic semantic evaluation",
+    "No production-scale load test",
+    "Concurrent revocation safety pending",
+    "Immediate physical cache eviction pending",
+    "Full authenticated adversarial testing pending"
+  ],
+  "source_artifacts": [
+    "artifacts/day6_cache_database.json",
+    "artifacts/day6_cache_freshness.json",
+    "artifacts/day6_cache_live.json",
+    "artifacts/day6_semantic_cache_evaluation.json"
+  ],
+  "results_basis": "user-reported benchmark executions"
+}

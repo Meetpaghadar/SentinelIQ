@@ -43,6 +43,8 @@ class QueryResponse(BaseModel):
 
     context_used: bool = False
 
+    cache_status: str = "bypass"
+
     # Execution metadata.
     degraded: bool = False
     degradation_reason: str | None = None

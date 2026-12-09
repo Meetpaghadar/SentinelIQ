@@ -1,6 +1,7 @@
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Response
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from sentineliq.api.v1.schemas import (
@@ -16,6 +17,10 @@ from sentineliq.decision import JevDecisionProvider
 from sentineliq.embeddings.service import EmbeddingService
 from sentineliq.evidence.verifier import EvidenceVerifier
 from sentineliq.querying import QueryPlanner
+from sentineliq.querying.cache import (
+    answer_cache,
+    build_cache_key,
+)
 from sentineliq.querying.memory import (
     ConversationMemory,
     FollowupUnresolved,
@@ -112,6 +117,27 @@ def query_knowledge(
 
         question = memory.resolved_query
 
+    cache_key = None
+
+    if not memory_enabled:
+        try:
+            cache_key = build_cache_key(
+                session=session,
+                authorization=authorization,
+                question=question,
+                limit=request.limit,
+            )
+
+            if cache_key is not None:
+                cached = answer_cache.get(cache_key)
+
+                if cached is not None:
+                    return cached
+
+        except (SQLAlchemyError, ValueError):
+            session.rollback()
+            cache_key = None
+
     embedding_service = EmbeddingService()
 
     retrieval_service = RetrievalService(embedding_service)
@@ -145,7 +171,8 @@ def query_knowledge(
                 detail="Conversation changed; please retry",
             ) from None
 
-    return QueryResponse(
+    response = QueryResponse(
+        cache_status="miss" if cache_key else "bypass",
         conversation_id=conversation_id,
         context_used=memory.context_used if memory else False,
         answer=result.answer,
@@ -190,6 +217,23 @@ def query_knowledge(
         correction_reason=result.correction_reason,
     )
 
+    if cache_key is not None:
+        try:
+            current_key = build_cache_key(
+                session=session,
+                authorization=authorization,
+                question=question,
+                limit=request.limit,
+            )
+
+            if current_key == cache_key:
+                answer_cache.put(cache_key, response)
+
+        except (SQLAlchemyError, ValueError):
+            session.rollback()
+
+    return response
+
 
 @router.delete(
     "/conversations/{conversation_id}",
@@ -215,3 +259,50 @@ def delete_conversation(
         )
 
     return Response(status_code=204)
+
+
+
+@router.get("/diagnostics/cache", include_in_schema=False)
+def cache_diagnostics(
+    current_user: AuthenticatedUser = Depends(
+        require_permission("knowledge:query")
+    ),
+    session: Session = Depends(get_db),
+) -> dict:
+
+    import os
+
+    settings = get_settings()
+
+    if settings.env != "development":
+        raise HTTPException(status_code=404, detail="Not found")
+
+    authorization = current_user.authorization_context()
+
+    try:
+        key = build_cache_key(
+            session=session,
+            authorization=authorization,
+            question="What is the current Payment Gateway Access Control Policy?",
+            limit=5,
+        )
+
+        eligible = key is not None
+        error_type = None
+
+    except (SQLAlchemyError, ValueError) as exc:
+        session.rollback()
+        eligible = False
+        error_type = type(exc).__name__
+
+    return {
+        "process_id": os.getpid(),
+        "cache_enabled": settings.cache_enabled,
+        "jev_enabled": settings.jev_enabled,
+        "environment": settings.env,
+        "environment_variable": os.getenv(
+            "SENTINELIQ_CACHE_ENABLED"
+        ),
+        "cache_eligible": eligible,
+        "error_type": error_type,
+    }

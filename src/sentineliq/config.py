@@ -142,6 +142,11 @@ class Settings(BaseSettings):
         validation_alias=("SENTINELIQ_ALLOW_INTERNAL_EXTERNAL_PROCESSING"),
     )
 
+    cache_enabled: bool = Field(
+        default=False,
+        validation_alias="SENTINELIQ_CACHE_ENABLED",
+    )
+
     embedding_model: str = Field(
         default="text-embedding-3-small",
         validation_alias="SENTINELIQ_EMBEDDING_MODEL",

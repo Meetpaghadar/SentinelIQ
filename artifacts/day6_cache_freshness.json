@@ -1,0 +1,58 @@
+{
+  "phase": "6B.3",
+  "passed": 10,
+  "total": 10,
+  "external_api_calls": 0,
+  "checks": [
+    {
+      "id": "F01",
+      "description": "Stable derived fingerprint",
+      "passed": true
+    },
+    {
+      "id": "F02",
+      "description": "Independent chunk content mutation",
+      "passed": true
+    },
+    {
+      "id": "F03",
+      "description": "Parent chunk content mutation",
+      "passed": true
+    },
+    {
+      "id": "F04",
+      "description": "Section content mutation",
+      "passed": true
+    },
+    {
+      "id": "F05",
+      "description": "Independent embedding mutation",
+      "passed": true
+    },
+    {
+      "id": "F06",
+      "description": "Chunk provenance mutation",
+      "passed": true
+    },
+    {
+      "id": "F07",
+      "description": "Deleted chunk invalidates cache",
+      "passed": true
+    },
+    {
+      "id": "F08",
+      "description": "New chunk invalidates cache",
+      "passed": true
+    },
+    {
+      "id": "F09",
+      "description": "Oversized corpus bypasses cache",
+      "passed": true
+    },
+    {
+      "id": "F10",
+      "description": "Rollback restores original fingerprint",
+      "passed": true
+    }
+  ]
+}

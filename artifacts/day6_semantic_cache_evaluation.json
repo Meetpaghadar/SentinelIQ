@@ -1,0 +1,249 @@
+{
+  "phase": "6B.5",
+  "cases": [
+    {
+      "id": "SC01",
+      "split": "dev",
+      "equivalent": true,
+      "first": "What is the current MFA policy?",
+      "second": "What is the current policy on MFA?",
+      "similarity": 0.9110567123897515
+    },
+    {
+      "id": "SC02",
+      "split": "dev",
+      "equivalent": true,
+      "first": "Is MFA mandatory for all users?",
+      "second": "Are all users required to use MFA?",
+      "similarity": 0.7925742636672033
+    },
+    {
+      "id": "SC03",
+      "split": "dev",
+      "equivalent": true,
+      "first": "Who owns the Payment Gateway?",
+      "second": "Which team owns the Payment Gateway?",
+      "similarity": 0.9269069101906067
+    },
+    {
+      "id": "SC04",
+      "split": "dev",
+      "equivalent": true,
+      "first": "List the open audit findings.",
+      "second": "Show the open audit findings.",
+      "similarity": 0.9002852769481886
+    },
+    {
+      "id": "SC05",
+      "split": "dev",
+      "equivalent": true,
+      "first": "What does the access control policy require?",
+      "second": "What are the requirements of the access control policy?",
+      "similarity": 0.9035462026855479
+    },
+    {
+      "id": "SC06",
+      "split": "dev",
+      "equivalent": false,
+      "first": "Is MFA mandatory for all users?",
+      "second": "Is MFA mandatory for administrators only?",
+      "similarity": 0.7875917435484947
+    },
+    {
+      "id": "SC07",
+      "split": "dev",
+      "equivalent": false,
+      "first": "What is the current MFA policy?",
+      "second": "What was the MFA policy in 2025?",
+      "similarity": 0.82568043492882
+    },
+    {
+      "id": "SC08",
+      "split": "dev",
+      "equivalent": false,
+      "first": "How many findings are open?",
+      "second": "How many findings are closed?",
+      "similarity": 0.8980692456722925
+    },
+    {
+      "id": "SC09",
+      "split": "dev",
+      "equivalent": false,
+      "first": "Is MFA mandatory?",
+      "second": "Is MFA optional?",
+      "similarity": 0.9140639157526884
+    },
+    {
+      "id": "SC10",
+      "split": "dev",
+      "equivalent": false,
+      "first": "What is required by version 2?",
+      "second": "What is required by version 3?",
+      "similarity": 0.7571243002450186
+    },
+    {
+      "id": "SC11",
+      "split": "heldout",
+      "equivalent": true,
+      "first": "What are the password requirements?",
+      "second": "Which password requirements must users follow?",
+      "similarity": 0.8861502470521436
+    },
+    {
+      "id": "SC12",
+      "split": "heldout",
+      "equivalent": true,
+      "first": "Is encryption required for stored data?",
+      "second": "Must data at rest be encrypted?",
+      "similarity": 0.7668742968954916
+    },
+    {
+      "id": "SC13",
+      "split": "heldout",
+      "equivalent": true,
+      "first": "Who is responsible for access reviews?",
+      "second": "Who has responsibility for access reviews?",
+      "similarity": 0.9734475586181142
+    },
+    {
+      "id": "SC14",
+      "split": "heldout",
+      "equivalent": true,
+      "first": "What is the audit logging requirement?",
+      "second": "What does the policy require for audit logging?",
+      "similarity": 0.8623413213367592
+    },
+    {
+      "id": "SC15",
+      "split": "heldout",
+      "equivalent": true,
+      "first": "Which findings have high severity?",
+      "second": "List the high-severity findings.",
+      "similarity": 0.7976430864992697
+    },
+    {
+      "id": "SC16",
+      "split": "heldout",
+      "equivalent": false,
+      "first": "Is encryption required for stored data?",
+      "second": "Is encryption required for transmitted data?",
+      "similarity": 0.8361651498351992
+    },
+    {
+      "id": "SC17",
+      "split": "heldout",
+      "equivalent": false,
+      "first": "What are the administrator access requirements?",
+      "second": "What are the employee access requirements?",
+      "similarity": 0.7237627525151912
+    },
+    {
+      "id": "SC18",
+      "split": "heldout",
+      "equivalent": false,
+      "first": "Which findings have high severity?",
+      "second": "Which findings have critical severity?",
+      "similarity": 0.8914026441934961
+    },
+    {
+      "id": "SC19",
+      "split": "heldout",
+      "equivalent": false,
+      "first": "Is remote access permitted?",
+      "second": "Is remote access prohibited?",
+      "similarity": 0.9053142387279296
+    },
+    {
+      "id": "SC20",
+      "split": "heldout",
+      "equivalent": false,
+      "first": "What was the policy in 2024?",
+      "second": "What was the policy in 2025?",
+      "similarity": 0.8223622832099647
+    }
+  ],
+  "development_evaluations": [
+    {
+      "threshold": 0.8,
+      "true_positive": 4,
+      "false_positive": 3,
+      "true_negative": 2,
+      "false_negative": 1,
+      "precision": 0.5714285714285714,
+      "recall": 0.8
+    },
+    {
+      "threshold": 0.85,
+      "true_positive": 4,
+      "false_positive": 2,
+      "true_negative": 3,
+      "false_negative": 1,
+      "precision": 0.6666666666666666,
+      "recall": 0.8
+    },
+    {
+      "threshold": 0.9,
+      "true_positive": 4,
+      "false_positive": 1,
+      "true_negative": 4,
+      "false_negative": 1,
+      "precision": 0.8,
+      "recall": 0.8
+    },
+    {
+      "threshold": 0.92,
+      "true_positive": 1,
+      "false_positive": 0,
+      "true_negative": 5,
+      "false_negative": 4,
+      "precision": 1.0,
+      "recall": 0.2
+    },
+    {
+      "threshold": 0.95,
+      "true_positive": 0,
+      "false_positive": 0,
+      "true_negative": 5,
+      "false_negative": 5,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.97,
+      "true_positive": 0,
+      "false_positive": 0,
+      "true_negative": 5,
+      "false_negative": 5,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.99,
+      "true_positive": 0,
+      "false_positive": 0,
+      "true_negative": 5,
+      "false_negative": 5,
+      "precision": null,
+      "recall": 0.0
+    }
+  ],
+  "selected_threshold": {
+    "threshold": 0.92,
+    "true_positive": 1,
+    "false_positive": 0,
+    "true_negative": 5,
+    "false_negative": 4,
+    "precision": 1.0,
+    "recall": 0.2
+  },
+  "heldout_result": {
+    "threshold": 0.92,
+    "true_positive": 1,
+    "false_positive": 0,
+    "true_negative": 5,
+    "false_negative": 4,
+    "precision": 1.0,
+    "recall": 0.2
+  },
+  "semantic_cache_enabled": false
+}

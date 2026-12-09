@@ -1,0 +1,84 @@
+{
+  "phase": "6B.2",
+  "passed": 15,
+  "total": 15,
+  "external_api_calls": 0,
+  "checks": [
+    {
+      "id": "C01",
+      "description": "Identical authorized queries produce same key",
+      "passed": true
+    },
+    {
+      "id": "C02",
+      "description": "Different tenant cannot reuse key",
+      "passed": true
+    },
+    {
+      "id": "C03",
+      "description": "Different user produces different key",
+      "passed": true
+    },
+    {
+      "id": "C04",
+      "description": "Changed permissions invalidate cache identity",
+      "passed": true
+    },
+    {
+      "id": "C05",
+      "description": "Removed query permission bypasses cache",
+      "passed": true
+    },
+    {
+      "id": "C06",
+      "description": "Changed access policy blocks cached knowledge",
+      "passed": true
+    },
+    {
+      "id": "C07",
+      "description": "Superseded version invalidates key",
+      "passed": true
+    },
+    {
+      "id": "C08",
+      "description": "Revoked version invalidates key",
+      "passed": true
+    },
+    {
+      "id": "C09",
+      "description": "Future-effective version excluded",
+      "passed": true
+    },
+    {
+      "id": "C10",
+      "description": "New active knowledge invalidates previous key",
+      "passed": true
+    },
+    {
+      "id": "C11",
+      "description": "Eligible non-public knowledge bypasses cache",
+      "passed": true
+    },
+    {
+      "id": "C12",
+      "description": "Model configuration change invalidates key",
+      "passed": true
+    },
+    {
+      "id": "C13",
+      "description": "Different retrieval limit changes key",
+      "passed": true
+    },
+    {
+      "id": "C14",
+      "description": "Historical query bypasses cache",
+      "passed": true
+    },
+    {
+      "id": "C15",
+      "description": "Different factual question changes key",
+      "passed": true
+    }
+  ],
+  "chunk_mutation_detected": false
+}
