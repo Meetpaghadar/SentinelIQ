@@ -1,0 +1,70 @@
+﻿name: SentinelIQ CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg18-trixie
+        env:
+          POSTGRES_DB: sentineliq
+          POSTGRES_USER: sentineliq
+          POSTGRES_PASSWORD: ci_database_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sentineliq"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      SENTINELIQ_ENV: test
+      SENTINELIQ_DATABASE_URL: postgresql+psycopg://sentineliq:ci_database_password@127.0.0.1:5432/sentineliq
+      SENTINELIQ_JWT_SECRET_KEY: ci-only-test-secret-not-for-production
+      SENTINELIQ_OPENAI_API_KEY: synthetic-ci-key
+      SENTINELIQ_JEV_ENABLED: "false"
+      SENTINELIQ_CACHE_ENABLED: "false"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Lint
+        run: python -m ruff check .
+
+      - name: Formatting
+        run: python -m ruff format --check .
+
+      - name: Type checking
+        run: python -m pyright
+
+      - name: Apply migrations
+        run: python -m alembic upgrade head
+
+      - name: Regression tests
+        run: python -m pytest -q
+
+      - name: Build Docker image
+        run: docker build -f docker/Dockerfile -t sentineliq:ci .

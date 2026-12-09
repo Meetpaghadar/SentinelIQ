@@ -286,3 +286,26 @@ def test_unhandled_error_hides_internals() -> None:
     assert "RuntimeError" not in response.text
 
     assert response.headers.get(CORRELATION_ID_HEADER)
+
+
+def test_ready_returns_503_when_database_unavailable(
+    client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from sqlalchemy.exc import OperationalError
+
+    from sentineliq.api.routes import health
+
+    def unavailable():
+        raise OperationalError(
+            "SELECT 1",
+            {},
+            Exception("Synthetic database failure"),
+        )
+
+    monkeypatch.setattr(health.engine, "connect", unavailable)
+
+    response = client.get("/ready")
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == "Database unavailable"

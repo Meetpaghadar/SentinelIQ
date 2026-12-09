@@ -1,0 +1,23 @@
+@'
+.git
+.github
+.venv
+venv
+.env
+.env.*
+*.key
+*.pem
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.mypy_cache
+node_modules
+frontend
+dist
+build
+data
+docker-data
+artifacts
+logs
+*.log
+'@ | Set-Content .dockerignore -Encoding utf8

@@ -1,6 +1,8 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
-from sentineliq.config import get_settings
+from sentineliq.db.session import engine
 
 router = APIRouter()
 
@@ -12,5 +14,14 @@ def health() -> dict[str, str]:
 
 @router.get("/ready")
 def ready() -> dict[str, str]:
-    get_settings()
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="Database unavailable",
+        ) from None
+
     return {"status": "ready"}

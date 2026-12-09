@@ -1,4 +1,4 @@
-FROM python:3.10-slim
+﻿FROM python:3.10-slim
 
 WORKDIR /app
 
@@ -12,8 +12,15 @@ COPY src ./src
 COPY config ./config
 COPY migrations ./migrations
 COPY alembic.ini ./
+COPY scripts ./scripts
 
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir . \
+    && groupadd --system sentineliq \
+    && useradd --system --gid sentineliq --create-home sentineliq \
+    && mkdir -p /app/data/documents \
+    && chown -R sentineliq:sentineliq /app/data
+
+USER sentineliq
 
 EXPOSE 8000
 
