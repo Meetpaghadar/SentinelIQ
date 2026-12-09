@@ -1,3 +1,4 @@
+from time import perf_counter
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Response
@@ -9,9 +10,11 @@ from sentineliq.api.v1.schemas import (
     QueryRequest,
     QueryResponse,
 )
+from sentineliq.audit import record_audit
 from sentineliq.auth.dependencies import AuthenticatedUser
 from sentineliq.auth.permissions import require_permission
 from sentineliq.config import get_settings
+from sentineliq.contracts import AuthorizationContext
 from sentineliq.db.session import get_db
 from sentineliq.decision import JevDecisionProvider
 from sentineliq.embeddings.service import EmbeddingService
@@ -93,6 +96,8 @@ def query_knowledge(
 ) -> QueryResponse:
     authorization = current_user.authorization_context()
 
+    started = perf_counter()
+
     memory_enabled = request.remember or request.conversation_id is not None
 
     memory = None
@@ -137,6 +142,9 @@ def query_knowledge(
                 cached = answer_cache.get(cache_key)
 
                 if cached is not None:
+                    cached.request_latency_ms = (perf_counter() - started) * 1000
+
+                    _audit_query(session, authorization, cached)
                     return cached
 
         except (SQLAlchemyError, ValueError):
@@ -178,6 +186,18 @@ def query_knowledge(
 
     response = QueryResponse(
         cache_status="miss" if cache_key else "bypass",
+        total_rag_latency_ms=result.total_rag_latency_ms,
+        dense_latency_ms=result.dense_latency_ms,
+        sparse_latency_ms=result.sparse_latency_ms,
+        fusion_latency_ms=result.fusion_latency_ms,
+        rerank_latency_ms=result.rerank_latency_ms,
+        parent_expansion_latency_ms=result.parent_expansion_latency_ms,
+        final_result_count=result.final_result_count,
+        generation_provider=result.generation_provider,
+        generation_model=result.generation_model,
+        generation_latency_ms=result.generation_latency_ms,
+        input_tokens=result.input_tokens,
+        output_tokens=result.output_tokens,
         conversation_id=conversation_id,
         context_used=memory.context_used if memory else False,
         answer=result.answer,
@@ -237,6 +257,10 @@ def query_knowledge(
         except (SQLAlchemyError, ValueError):
             session.rollback()
 
+    response.request_latency_ms = (perf_counter() - started) * 1000
+
+    _audit_query(session, authorization, response)
+
     return response
 
 
@@ -294,8 +318,59 @@ def investigate_audit(
         evidence_verifier=verifier,
     )
 
-    return InvestigationEngine(rag_service).run(
+    result = InvestigationEngine(rag_service).run(
         session=session,
         authorization=authorization,
         audit_code=request.audit_code,
     )
+
+    record_audit(
+        session=session,
+        authorization=authorization,
+        action="investigation.execute",
+        outcome=result.status,
+        resource_id=result.investigation_id,
+        details={
+            "audit_code": result.audit_code,
+            "supported_steps": result.supported_steps,
+            "attempted_steps": result.attempted_steps,
+            "requires_review": result.requires_review,
+            "latency_ms": result.latency_ms,
+            "verification_calls": result.verification_api_calls,
+        },
+    )
+
+    session.commit()
+
+    return result
+
+
+def _audit_query(
+    session: Session,
+    authorization: AuthorizationContext,
+    response: QueryResponse,
+) -> None:
+
+    record_audit(
+        session=session,
+        authorization=authorization,
+        action="knowledge.query",
+        outcome=response.trust_state or "completed",
+        details={
+            "cache_status": response.cache_status,
+            "selected_path": response.selected_path,
+            "executed_path": response.executed_path,
+            "verification_reason": response.verification_reason,
+            "latency_ms": response.request_latency_ms,
+            "generation_model": response.generation_model,
+            "input_tokens": response.input_tokens,
+            "output_tokens": response.output_tokens,
+            "routing_calls": response.routing_api_calls,
+            "verification_calls": response.verification_api_calls,
+            "citation_version_ids": sorted(
+                {str(citation.document_version_id) for citation in response.citations}
+            ),
+        },
+    )
+
+    session.commit()

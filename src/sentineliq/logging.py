@@ -27,7 +27,14 @@ class JsonLogFormatter(logging.Formatter):
             "message": record.getMessage(),
             "correlation_id": getattr(record, "correlation_id", "-"),
         }
-        for key in ("method", "path", "error_type"):
+        for key in (
+            "method",
+            "path",
+            "error_type",
+            "signals",
+            "candidate_count",
+            "step_id",
+        ):
             value = getattr(record, key, None)
             if value is not None:
                 payload[key] = value

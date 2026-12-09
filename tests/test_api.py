@@ -127,6 +127,18 @@ def test_query_api_forwards_authorization_and_limit(
             captured.update(kwargs)
 
             return SimpleNamespace(
+                total_rag_latency_ms=100.0,
+                dense_latency_ms=10.0,
+                sparse_latency_ms=5.0,
+                fusion_latency_ms=2.0,
+                rerank_latency_ms=20.0,
+                parent_expansion_latency_ms=3.0,
+                final_result_count=1,
+                generation_provider="test",
+                generation_model="test-model",
+                generation_latency_ms=60.0,
+                input_tokens=100,
+                output_tokens=20,
                 answer="No evidence",
                 citations=[],
                 degraded=False,

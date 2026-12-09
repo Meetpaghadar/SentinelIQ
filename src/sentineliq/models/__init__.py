@@ -1,3 +1,4 @@
+from sentineliq.models.audit import AuditEvent
 from sentineliq.models.conversation import Conversation
 from sentineliq.models.document import (
     Chunk,
@@ -26,6 +27,7 @@ from sentineliq.models.tenant import Tenant
 from sentineliq.models.user import User
 
 __all__ = [
+    "AuditEvent",
     "Chunk",
     "Conversation",
     "DataClassification",

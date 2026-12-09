@@ -45,6 +45,25 @@ class QueryResponse(BaseModel):
 
     cache_status: str = "bypass"
 
+    request_latency_ms: float | None = None
+    total_rag_latency_ms: float | None = None
+
+    dense_latency_ms: float | None = None
+    sparse_latency_ms: float | None = None
+    fusion_latency_ms: float | None = None
+    rerank_latency_ms: float | None = None
+    parent_expansion_latency_ms: float | None = None
+
+    final_result_count: int | None = None
+
+    generation_provider: str | None = None
+    generation_model: str | None = None
+    generation_latency_ms: float | None = None
+
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    cost_usd: float | None = None
+
     # Execution metadata.
     degraded: bool = False
     degradation_reason: str | None = None
