@@ -227,36 +227,6 @@ python -m pyright
 python -m pytest -q
 ```
 
-## API Reference
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | /health | Application health |
-| GET | /ready | Database readiness |
-| POST | /api/v1/auth/login | Authenticate user |
-| GET | /api/v1/me | Current identity |
-| POST | /api/v1/query | Execute knowledge query |
-| POST | /api/v1/investigations | Execute audit workflow |
-| DELETE | /api/v1/conversations/{id} | Delete conversation context |
-| GET | /api/v1/admin/documents | Authorized knowledge inventory |
-| GET | /api/v1/admin/documents/{id}/versions | Version history |
-| POST | /api/v1/admin/versions/{id}/revoke | Revoke knowledge version |
-| PUT | /api/v1/admin/documents/{id}/policy | Update access policy |
-| GET | /api/v1/admin/audit-events | Audit history |
-| GET | /api/v1/admin/providers | Provider configuration |
-| POST | /api/v1/admin/investigations/{id}/review | Human review |
-
-Administrative operations require explicit permissions.
-
-## Demonstration Queries
-
-With the synthetic Apex Financial dataset provisioned:
-
-- What is the current Payment Gateway Access Control Policy?
-- What was the Payment Gateway Access Control Policy in 2025?
-- Who owns Payment Gateway?
-- Which team owns the system audited by AUD-2026-014?
-- List open findings for audit AUD-2026-014.
 
 ## Engineering Principles
 
@@ -268,31 +238,4 @@ With the synthetic Apex Financial dataset provisioned:
 - Explicit uncertainty rather than unsupported answers.
 - Observable, testable and modular architecture.
 
-## Project Status
-
-**V0.1 Preview — Backend Reference Implementation**
-
-The core backend, retrieval experiments, evidence engine, governance APIs and local Docker deployment are implemented.
-
-Known limitations include:
-
-- Final administrator permission and authenticated deployment validation pending.
-- Independent held-out evaluation pending.
-- Restricted SQL and temporal query vocabulary.
-- Single-process, public-only answer cache.
-- Incomplete production security and concurrency hardening.
-- Incomplete automated demonstration provisioning.
-- Frontend and interactive engineering showcase deferred.
-
-## Documentation
-
-- `SENTINELIQ_MASTER_IMPLEMENTATION.md` — Master architecture
-- `docs/BACKEND_RELEASE.md` — Frozen backend scope
-- `docs/adr/` — Architecture decision records
-- `artifacts/` — Development benchmark results
-
-## Author
-
-Developed as an enterprise AI and data engineering reference project.
-
-SentinelIQ demonstrates evaluation-driven RAG engineering, knowledge governance, secure retrieval and evidence-based enterprise intelligence.
+=
